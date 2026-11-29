@@ -49,7 +49,6 @@ FORMATS = [
     "prof",
     "pstats",
     "sleepy",
-    "sysprof",
     "xperf",
     "dtrace",
 ]

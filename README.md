@@ -7,7 +7,6 @@ It can:
   * read output from:
     * [Linux perf](https://perf.wiki.kernel.org/)
     * [Valgrind's callgrind tool](https://valgrind.org/docs/manual/cl-manual.html)
-    * [Sysprof](http://www.sysprof.com/)
     * [Xperf](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/)
     * [VTune](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)
     * [Very Sleepy](https://www.codersnotes.com/sleepy/)
@@ -91,8 +90,8 @@ Options:
                         eliminate edges below this threshold [default: 0.1]
   -f FORMAT, --format=FORMAT
                         profile format: axe, callgrind, collapse, dtrace,
-                        hprof, json, perf, prof, pstats, sleepy,
-                        sysprof or xperf [default: prof]
+                        hprof, json, perf, prof, pstats, sleepy or
+                        xperf [default: prof]
   --total=TOTALMETHOD   preferred method of calculating total time: callratios
                         or callstacks (affects only perf, dtrace and collapse
                         formats) [default: callratios]
