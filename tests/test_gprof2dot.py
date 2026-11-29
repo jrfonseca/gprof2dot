@@ -64,6 +64,8 @@ def run_gprof2dot(*args):
     try:
         gprof2dot.main([str(arg) for arg in args])
     except SystemExit as ex:
+        if ex.code == gprof2dot.EXIT_UNSUPPORTED:
+            pytest.skip('input not supported by Python %u.%u' % sys.version_info[:2])
         if ex.code not in (None, 0):
             pytest.fail('gprof2dot exited with status %r' % (ex.code,), pytrace=False)
 
