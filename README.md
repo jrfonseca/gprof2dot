@@ -7,7 +7,6 @@ It can:
   * read output from:
     * [Linux perf](https://perf.wiki.kernel.org/)
     * [Valgrind's callgrind tool](https://valgrind.org/docs/manual/cl-manual.html)
-    * [Xperf](https://learn.microsoft.com/en-us/windows-hardware/test/wpt/)
     * [VTune](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)
     * [Very Sleepy](https://www.codersnotes.com/sleepy/)
     * [Python profilers](https://docs.python.org/3/library/profile.html#profile-stats)
@@ -89,8 +88,8 @@ Options:
                         eliminate edges below this threshold [default: 0.1]
   -f FORMAT, --format=FORMAT
                         profile format: axe, callgrind, collapse, dtrace,
-                        json, perf, prof, pstats, sleepy or xperf
-                        [default: prof]
+                        json, perf, prof, pstats or sleepy [default:
+                        prof]
   --total=TOTALMETHOD   preferred method of calculating total time: callratios
                         or callstacks (affects only perf, dtrace and collapse
                         formats) [default: callratios]
@@ -153,36 +152,6 @@ Options:
 
     perf record -g -- /path/to/your/executable
     perf script | c++filt | gprof2dot.py -f perf | dot -Tpng -o output.png
-
-### xperf
-
-If you're not familiar with xperf then read [this excellent article](https://blogs.msdn.com/b/pigscanfly/archive/2009/08/06/stack-walking-in-xperf.aspx) first. Then do:
-
-  * Start xperf as
-
-        xperf -on Latency -stackwalk profile
-
-  * Run your application.
-
-  * Save the data.
-`
-        xperf -d output.etl
-
-  * Start the visualizer:
-
-        xperf output.etl
-
-  * In _Trace_ menu, select _Load Symbols_. _Configure Symbol Paths_ if necessary.
-
-  * Select an area of interest on the _CPU sampling graph_, right-click, and select _Summary Table_.
-
-  * In the _Columns_ menu, make sure the _Stack_ column is enabled and visible.
-
-  * Right click on a row, choose _Export Full Table_, and save to _output.csv_.
-
-  * Then invoke gprof2dot as
-
-        gprof2dot.py -f xperf output.csv | dot -Tpng -o output.png
 
 ### VTune
 
