@@ -11,7 +11,6 @@ It can:
     * [VTune](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)
     * [Very Sleepy](https://www.codersnotes.com/sleepy/)
     * [Python profilers](https://docs.python.org/3/library/profile.html#profile-stats)
-    * [Java's HPROF](https://docs.oracle.com/javase/7/docs/technotes/samples/hprof.html)
     * prof, [gprof](https://sourceware.org/binutils/docs/gprof/)
     * [DTrace](https://en.wikipedia.org/wiki/DTrace)
     * stackcollapse from [FlameGraph](https://github.com/brendangregg/FlameGraph)
@@ -90,8 +89,8 @@ Options:
                         eliminate edges below this threshold [default: 0.1]
   -f FORMAT, --format=FORMAT
                         profile format: axe, callgrind, collapse, dtrace,
-                        hprof, json, perf, prof, pstats, sleepy or
-                        xperf [default: prof]
+                        json, perf, prof, pstats, sleepy or xperf
+                        [default: prof]
   --total=TOTALMETHOD   preferred method of calculating total time: callratios
                         or callstacks (affects only perf, dtrace and collapse
                         formats) [default: callratios]
@@ -213,13 +212,6 @@ See also [Kirill Rogozhin's blog post](http://web.archive.org/web/20130506045856
     python -m cProfile -o output.pstats path/to/your/script arg1 arg2
     gprof2dot.py -f pstats output.pstats | dot -Tpng -o output.png
 
-### Java HPROF
-
-    java -agentlib:hprof=cpu=samples ...
-    gprof2dot.py -f hprof java.hprof.txt | dot -Tpng -o output.png
-
-See [Russell Power's blog post](http://web.archive.org/web/20220122110828/http://rjp.io/2012/07/03/java-profiling/) for details.
-
 ### DTrace
 
     dtrace -x ustackframes=100 -n 'profile-97 /pid == 12345/ { @[ustack()] = count(); } tick-60s { exit(0); }' -o out.user_stacks
@@ -249,6 +241,11 @@ Example usage:
   * Py-spy
 
         py-spy record -p <pidfile> -f raw -o out.collapse
+        gprof2dot.py -f collapse out.collapse | dot -Tpng -o output.png
+
+  * Java, with [async-profiler](https://github.com/async-profiler/async-profiler)
+
+        asprof -d 30 -o collapsed -f out.collapse <pid>
         gprof2dot.py -f collapse out.collapse | dot -Tpng -o output.png
 
 ## Compare Example

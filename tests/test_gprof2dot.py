@@ -43,7 +43,6 @@ FORMATS = [
     "axe",
     "callgrind",
     "collapse",
-    "hprof",
     "json",
     "perf",
     "prof",
