@@ -184,16 +184,18 @@ If you're not familiar with xperf then read [this excellent article](https://blo
 
         gprof2dot.py -f xperf output.csv | dot -Tpng -o output.png
 
-### VTune Amplifier XE
+### VTune
 
   * Collect profile data as (also can be done from GUI):
 
-        amplxe-cl -collect hotspots -result-dir output -- your-app
+        vtune -collect hotspots -result-dir output -- your-app
 
   * Visualize profile data as:
 
-        amplxe-cl -report gprof-cc -result-dir output -format text -report-output output.txt
+        vtune -report gprof-cc -result-dir output -format text -report-output output.txt
         gprof2dot.py -f axe output.txt | dot -Tpng -o output.png
+
+  Older releases (VTune Amplifier XE) name the command `amplxe-cl` instead of `vtune`.
 
 See also [Kirill Rogozhin's blog post](http://web.archive.org/web/20130506045856/http://software.intel.com:80/en-us/blogs/2013/04/05/making-visualized-call-graph-from-intel-vtune-amplifier-xe-results).
 
@@ -202,15 +204,21 @@ See also [Kirill Rogozhin's blog post](http://web.archive.org/web/20130506045856
     /path/to/your/executable arg1 arg2
     gprof path/to/your/executable | gprof2dot.py | dot -Tpng -o output.png
 
-### python profile
-
-    python -m profile -o output.pstats path/to/your/script arg1 arg2
-    gprof2dot.py -f pstats output.pstats | dot -Tpng -o output.png
-
-### python cProfile (formerly known as lsprof)
+### python cProfile
 
     python -m cProfile -o output.pstats path/to/your/script arg1 arg2
     gprof2dot.py -f pstats output.pstats | dot -Tpng -o output.png
+
+The pure-Python `profile` module writes the same format, but it is deprecated
+as of Python 3.15.
+
+### python sampling profiler (Python 3.15+)
+
+    python -m profiling.sampling --collapsed -o output.collapse path/to/your/script arg1 arg2
+    gprof2dot.py -f collapse output.collapse | dot -Tpng -o output.png
+
+Its `--pstats` output also works with `-f pstats`, but only if gprof2dot runs
+under Python 3.15 or later, because older `pstats` modules can't read it.
 
 ### DTrace
 

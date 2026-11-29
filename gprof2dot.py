@@ -1260,7 +1260,7 @@ class GprofParser(Parser):
 #       -knob enable-call-counts=true (no call counts, ever), or
 #       -show-as=samples (results are quoted in seconds regardless).
 class AXEParser(Parser):
-    "Parser for VTune Amplifier XE 2013 gprof-cc report output."
+    "Parser for Intel VTune gprof-cc report output (`vtune -report gprof-cc`)."
 
     def __init__(self, fp):
         Parser.__init__(self)
@@ -1931,9 +1931,10 @@ class PerfParser(LineParser):
     def parse_call(self):
         line = self.consume()
         mo = self.call_re.match(line)
-        assert mo
-        if not mo:  # pragma: no cover
-            return None
+        if not mo:
+            sys.stderr.write('error: unexpected perf script line: %r\n' % line)
+            sys.stderr.write('note: gprof2dot needs call chains; record with `perf record -g`\n')
+            sys.exit(1)
 
         function_name = mo.group('symbol')
 
@@ -2068,11 +2069,11 @@ class XPerfParser(Parser):
 
 
 class SleepyParser(Parser):
-    """Parser for GNU gprof output.
+    """Parser for Very Sleepy profile output (.sleepy capture files).
 
     See also:
     - http://www.codersnotes.com/sleepy/
-    - http://sleepygraph.sourceforge.net/
+    - https://github.com/VerySleepy/verysleepy
     """
 
     stdinInput = False
@@ -2250,7 +2251,7 @@ class PstatsParser:
         return self.profile
 
 class DtraceParser(LineParser):
-    """Parser for linux perf callgraph output.
+    """Parser for DTrace aggregated ustack() output.
 
     It expects output generated with
 
