@@ -1915,20 +1915,33 @@ class PerfParser(LineParser):
             function[TOTAL_SAMPLES] += 1
 
     def parse_callchain(self):
-        callchain = []
+        frames = []
         while self.lookahead():
-            function = self.parse_call()
-            if function is None:
-                break
-            callchain.append(function)
+            frames.append(self.parse_call())
         if self.lookahead() == '':
             self.consume()
+
+        # perf prints inlined frames as "addr func+off (inlined)".  The frame
+        # they were inlined into isn't always next, nor at the same address,
+        # so attribute each one to the module of the real frame in this call
+        # chain with the nearest address, as modules are mapped far apart.
+        real_frames = [(int(address, 16), module) for address, _, module in frames if module != 'inlined']
+        callchain = []
+        for address, function_name, module in frames:
+            if module == 'inlined':
+                if real_frames:
+                    address = int(address, 16)
+                    module = min(real_frames, key=lambda frame: abs(frame[0] - address))[1]
+                else:
+                    module = None
+            callchain.append(self.get_function(function_name, module))
         return callchain
 
     call_re = re.compile(r'^\s+(?P<address>[0-9a-fA-F]+)\s+(?P<symbol>.*)\s+\((?P<module>.*)\)$')
     addr2_re = re.compile(r'\+0x[0-9a-fA-F]+$')
 
     def parse_call(self):
+        """Parse one call chain line into an (address, function name, module) tuple."""
         line = self.consume()
         mo = self.call_re.match(line)
         if not mo:
@@ -1945,15 +1958,17 @@ class PerfParser(LineParser):
         if not function_name or function_name == '[unknown]':
             function_name = mo.group('address')
 
-        module = mo.group('module')
+        return mo.group('address'), function_name, mo.group('module')
 
-        function_id = function_name + ':' + module
+    def get_function(self, function_name, module):
+        function_id = function_name + ':' + (module or '')
 
         try:
             function = self.profile.functions[function_id]
         except KeyError:
             function = Function(function_id, function_name)
-            function.module = os.path.basename(module)
+            if module is not None:
+                function.module = os.path.basename(module)
             function[SAMPLES] = 0
             function[TOTAL_SAMPLES] = 0
             self.profile.add_function(function)

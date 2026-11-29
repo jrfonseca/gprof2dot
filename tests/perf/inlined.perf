@@ -1,0 +1,798 @@
+inl  943280 463250.443211:     999999 cpu_atom/cycles/P: 
+	ffffffff8af7ab46 [unknown] ([unknown])
+	ffffffff8a1309ba [unknown] ([unknown])
+	ffffffff8a130f25 [unknown] ([unknown])
+	ffffffff8a131c5f [unknown] ([unknown])
+	ffffffff8a13331d [unknown] ([unknown])
+	ffffffff8a117b28 [unknown] ([unknown])
+	ffffffff8a118161 [unknown] ([unknown])
+	ffffffff8a11838f [unknown] ([unknown])
+	ffffffff89c8a9de [unknown] ([unknown])
+	ffffffff8af966c0 [unknown] ([unknown])
+	ffffffff89a0012b [unknown] ([unknown])
+	    79d5e1267dab __GI_mprotect+0xb (inlined)
+	    79d5e1252440 _dl_protect_relro+0x1210 (inlined)
+	    79d5e1252440 _dl_relocate_object+0x1210 (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+	    79d5e12646e1 dl_main+0x1c01 (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+	    79d5e1260f35 _dl_sysdep_start+0x85 (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+	    79d5e126274d _dl_start_final+0x58d (inlined)
+	    79d5e126274d _dl_start+0x58d (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+	    79d5e1261537 _start+0x7 (/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+
+inl  943280 463250.443570:     999999 cpu_atom/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.444108:    1590484 cpu_atom/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.444898:    2489070 cpu_atom/cycles/P: 
+	    5966d174c185 compute+0x25 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.445972:    3367983 cpu_atom/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.447488:     999999 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.447788:     999999 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.448300:    2000085 cpu_core/cycles/P: 
+	    5966d174c1b7 mix+0x27 (inlined)
+	    5966d174c1b7 outer+0x27 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.449048:    2725939 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.450154:    3825142 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.451595:    4564390 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.453304:    5011298 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.454517:    5313062 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.455890:    5944446 cpu_core/cycles/P: 
+	    5966d174c1b5 mix+0x25 (inlined)
+	    5966d174c1b5 outer+0x25 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.457455:    6862918 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.459120:    7293548 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.460895:    7780547 cpu_core/cycles/P: 
+	    5966d174c1b2 mix+0x22 (inlined)
+	    5966d174c1b2 outer+0x22 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.462744:    8106783 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.464653:    8324616 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.466581:    8412369 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.468524:    8515446 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.470487:    8597937 cpu_core/cycles/P: 
+	    5966d174c1c3 outer+0x33 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.472460:    8653219 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.474443:    8691552 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.476431:    8717594 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.478423:    8735225 cpu_core/cycles/P: 
+	    5966d174c1b5 mix+0x25 (inlined)
+	    5966d174c1b5 outer+0x25 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.480418:    8745867 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.482415:    8753204 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.484413:    8757534 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.486411:    8760920 cpu_core/cycles/P: 
+	    5966d174c1b2 mix+0x22 (inlined)
+	    5966d174c1b2 outer+0x22 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.488410:    8764023 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.490409:    8766473 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.492409:    8766866 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.494409:    8767233 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.496408:    8767699 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.498471:    8768338 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.500463:    8729346 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.502453:    8719559 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.504468:    8734467 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.506462:    8742308 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.508554:    8731528 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.510549:    8739936 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.512527:    8672710 cpu_core/cycles/P: 
+	    5966d174c1b5 mix+0x25 (inlined)
+	    5966d174c1b5 outer+0x25 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.514512:    8704830 cpu_core/cycles/P: 
+	    5966d174c17d mix+0x1d (inlined)
+	    5966d174c17d compute+0x1d (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.516502:    8726758 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.518496:    8740625 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.520525:    8754292 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.522597:    8744557 cpu_core/cycles/P: 
+	    5966d174c17d mix+0x1d (inlined)
+	    5966d174c17d compute+0x1d (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.524642:    8689494 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.526612:    8609220 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.528615:    8643840 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.530629:    8652075 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.532668:    8634568 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.534759:    8631286 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.536792:    8517264 cpu_core/cycles/P: 
+	    5966d174c1b7 mix+0x27 (inlined)
+	    5966d174c1b7 outer+0x27 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.538964:    8481787 cpu_core/cycles/P: 
+	    5966d174c1b7 mix+0x27 (inlined)
+	    5966d174c1b7 outer+0x27 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.541051:    8334720 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.542990:    8230465 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.544973:    8332668 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.546932:    8360365 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.548864:    8392298 cpu_core/cycles/P: 
+	    5966d174c1b2 mix+0x22 (inlined)
+	    5966d174c1b2 outer+0x22 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.550808:    8494366 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.552775:    8571746 cpu_core/cycles/P: 
+	    5966d174c17d mix+0x1d (inlined)
+	    5966d174c17d compute+0x1d (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.554863:    8618931 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.557057:    8545815 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.559075:    8362372 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.561076:    8333894 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.563035:    8354367 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.565003:    8396442 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.566990:    8443168 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.568944:    8450398 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.570947:    8536657 cpu_core/cycles/P: 
+	    5966d174c1a0 mix+0x10 (inlined)
+	    5966d174c1a0 outer+0x10 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.573141:    8539829 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.575150:    8376652 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.577101:    8305790 cpu_core/cycles/P: 
+	    5966d174c17a mix+0x1a (inlined)
+	    5966d174c17a compute+0x1a (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.578399:     999999 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.578677:     999999 cpu_core/cycles/P: 
+	    5966d174c17d mix+0x1d (inlined)
+	    5966d174c17d compute+0x1d (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.579194:    1776744 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.579960:    2685561 cpu_core/cycles/P: 
+	    5966d174c1b7 mix+0x27 (inlined)
+	    5966d174c1b7 outer+0x27 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.581013:    3695533 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.582268:    4470131 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.583736:    5108480 cpu_core/cycles/P: 
+	    5966d174c187 compute+0x27 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.585352:    5717900 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.586996:    6020128 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.588745:    6447064 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.590593:    6751952 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.592365:    6881597 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.594034:    7080752 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.595760:    7566072 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.597595:    7937687 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.599511:    8117215 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.601415:    8238466 cpu_core/cycles/P: 
+	    5966d174c1b7 mix+0x27 (inlined)
+	    5966d174c1b7 outer+0x27 (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.603349:    8379167 cpu_core/cycles/P: 
+	    5966d174c1ac mix+0x1c (inlined)
+	    5966d174c1ac outer+0x1c (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.605300:    8452066 cpu_core/cycles/P: 
+	    5966d174c174 mix+0x14 (inlined)
+	    5966d174c174 compute+0x14 (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.607271:    8543992 cpu_core/cycles/P: 
+	    5966d174c17f mix+0x1f (inlined)
+	    5966d174c17f compute+0x1f (/tmp/inl)
+	    5966d174c059 main+0x19 (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
+inl  943280 463250.609280:    8570151 cpu_core/cycles/P: 
+	    5966d174c168 mix+0x8 (inlined)
+	    5966d174c168 compute+0x8 (/tmp/inl)
+	    5966d174c19d outer+0xd (inlined)
+	    5966d174c05e main+0x1e (/tmp/inl)
+	    79d5e102a1c9 __libc_start_call_main+0x79 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    79d5e102a28a __libc_start_main_impl+0x8a (inlined)
+	    5966d174c094 _start+0x24 (/tmp/inl)
+
