@@ -69,4 +69,4 @@ Formatted with `ruff format` (single quotes kept) and linted with `ruff check` (
 
 ## Release
 
-The version lives in `setup.cfg` (`version = YYYY.MM.DD`). Pushing a git tag makes the GitHub Actions `deploy` job build and upload to PyPI and create a GitHub release.
+The version lives in `setup.cfg` (`version = YYYY.MM.DD`). To release, bump it, commit, and push a tag with exactly that name. The `deploy` job in `.github/workflows/build.yml` then checks the tag matches the version, builds, uploads to PyPI through Trusted Publishing (environment `pypi`, no tokens), and creates a GitHub release whose notes list every commit since the previous tag, followed by the generated PR notes.
