@@ -1,0 +1,19 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)\n0×"];
+	0 -> 1 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	1 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="A\n100.00%\n(0.00%)\n0×"];
+	1 -> 2 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	1 -> 4 [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="40.00%", labeldistance="1.60", penwidth="1.60"];
+	1 -> 5 [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="40.00%", labeldistance="1.60", penwidth="1.60"];
+	2 [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="B\n20.00%\n(0.00%)\n0×"];
+	2 -> 3 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	3 [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="C\n20.00%\n(20.00%)\n1×"];
+	3 -> 4 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="", labeldistance="0.80", penwidth="0.80"];
+	4 [color="#0ba84a", fontcolor="#ffffff", fontsize="10.00", label="D\n40.00%\n(40.00%)\n2×"];
+	4 -> 1 [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="", labeldistance="1.60", penwidth="1.60"];
+	5 [color="#0ba84a", fontcolor="#ffffff", fontsize="10.00", label="E\n40.00%\n(40.00%)\n1×"];
+}

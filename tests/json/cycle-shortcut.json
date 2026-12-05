@@ -1,0 +1,46 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Within the cycle A, B, C, D, the entry A reaches D both directly and through B and C, so D must rank one call away from A, not three."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "A"
+    },
+    {
+      "name": "B"
+    },
+    {
+      "name": "C"
+    },
+    {
+      "name": "D"
+    },
+    {
+      "name": "E"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 3, 2, 1, 0 ],
+      "cost": [ 2 ]
+    },
+    {
+      "callchain": [ 4, 3, 2, 1, 0 ],
+      "cost": [ 1 ]
+    },
+    {
+      "callchain": [ 4, 1, 0 ],
+      "cost": [ 3 ]
+    },
+    {
+      "callchain": [ 5, 1, 4, 1, 0 ],
+      "cost": [ 4 ]
+    }
+  ]
+}

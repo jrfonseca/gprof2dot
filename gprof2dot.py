@@ -666,54 +666,21 @@ class Profile(Object):
         return cycle[outevent]
 
     def _rank_cycle_function(self, cycle, function, ranks):
-        """Dijkstra's shortest paths algorithm.
+        """Rank each member of the cycle by its distance in calls from function.
 
-        See also:
-        - http://en.wikipedia.org/wiki/Dijkstra's_algorithm
+        Every call is one step, so a breadth-first search finds the shortest
+        distances.
         """
 
-        import heapq
-
-        Q = []
-        Qd = {}
-        p = {}
-        visited = {function}
-
         ranks[function] = 0
-        for call in function.calls.values():
-            if call.callee_id != function.id:
+        queue = collections.deque([function])
+        while queue:
+            member = queue.popleft()
+            for call in member.calls.values():
                 callee = self.functions[call.callee_id]
-                if callee.cycle is cycle:
-                    ranks[callee] = 1
-                    item = [ranks[callee], function, callee]
-                    heapq.heappush(Q, item)
-                    Qd[callee] = item
-
-        while Q:
-            _cost, parent, member = heapq.heappop(Q)
-            if member not in visited:
-                p[member] = parent
-                visited.add(member)
-                for call in member.calls.values():
-                    if call.callee_id != member.id:
-                        callee = self.functions[call.callee_id]
-                        if callee.cycle is cycle:
-                            member_rank = ranks[member]
-                            rank = ranks.get(callee)
-                            if rank is not None:
-                                if rank > 1 + member_rank:
-                                    rank = 1 + member_rank
-                                    ranks[callee] = rank
-                                    Qd_callee = Qd[callee]
-                                    Qd_callee[0] = rank
-                                    Qd_callee[1] = member
-                                    heapq._siftdown(Q, 0, Q.index(Qd_callee))
-                            else:
-                                rank = 1 + member_rank
-                                ranks[callee] = rank
-                                item = [rank, member, callee]
-                                heapq.heappush(Q, item)
-                                Qd[callee] = item
+                if callee.cycle is cycle and callee not in ranks:
+                    ranks[callee] = ranks[member] + 1
+                    queue.append(callee)
 
     def _call_ratios_cycle(
         self, cycle, function, ranks, call_ratios, call_counts, visited
