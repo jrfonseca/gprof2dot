@@ -186,6 +186,7 @@ OPTION_CASES = sorted(
                 '--show-samples',
             ],
         ),
+        ('pstats', 'memtrail', 'full-path', ['--full-path']),
         ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
         ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
         ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
