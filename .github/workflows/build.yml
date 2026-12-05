@@ -2,6 +2,14 @@ name: build
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
+# Cancel superseded runs of the same branch or PR, but never a tag (release) run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -30,6 +38,8 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: test
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # gh release create
     steps:
     - uses: actions/checkout@v7
       with:
