@@ -50,6 +50,7 @@ EXIT_UNSUPPORTED = 77
 MULTIPLICATION_SIGN = chr(0xD7)
 DEFAULT_TIME_FORMAT = "%.7g"
 timeFormat = DEFAULT_TIME_FORMAT
+fullPath = False
 
 
 def times(x):
@@ -2152,9 +2153,10 @@ class PstatsParser:
 
     def get_function_name(self, key):
         filename, line, name = key
-        module = os.path.splitext(filename)[0]
-        module = os.path.basename(module)
-        return "%s:%d:%s" % (module, line, name)
+        if not fullPath:
+            module = os.path.splitext(filename)[0]
+            filename = os.path.basename(module)
+        return "%s:%d:%s" % (filename, line, name)
 
     def get_function(self, key):
         try:
@@ -3123,7 +3125,7 @@ def openInput(path):
 def main(argv=sys.argv[1:]):
     """Main program."""
 
-    global totalMethod, timeFormat
+    global totalMethod, timeFormat, fullPath
 
     formatNames = list(formats.keys())
     formatNames.sort()
@@ -3247,6 +3249,13 @@ with '%%', a dump of all available information is performed for selected entries
  after removal of leading '%%'.
 """,
     )
+    argparser.add_argument(
+        '--full-path',
+        action="store_true",
+        dest="full_path",
+        default=False,
+        help="show full source file paths in pstats function names",
+    )
     # add option to create subtree or show paths
     argparser.add_argument(
         '-z',
@@ -3344,6 +3353,7 @@ with '%%', a dump of all available information is performed for selected entries
 
     totalMethod = options.totalMethod
     timeFormat = options.time_format
+    fullPath = options.full_path
 
     try:
         Format = formats[options.format]
