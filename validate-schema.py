@@ -23,7 +23,9 @@ def main():
     for arg in sys.argv[1:]:
         with open(arg, encoding='utf-8-sig') as fp:
             instance = json.load(fp)
-        errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.absolute_path))
+        errors = sorted(
+            validator.iter_errors(instance), key=lambda e: list(e.absolute_path)
+        )
         for error in errors:
             path = '/'.join(str(p) for p in error.absolute_path)
             print('%s: /%s: %s' % (arg, path, error.message), file=sys.stderr)

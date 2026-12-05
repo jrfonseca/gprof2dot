@@ -6,7 +6,8 @@ def pytest_addoption(parser):
         '--force-refs',
         action='store_true',
         default=False,
-        help='(re)generate the reference outputs instead of checking against them')
+        help='(re)generate the reference outputs instead of checking against them',
+    )
 
 
 @pytest.fixture

@@ -87,8 +87,11 @@ def render(dot, png):
 def check_reference(actual, ref, force_refs):
     """Diff actual against ref, recording ref when missing or forced."""
     if not force_refs and not ref.exists() and ON_CI:
-        pytest.fail('missing reference: %s (run the tests locally and commit it)'
-                    % ref.relative_to(TESTS_DIR), pytrace=False)
+        pytest.fail(
+            'missing reference: %s (run the tests locally and commit it)'
+            % ref.relative_to(TESTS_DIR),
+            pytrace=False,
+        )
     if force_refs or not ref.exists():
         shutil.copy(actual, ref)
         pytest.skip('reference recorded: %s' % ref.relative_to(TESTS_DIR))
@@ -96,8 +99,11 @@ def check_reference(actual, ref, force_refs):
     ref_lines = ref.read_text(encoding='UTF-8').splitlines(keepends=True)
     actual_lines = actual.read_text(encoding='UTF-8').splitlines(keepends=True)
     if ref_lines != actual_lines:
-        diff = ''.join(difflib.unified_diff(
-            ref_lines, actual_lines, fromfile=str(ref), tofile=str(actual)))
+        diff = ''.join(
+            difflib.unified_diff(
+                ref_lines, actual_lines, fromfile=str(ref), tofile=str(actual)
+            )
+        )
         pytest.fail('output differs from reference:\n' + diff, pytrace=False)
 
 
@@ -113,15 +119,15 @@ def check_graph(dot, ref_dot, force_refs):
 # Sorted, so that every pytest-xdist worker collects the same tests in the
 # same order.
 FORMAT_CASES = sorted(
-    (fmt, profile)
-    for fmt in FORMATS
-    for profile in (TESTS_DIR / fmt).glob('*.' + fmt)
+    (fmt, profile) for fmt in FORMATS for profile in (TESTS_DIR / fmt).glob('*.' + fmt)
 )
 
 
 @pytest.mark.parametrize(
-    'fmt,profile', FORMAT_CASES,
-    ids=['%s-%s' % (fmt, profile.stem) for fmt, profile in FORMAT_CASES])
+    'fmt,profile',
+    FORMAT_CASES,
+    ids=['%s-%s' % (fmt, profile.stem) for fmt, profile in FORMAT_CASES],
+)
 def test_format(fmt, profile, tmp_path, force_refs):
     dot = tmp_path / (profile.stem + '.dot')
     run_gprof2dot('-f', fmt, '-o', dot, profile)
@@ -137,41 +143,61 @@ COMPARE_CASES = sorted(
 
 
 @pytest.mark.parametrize(
-    'fmt,case_dir', COMPARE_CASES,
-    ids=['%s-%s' % (fmt, case_dir.name) for fmt, case_dir in COMPARE_CASES])
+    'fmt,case_dir',
+    COMPARE_CASES,
+    ids=['%s-%s' % (fmt, case_dir.name) for fmt, case_dir in COMPARE_CASES],
+)
 def test_compare(fmt, case_dir, tmp_path, force_refs):
     ext = '.txt' if fmt == 'axe' else '.' + fmt
     name1 = case_dir.name + '1'
     name2 = case_dir.name + '2'
     dot = tmp_path / (name1 + '.dot')
-    run_gprof2dot('-f', fmt, '-o', dot, '--compare',
-                  case_dir / (name1 + ext), case_dir / (name2 + ext))
+    run_gprof2dot(
+        '-f',
+        fmt,
+        '-o',
+        dot,
+        '--compare',
+        case_dir / (name1 + ext),
+        case_dir / (name2 + ext),
+    )
     check_graph(dot, case_dir / (name1 + '.orig.dot'), force_refs)
 
 
 # Command line option variants, checked against <stem>.<name>.orig.dot next to
 # the (first) input.
-OPTION_CASES = sorted([
-    ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
-    ('collapse', 'synapse', 'callstacks', ['--total=callstacks']),
-    ('dtrace', 'go', 'callstacks', ['--total=callstacks']),
-    ('perf', 'glxgears', 'callstacks', ['--total=callstacks']),
-    ('perf', 'glxgears', 'path', ['-p', 'libGL']),
-    ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
-    ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
-    ('pstats', 'memtrail', 'labels', ['--node-label=self-time',
-                                      '--node-label=total-time',
-                                      '--time-format=%.3fs',
-                                      '--show-samples']),
-    ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
-    ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
-    ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
-])
+OPTION_CASES = sorted(
+    [
+        ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
+        ('collapse', 'synapse', 'callstacks', ['--total=callstacks']),
+        ('dtrace', 'go', 'callstacks', ['--total=callstacks']),
+        ('perf', 'glxgears', 'callstacks', ['--total=callstacks']),
+        ('perf', 'glxgears', 'path', ['-p', 'libGL']),
+        ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
+        ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
+        (
+            'pstats',
+            'memtrail',
+            'labels',
+            [
+                '--node-label=self-time',
+                '--node-label=total-time',
+                '--time-format=%.3fs',
+                '--show-samples',
+            ],
+        ),
+        ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
+        ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
+        ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
+    ]
+)
 
 
 @pytest.mark.parametrize(
-    'fmt,stem,name,args', OPTION_CASES,
-    ids=['%s-%s-%s' % case[:3] for case in OPTION_CASES])
+    'fmt,stem,name,args',
+    OPTION_CASES,
+    ids=['%s-%s-%s' % case[:3] for case in OPTION_CASES],
+)
 def test_options(fmt, stem, name, args, tmp_path, force_refs):
     profile = TESTS_DIR / fmt / (stem + '.' + fmt)
     dot = tmp_path / ('%s.%s.dot' % (stem, name))
@@ -188,14 +214,24 @@ COMPARE_OPTION_CASES = [
 
 
 @pytest.mark.parametrize(
-    'fmt,case,name,args', COMPARE_OPTION_CASES,
-    ids=['%s-%s-%s' % case[:3] for case in COMPARE_OPTION_CASES])
+    'fmt,case,name,args',
+    COMPARE_OPTION_CASES,
+    ids=['%s-%s-%s' % case[:3] for case in COMPARE_OPTION_CASES],
+)
 def test_compare_options(fmt, case, name, args, tmp_path, force_refs):
     case_dir = TESTS_DIR / 'compare' / fmt / case
     ext = '.' + fmt
     dot = tmp_path / ('%s1.%s.dot' % (case, name))
-    run_gprof2dot('-f', fmt, '-o', dot, '--compare', *args,
-                  case_dir / (case + '1' + ext), case_dir / (case + '2' + ext))
+    run_gprof2dot(
+        '-f',
+        fmt,
+        '-o',
+        dot,
+        '--compare',
+        *args,
+        case_dir / (case + '1' + ext),
+        case_dir / (case + '2' + ext),
+    )
     check_graph(dot, case_dir / ('%s1.%s.orig.dot' % (case, name)), force_refs)
 
 
@@ -248,14 +284,21 @@ def test_list_functions(capfd, tmp_path, force_refs):
 DUPNAMES_DIR = TESTS_DIR / 'collapse'
 DUPNAMES_CASES = [
     ('dupnames-root', ['--root=foo', DUPNAMES_DIR / 'dupnames.collapse']),
-    ('dupnames-compare-root', ['--compare', '--root=foo',
-                               DUPNAMES_DIR / 'dupnames.collapse',
-                               DUPNAMES_DIR / 'dupnames2.collapse']),
+    (
+        'dupnames-compare-root',
+        [
+            '--compare',
+            '--root=foo',
+            DUPNAMES_DIR / 'dupnames.collapse',
+            DUPNAMES_DIR / 'dupnames2.collapse',
+        ],
+    ),
 ]
 
 
 @pytest.mark.parametrize(
-    'name,args', DUPNAMES_CASES, ids=[name for name, args in DUPNAMES_CASES])
+    'name,args', DUPNAMES_CASES, ids=[name for name, args in DUPNAMES_CASES]
+)
 def test_dupnames(name, args, tmp_path, force_refs):
     actual = tmp_path / (name + '.txt')
     run_gprof2dot('-f', 'collapse', '-e0', '-n0', '-o', actual, *args)
@@ -266,7 +309,8 @@ JSON_PROFILES = sorted((TESTS_DIR / 'json').glob('*.json'))
 
 
 @pytest.mark.parametrize(
-    'profile', JSON_PROFILES, ids=[profile.stem for profile in JSON_PROFILES])
+    'profile', JSON_PROFILES, ids=[profile.stem for profile in JSON_PROFILES]
+)
 def test_json_schema(profile):
     # The JSON test inputs must conform to the documented schema.
     jsonschema = pytest.importorskip('jsonschema')
