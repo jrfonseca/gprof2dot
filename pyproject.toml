@@ -21,6 +21,7 @@ pythonpath = ["."]
 addopts = "-ra"
 
 [tool.coverage.run]
+branch = true
 include = [
     "gprof2dot.py",
 ]

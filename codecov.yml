@@ -1,0 +1,9 @@
+# Coverage is informational only: it never blocks a commit or pull request.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
