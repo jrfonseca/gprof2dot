@@ -24,7 +24,8 @@ def main():
         with open(arg, encoding='utf-8-sig') as fp:
             instance = json.load(fp)
         errors = sorted(
-            validator.iter_errors(instance), key=lambda e: list(e.absolute_path)
+            validator.iter_errors(instance),
+            key=lambda e: [str(p) for p in e.absolute_path],
         )
         for error in errors:
             path = '/'.join(str(p) for p in error.absolute_path)
