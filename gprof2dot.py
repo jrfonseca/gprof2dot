@@ -28,7 +28,6 @@ import re
 import textwrap
 import argparse
 import collections
-import locale
 import json
 import fnmatch
 import codecs
@@ -697,7 +696,7 @@ class Profile(Object):
                     Qd[callee] = item
 
         while Q:
-            cost, parent, member = heapq.heappop(Q)
+            _cost, parent, member = heapq.heappop(Q)
             if member not in visited:
                 p[member] = parent
                 visited.add(member)
@@ -1820,7 +1819,6 @@ class CallgrindParser(LineParser):
         _, values = line.split('=', 1)
         values = values.strip().split()
         calls = int(values[0])
-        call_position = values[1:]
         self.consume()
 
         self.parse_cost_line(calls)
@@ -2148,7 +2146,7 @@ class SleepyParser(Parser):
 
             mo = self._symbol_re.match(line)
             if mo:
-                symbol_id, module, procname, sourcefile, sourceline = mo.groups()
+                symbol_id, module, procname, _sourcefile, _sourceline = mo.groups()
 
                 function_id = ':'.join([module, procname])
 
@@ -2529,7 +2527,7 @@ class CollapseParser(LineParser):
         """
         mo = self.call_re.match(call)
         if mo:
-            name, module, line = mo.groups()
+            name, module, _line = mo.groups()
             func_id = "%s:%s" % (module, name)
         else:
             name = func_id = call

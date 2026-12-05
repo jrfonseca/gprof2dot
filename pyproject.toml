@@ -35,8 +35,8 @@ ignore = [
     "UP031",  # printf-style formatting is fine; converting it is pure churn
     # Baseline: violations present when ruff was adopted.  Remove one entry
     # at a time, fixing its violations, as time permits.
-    "C403", "C405", "F401", "F841", "FLY002", "I001", "PIE810",
-    "RUF012", "RUF059", "SIM102", "SIM103", "SIM114", "SIM115", "SIM118",
+    "C403", "C405", "FLY002", "I001", "PIE810",
+    "RUF012", "SIM102", "SIM103", "SIM114", "SIM115", "SIM118",
     "SIM201", "UP034",
 ]
 
