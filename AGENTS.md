@@ -32,7 +32,7 @@ uv run python -m pytest --force-refs
 # Run the tool manually
 python3 gprof2dot.py -f perf tests/perf/glxgears.perf | dot -Tpng -o out.png
 
-# Lint and format checks (ruff, codespell, actionlint, whitespace), as pre-commit.ci runs them
+# Lint and format checks (ruff, codespell, actionlint, whitespace, ...), as CI runs them
 uvx pre-commit run --all-files
 
 # Build sdist/wheel

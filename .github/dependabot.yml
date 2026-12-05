@@ -1,5 +1,5 @@
-# Only GitHub Actions: the test dependencies are unpinned (no committed
-# uv.lock), and pre-commit.ci updates the pre-commit hook versions.
+# Monthly updates, one pull request per ecosystem. The test dependencies are
+# unpinned (no committed uv.lock), so there is nothing to update for them.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -8,4 +8,12 @@ updates:
       interval: monthly
     groups:
       github-actions:
+        patterns: ["*"]
+  # The hook revisions in .pre-commit-config.yaml.
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      pre-commit:
         patterns: ["*"]

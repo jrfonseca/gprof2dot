@@ -11,6 +11,17 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
+  pre-commit:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/cache@v6
+      with:
+        path: ~/.cache/pre-commit
+        key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+    - name: pre-commit
+      run: pipx run pre-commit==4.7.0 run --all-files --show-diff-on-failure
+
   test:
     runs-on: ubuntu-24.04
     strategy:
@@ -33,11 +44,11 @@ jobs:
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
 
-  # Merge Dependabot's minor and patch updates once the tests pass.
+  # Merge Dependabot's minor and patch updates once the checks and tests pass.
   # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions
   automerge:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
-    needs: test
+    needs: [pre-commit, test]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -57,7 +68,7 @@ jobs:
   # https://docs.pypi.org/trusted-publishers/adding-a-publisher/
   deploy:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-    needs: test
+    needs: [pre-commit, test]
     runs-on: ubuntu-24.04
     environment:
       name: pypi

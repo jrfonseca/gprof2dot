@@ -1,7 +1,6 @@
-# Run locally with `uvx pre-commit run --all-files`; pre-commit.ci runs it on
-# every push and pull request and updates the hook versions.
-ci:
-  autoupdate_schedule: monthly
+# Run `uvx pre-commit run --all-files` by hand, or `uvx pre-commit install`
+# once to run these checks on every commit. CI runs them too, and Dependabot
+# updates the hook versions.
 
 # Profiler outputs and reference graphs are test data, kept byte for byte.
 exclude: ^tests/.*(?<!\.py)$|\.svg$
@@ -15,6 +14,7 @@ repos:
   - id: check-toml
   - id: check-yaml
   - id: end-of-file-fixer
+  - id: mixed-line-ending
   - id: trailing-whitespace
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: v0.17.6
@@ -29,3 +29,8 @@ repos:
   rev: v1.7.12
   hooks:
   - id: actionlint
+- repo: https://github.com/python-jsonschema/check-jsonschema
+  rev: 0.40.0
+  hooks:
+  - id: check-dependabot
+  - id: check-github-workflows
