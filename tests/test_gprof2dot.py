@@ -65,7 +65,7 @@ FORMATS_COMPARE = [
 
 HAVE_DOT = shutil.which('dot') is not None
 
-ON_CI = bool(os.environ.get('CI'))
+ON_CI = os.environ.get('CI', '').lower() not in ('', '0', 'false', 'no')
 
 
 def run_gprof2dot(*args):
