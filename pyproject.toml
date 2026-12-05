@@ -13,6 +13,7 @@ dev = [
     "pytest",
     "pytest-xdist",
     "pytest-cov",
+    "jsonschema",
 ]
 
 [tool.pytest.ini_options]

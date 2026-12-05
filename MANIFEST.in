@@ -17,3 +17,5 @@ recursive-include tests *.sleepy
 include tests/pstats/function-list.orig.txt
 include tests/conftest.py
 include tests/test_*.py
+include schema.json
+include validate-schema.py

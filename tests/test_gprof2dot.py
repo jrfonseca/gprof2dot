@@ -31,6 +31,7 @@ tests can run in parallel (pytest -n auto).
 """
 
 import difflib
+import json
 import os
 import re
 import shutil
@@ -259,3 +260,16 @@ def test_dupnames(name, args, tmp_path, force_refs):
     actual = tmp_path / (name + '.txt')
     run_gprof2dot('-f', 'collapse', '-e0', '-n0', '-o', actual, *args)
     check_reference(actual, DUPNAMES_DIR / (name + '.orig.txt'), force_refs)
+
+
+JSON_PROFILES = sorted((TESTS_DIR / 'json').glob('*.json'))
+
+
+@pytest.mark.parametrize(
+    'profile', JSON_PROFILES, ids=[profile.stem for profile in JSON_PROFILES])
+def test_json_schema(profile):
+    # The JSON test inputs must conform to the documented schema.
+    jsonschema = pytest.importorskip('jsonschema')
+    schema = json.loads((TESTS_DIR.parent / 'schema.json').read_text(encoding='utf-8'))
+    instance = json.loads(profile.read_text(encoding='utf-8-sig'))
+    jsonschema.Draft7Validator(schema).validate(instance)

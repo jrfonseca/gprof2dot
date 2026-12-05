@@ -34,6 +34,9 @@ python3 gprof2dot.py -f perf tests/perf/glxgears.perf | dot -Tpng -o out.png
 
 # Build sdist/wheel
 uv build
+
+# Validate JSON profiles against schema.json (the -f json format); tests do this for tests/json/
+uv run ./validate-schema.py profile.json...
 ```
 
 ### How the tests work (important caveats)
@@ -50,7 +53,7 @@ uv build
 The pipeline runs top to bottom through the file: **parse → derive → prune → write**.
 
 1. **Data model**: `Event` objects (`SAMPLES`, `CALLS`, `TIME`, `TIME_RATIO`, `TOTAL_TIME_RATIO`, `SAMPLES2`, `TOTAL_SAMPLES`, …) are keys into dict-like `Object`s. `Profile` holds `functions` (id → `Function`) and `cycles`. Each `Function` holds `calls` (callee_id → `Call`). Asking an object for an event it doesn't have raises `UndefinedEvent`.
-2. **Parsers**: one class per format, registered in the module-level `formats` dict (format name → parser class), which drives the `-f` choices. Base classes are `Parser` and `LineParser` (line-oriented text with `readline`/`lookahead`/`consume`/`eof`). The class attributes `stdinInput` and `multipleInput` tell `main()` how to open input: most parsers get a file object (stdin if no file is given), while `SleepyParser` and `PstatsParser` (`stdinInput = False`) get filenames, and `PstatsParser` accepts several (`multipleInput = True`). `JsonParser` implements the generic format described by `schema.json`.
+2. **Parsers**: one class per format, registered in the module-level `formats` dict (format name → parser class), which drives the `-f` choices. Base classes are `Parser` and `LineParser` (line-oriented text with `readline`/`lookahead`/`consume`/`eof`). The class attributes `stdinInput` and `multipleInput` tell `main()` how to open input: most parsers get a file object (stdin if no file is given), while `SleepyParser` and `PstatsParser` (`stdinInput = False`) get filenames, and `PstatsParser` accepts several (`multipleInput = True`). `JsonParser` implements the generic format described by `schema.json`. Keep `schema.json` and `JsonParser` in step; `test_json_schema` checks the JSON test inputs against the schema with `jsonschema`, a dev-only dependency.
 3. **Derived data**: each parser's `parse()` must end by filling in the events later stages need, usually `profile.validate()`, then `find_cycles()`, then `ratio(TIME_RATIO, SAMPLES)`, then `call_ratios(...)`/`integrate(TOTAL_TIME_RATIO, TIME_RATIO)`. `integrate` spreads time through the call graph and handles mutual recursion via `Cycle`s. The `--total=callstacks` alternative is read through the module global `totalMethod` (used by the perf and collapse parsers).
 4. **Pruning**: `Profile.prune` (node and edge thresholds, `-p` path filter), then `prune_root`/`prune_leaf` for `-z`/`-l` with `--depth`.
 5. **Output**: `Theme` instances (`TEMPERATURE_COLORMAP`, `PINK_COLORMAP`, `GRAY_COLORMAP`, `BW_COLORMAP`, `PRINT_COLORMAP`) map weights to colors. `DotWriter.graph()` emits the dot graph, and `DotWriter.graphs_compare()` handles `--compare` mode, which parses and prunes two profiles and shows the differences.
