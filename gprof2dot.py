@@ -191,11 +191,8 @@ totalMethod = DEFAULT_TOTAL_METHOD
 class Object:
     """Base class for all objects in profile which can store events."""
 
-    def __init__(self, events=None):
-        if events is None:
-            self.events = {}
-        else:
-            self.events = events
+    def __init__(self):
+        self.events = {}
 
     def __lt__(self, other):
         return id(self) < id(other)
@@ -280,9 +277,6 @@ class Function(Object):
         return name
 
     # TODO: write utility functions
-
-    def __repr__(self):
-        return self.name
 
     def dump(self, sep1=",\n\t", sep2=":=", sep3="\n"):
         """Returns as a string all information available in this Function object
@@ -792,17 +786,6 @@ class Profile(Object):
                 function[outevent] = partial
         return partials[function]
 
-    def aggregate(self, event):
-        """Aggregate an event for the whole profile."""
-
-        total = event.null()
-        for function in self.functions.values():
-            try:
-                total = event.aggregate(total, function[event])
-            except UndefinedEvent:
-                return
-        self[event] = total
-
     def ratio(self, outevent, inevent):
         assert outevent not in self
         assert inevent in self
@@ -889,24 +872,6 @@ class Profile(Object):
                 except (ZeroDivisionError, UndefinedEvent):
                     pass
 
-    def dump(self):
-        for function in self.functions.values():
-            sys.stderr.write('Function %s:\n' % (function.name,))
-            self._dump_events(function.events)
-            for call in function.calls.values():
-                callee = self.functions[call.callee_id]
-                sys.stderr.write('  Call %s:\n' % (callee.name,))
-                self._dump_events(call.events)
-        for cycle in self.cycles:
-            sys.stderr.write('Cycle:\n')
-            self._dump_events(cycle.events)
-            for function in cycle.functions:
-                sys.stderr.write('  Function %s\n' % (function.name,))
-
-    def _dump_events(self, events):
-        for event, value in events.items():
-            sys.stderr.write('    %s: %s\n' % (event.name, event.format(value)))
-
 
 ########################################################################
 # Parsers
@@ -928,12 +893,6 @@ class Struct:
 
     def __setattr__(self, name, value):
         self._attrs[name] = value
-
-    def __str__(self):
-        return str(self._attrs)
-
-    def __repr__(self):
-        return repr(self._attrs)
 
 
 class ParseError(Exception):  # pragma: no cover
@@ -1038,9 +997,6 @@ class JsonParser(Parser):
                     call[SAMPLES2] += cost
 
                 callee = caller
-
-        if False:
-            profile.dump()
 
         # compute derived data
         profile.validate()
