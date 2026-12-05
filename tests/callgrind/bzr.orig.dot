@@ -140,7 +140,7 @@ digraph {
 	"_get_chunked bzrlib.plugins.svn.fetch:791" [color="#0d0f74", fontcolor="#ffffff", fontsize="10.00", label="_get_chunked bzrlib.plugins.svn.fetch:791\n0.67%\n(0.00%)\n975×"];
 	"_get_chunked bzrlib.plugins.svn.fetch:791" -> "iter_files_bytes bzrlib.repository:2167" [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.66%\n1494×", labeldistance="0.50", penwidth="0.50"];
 	"_get_entries bzrlib.groupcompress:1929" [color="#0c5686", fontcolor="#ffffff", fontsize="10.00", label="_get_entries bzrlib.groupcompress:1929\n15.04%\n(0.53%)\n752070×"];
-	"_get_entries bzrlib.groupcompress:1929" -> "iter_entries bzrlib.index:1273" [arrowsize="0.38", color="#0c5385", fontcolor="#0c5385", fontsize="10.00", label="14.47%\n752070×", labeldistance="0.58", penwidth="0.58"];
+	"_get_entries bzrlib.groupcompress:1929" -> "iter_entries bzrlib.index:1273" [arrowsize="0.38", color="#0c5285", fontcolor="#0c5285", fontsize="10.00", label="14.47%\n752070×", labeldistance="0.58", penwidth="0.58"];
 	"_get_entry bzrlib.dirstate:1943" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="_get_entry bzrlib.dirstate:1943\n0.71%\n(0.05%)\n89497×"];
 	"_get_entry bzrlib.dirstate:1943" -> "_read_dirblocks_if_needed bzrlib.dirstate:2191" [arrowsize="0.35", color="#0d0e73", fontcolor="#0d0e73", fontsize="10.00", label="0.25%\n89497×", labeldistance="0.50", penwidth="0.50"];
 	"_get_entry bzrlib.workingtree_4:1660" [color="#0d0f73", fontcolor="#ffffff", fontsize="10.00", label="_get_entry bzrlib.workingtree_4:1660\n0.53%\n(0.03%)\n68536×"];
@@ -378,7 +378,7 @@ digraph {
 	"iter_changes bzrlib.tree:979" -> "iter_entries_by_dir bzrlib.inventory:824" [arrowsize="0.74", color="#30bd09", fontcolor="#30bd09", fontsize="10.00", label="55.45%\n156734×", labeldistance="2.22", penwidth="2.22"];
 	"iter_entries bzrlib.btree_index:1087" [color="#0d4f85", fontcolor="#ffffff", fontsize="10.00", label="iter_entries bzrlib.btree_index:1087\n13.89%\n(0.97%)\n2176657×"];
 	"iter_entries bzrlib.btree_index:1087" -> "_walk_through_internal_nodes bzrlib.btree_index:1054" [arrowsize="0.36", color="#0d4a83", fontcolor="#0d4a83", fontsize="10.00", label="12.89%\n1733003×", labeldistance="0.52", penwidth="0.52"];
-	"iter_entries bzrlib.index:1273" [color="#0c5385", fontcolor="#ffffff", fontsize="10.00", label="iter_entries bzrlib.index:1273\n14.47%\n(0.52%)\n752070×"];
+	"iter_entries bzrlib.index:1273" [color="#0c5285", fontcolor="#ffffff", fontsize="10.00", label="iter_entries bzrlib.index:1273\n14.47%\n(0.52%)\n752070×"];
 	"iter_entries bzrlib.index:1273" -> "iter_entries bzrlib.btree_index:1087" [arrowsize="0.37", color="#0d4f85", fontcolor="#0d4f85", fontsize="10.00", label="13.89%\n2176657×", labeldistance="0.56", penwidth="0.56"];
 	"iter_entries_by_dir bzrlib.inventory:824" [color="#31bd09", fontcolor="#ffffff", fontsize="10.00", label="iter_entries_by_dir bzrlib.inventory:824\n55.53%\n(0.10%)\n320170×"];
 	"iter_entries_by_dir bzrlib.inventory:824" -> "<sorted>" [arrowsize="0.35", color="#0d0d73", fontcolor="#0d0d73", fontsize="10.00", label="0.17%\n44707×", labeldistance="0.50", penwidth="0.50"];

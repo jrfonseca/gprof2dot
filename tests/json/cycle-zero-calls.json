@@ -1,0 +1,50 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Issue #33: within the cycle A, B, C, D, the calls B -> D and C -> D, D's only callers closer to the entry A, have zero cost, while D's own cost reaches it from Y, outside the cycle."
+    }
+  ],
+  "functions": [
+    {
+      "name": "X"
+    },
+    {
+      "name": "Y"
+    },
+    {
+      "name": "A"
+    },
+    {
+      "name": "B"
+    },
+    {
+      "name": "C"
+    },
+    {
+      "name": "D"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 5, 3, 2, 0 ],
+      "cost": [ 0 ]
+    },
+    {
+      "callchain": [ 5, 4, 2, 0 ],
+      "cost": [ 0 ]
+    },
+    {
+      "callchain": [ 3, 2, 0 ],
+      "cost": [ 5 ]
+    },
+    {
+      "callchain": [ 5, 1 ],
+      "cost": [ 10 ]
+    },
+    {
+      "callchain": [ 2, 5, 1 ],
+      "cost": [ 10 ]
+    }
+  ]
+}

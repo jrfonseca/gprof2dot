@@ -645,9 +645,12 @@ class Profile(Object):
             for callee, call_ratio in callees.items():
                 ranks = {}
                 call_ratios = {}
+                call_counts = {}
                 partials = {}
                 self._rank_cycle_function(cycle, callee, ranks)
-                self._call_ratios_cycle(cycle, callee, ranks, call_ratios, set())
+                self._call_ratios_cycle(
+                    cycle, callee, ranks, call_ratios, call_counts, set()
+                )
                 partial = self._integrate_cycle_function(
                     cycle,
                     callee,
@@ -655,6 +658,7 @@ class Profile(Object):
                     partials,
                     ranks,
                     call_ratios,
+                    call_counts,
                     outevent,
                     inevent,
                 )
@@ -717,7 +721,11 @@ class Profile(Object):
                                 heapq.heappush(Q, item)
                                 Qd[callee] = item
 
-    def _call_ratios_cycle(self, cycle, function, ranks, call_ratios, visited):
+    def _call_ratios_cycle(
+        self, cycle, function, ranks, call_ratios, call_counts, visited
+    ):
+        """Sum the ratios, and count the calls, into each member of the cycle
+        from the members ranked closer to the cycle's entry."""
         if function not in visited:
             visited.add(function)
             for call in function.calls.values():
@@ -725,8 +733,9 @@ class Profile(Object):
                     callee = self.functions[call.callee_id]
                     if callee.cycle is cycle and ranks[callee] > ranks[function]:
                         call_ratios[callee] = call_ratios.get(callee, 0.0) + call.ratio
+                        call_counts[callee] = call_counts.get(callee, 0) + 1
                         self._call_ratios_cycle(
-                            cycle, callee, ranks, call_ratios, visited
+                            cycle, callee, ranks, call_ratios, call_counts, visited
                         )
 
     def _integrate_cycle_function(
@@ -737,6 +746,7 @@ class Profile(Object):
         partials,
         ranks,
         call_ratios,
+        call_counts,
         outevent,
         inevent,
     ):
@@ -757,10 +767,18 @@ class Profile(Object):
                                 partials,
                                 ranks,
                                 call_ratios,
+                                call_counts,
                                 outevent,
                                 inevent,
                             )
-                            call_ratio = ratio(call.ratio, call_ratios[callee])
+                            # Split the callee's time between these calls in
+                            # proportion to their ratios, or evenly when they
+                            # are all zero, so it is counted once in total
+                            # (issue #33).
+                            if call_ratios[callee] > 0.0:
+                                call_ratio = ratio(call.ratio, call_ratios[callee])
+                            else:
+                                call_ratio = 1.0 / call_counts[callee]
                             call_partial = call_ratio * callee_partial
                             try:
                                 call[outevent] += call_partial
