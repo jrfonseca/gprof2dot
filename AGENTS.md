@@ -52,6 +52,22 @@ uv run ./validate-schema.py profile.json...
 - Prefer testing through input files and the command line, which are stable interfaces: add a profile under `tests/<format>/` (a hand-written `tests/json/*.json` profile is the easiest way to build a specific call graph), or an `OPTION_CASES` entry for an option. Avoid tests that build or inspect internal objects (`Profile`, `Function`, `Call`, …) directly, since those can change at any time. The exception is a targeted unit test aimed squarely at a particular class or function.
 - To add a test case, drop a profile file into `tests/<format>/` with the format name as its extension. A new format also has to be added to `FORMATS` in `tests/test_gprof2dot.py`, and its extension to `MANIFEST.in` (test data ships in the sdist).
 
+### Generating fresh profiles
+
+`tests/generate/generate.py` builds a small sample program (`sample.c` plus the `libsample.so` shared library: a few call levels, a function with two callers, and a `ping`/`pong` cycle), profiles it with whichever of perf, callgrind and gprof are installed, and profiles its Python counterpart `sample.py` with cProfile and, on Python >= 3.15, the sampling profiler (pstats and collapsed output). Use it when a new profiler version comes out, so gprof2dot gets tested on that version's real output.
+
+```sh
+python3 tests/generate/generate.py                      # all tools
+python3 tests/generate/generate.py perf callgrind       # just some (perf, callgrind, gprof, python)
+python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)"   # extra interpreter
+```
+
+- Run it by hand, never in CI: the output depends on the machine, the timing and the tool versions.
+- Outputs go to `tests/<format>/sample-<tool><version>.<format>` (e.g. `tests/perf/sample-perf6.17.perf`), so profiles from successive versions sit side by side. Rerunning with the same versions overwrites them. Commit a new file only for a new version, not for a rerun.
+- The script replaces the temporary build directory with `/tmp/sample`, the repository with `.` and the home directory with `~`, and warns when the host name appears in the output. Check the files for anything machine-specific before committing.
+- Then record the references (the Python 3.15 sampler's pstats needs `uv run --isolated -p 3.15 python -m pytest -k sample-`, because older Pythons can't read it), look at the graphs, and commit inputs and references together.
+- dtrace/bpftrace aren't covered: they need root, and bpftrace's output isn't in the DTrace format the `dtrace` parser reads.
+
 ## Architecture (gprof2dot.py)
 
 The pipeline runs top to bottom through the file: **parse → derive → prune → write**.

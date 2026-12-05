@@ -1,0 +1,25 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="~:0:<built-in method builtins.exec>\n99.98%\n(0.00%)\n1×", tooltip="~"];
+	0 -> 11 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="99.98%\n1×", labeldistance="4.00", penwidth="4.00"];
+	2 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample:49:main\n99.98%\n(0.01%)\n1×", tooltip="./tests/generate/sample.py"];
+	2 -> 7 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="99.96%\n1×", labeldistance="4.00", penwidth="4.00"];
+	5 [color="#0c5185", fontcolor="#ffffff", fontsize="10.00", label="sample:27:ping\n14.21%\n(8.28%)\n700×", tooltip="./tests/generate/sample.py"];
+	5 -> 6 [arrowsize="0.36", color="#0d4a84", fontcolor="#0d4a84", fontsize="10.00", label="13.02%\n100×", labeldistance="0.52", penwidth="0.52"];
+	6 [color="#0d4a84", fontcolor="#ffffff", fontsize="10.00", label="sample:33:pong\n13.02%\n(5.92%)\n600×", tooltip="./tests/generate/sample.py"];
+	6 -> 5 [arrowsize="0.35", color="#0d4582", fontcolor="#0d4582", fontsize="10.00", label="12.03%\n100×", labeldistance="0.50", penwidth="0.50"];
+	7 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample:39:run\n99.96%\n(0.05%)\n1×", tooltip="./tests/generate/sample.py"];
+	7 -> 5 [arrowsize="0.38", color="#0c5185", fontcolor="#0c5185", fontsize="10.00", label="14.21%\n100×", labeldistance="0.57", penwidth="0.57"];
+	7 -> 9 [arrowsize="0.65", color="#0aac39", fontcolor="#0aac39", fontsize="10.00", label="42.71%\n100×", labeldistance="1.71", penwidth="1.71"];
+	7 -> 10 [arrowsize="0.66", color="#0aac38", fontcolor="#0aac38", fontsize="10.00", label="42.99%\n100×", labeldistance="1.72", penwidth="1.72"];
+	8 [color="#d1d806", fontcolor="#ffffff", fontsize="10.00", label="sample:8:mix\n74.09%\n(74.09%)\n102400×", tooltip="./tests/generate/sample.py"];
+	9 [color="#0aac39", fontcolor="#ffffff", fontsize="10.00", label="sample:15:fill\n42.71%\n(6.40%)\n100×", tooltip="./tests/generate/sample.py"];
+	9 -> 8 [arrowsize="0.60", color="#0ba35e", fontcolor="#0ba35e", fontsize="10.00", label="36.32%\n51200×", labeldistance="1.45", penwidth="1.45"];
+	10 [color="#0aac38", fontcolor="#ffffff", fontsize="10.00", label="sample:20:digest\n42.99%\n(5.22%)\n100×", tooltip="./tests/generate/sample.py"];
+	10 -> 8 [arrowsize="0.61", color="#0ba556", fontcolor="#0ba556", fontsize="10.00", label="37.77%\n51200×", labeldistance="1.51", penwidth="1.51"];
+	11 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample:1:<module>\n99.98%\n(0.00%)\n1×", tooltip="./tests/generate/sample.py"];
+	11 -> 2 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="99.98%\n1×", labeldistance="4.00", penwidth="4.00"];
+}

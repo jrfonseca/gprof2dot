@@ -1,0 +1,39 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n99.03%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/sample" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.03%", labeldistance="3.96", penwidth="3.96"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n99.03%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.03%", labeldistance="3.96", penwidth="3.96"];
+	"_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start\n0.97%\n(0.00%)"];
+	"_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.97%", labeldistance="0.50", penwidth="0.50"];
+	"_dl_start_user:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start_user\n0.97%\n(0.00%)"];
+	"_dl_start_user:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.97%", labeldistance="0.50", penwidth="0.50"];
+	"_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_sysdep_start\n0.97%\n(0.00%)"];
+	"_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "dl_main:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.97%", labeldistance="0.50", penwidth="0.50"];
+	"_start:/tmp/sample/sample" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="sample\n_start\n99.03%\n(0.00%)"];
+	"_start:/tmp/sample/sample" -> "__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.03%", labeldistance="3.96", penwidth="3.96"];
+	"digest:/tmp/sample/sample" [color="#0d1776", fontcolor="#ffffff", fontsize="10.00", label="sample\ndigest\n2.43%\n(2.43%)"];
+	"dl_main:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\ndl_main\n0.97%\n(0.00%)"];
+	"fill:/tmp/sample/sample" [color="#0d1575", fontcolor="#ffffff", fontsize="10.00", label="sample\nfill\n1.94%\n(1.94%)"];
+	"main:/tmp/sample/sample" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n99.03%\n(0.00%)"];
+	"main:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.46%", labeldistance="0.50", penwidth="0.50"];
+	"main:/tmp/sample/sample" -> "run:/tmp/sample/sample" [arrowsize="0.99", color="#fb1901", fontcolor="#fb1901", fontsize="10.00", label="97.57%", labeldistance="3.90", penwidth="3.90"];
+	"mix:/tmp/sample/libsample.so" [color="#61c608", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n61.65%\n(61.17%)"];
+	"mix@plt:/tmp/sample/sample" [color="#0d1d78", fontcolor="#ffffff", fontsize="10.00", label="sample\nmix@plt\n3.88%\n(3.88%)"];
+	"ping:/tmp/sample/sample" [color="#0c9885", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n28.45%\n(15.53%)"];
+	"ping:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.53", color="#0c9885", fontcolor="#0c9885", fontsize="10.00", label="", labeldistance="1.14", penwidth="1.14"];
+	"ping:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.36", color="#0d4a83", fontcolor="#0d4a83", fontsize="10.00", label="12.91%", labeldistance="0.52", penwidth="0.52"];
+	"pong:/tmp/sample/sample" [color="#0c5285", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n14.37%\n(13.59%)"];
+	"pong:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.78%", labeldistance="0.50", penwidth="0.50"];
+	"pong:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.38", color="#0c5285", fontcolor="#0c5285", fontsize="10.00", label="", labeldistance="0.57", penwidth="0.57"];
+	"run:/tmp/sample/sample" [color="#fb1901", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n97.57%\n(0.00%)"];
+	"run:/tmp/sample/sample" -> "digest:/tmp/sample/sample" [arrowsize="0.35", color="#0d1776", fontcolor="#0d1776", fontsize="10.00", label="2.43%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "fill:/tmp/sample/sample" [arrowsize="0.35", color="#0d1575", fontcolor="#0d1575", fontsize="10.00", label="1.94%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "mix:/tmp/sample/libsample.so" [arrowsize="0.79", color="#61c608", fontcolor="#61c608", fontsize="10.00", label="61.65%", labeldistance="2.47", penwidth="2.47"];
+	"run:/tmp/sample/sample" -> "mix@plt:/tmp/sample/sample" [arrowsize="0.35", color="#0d1d78", fontcolor="#0d1d78", fontsize="10.00", label="3.88%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.51", color="#0c958e", fontcolor="#0c958e", fontsize="10.00", label="26.21%", labeldistance="1.05", penwidth="1.05"];
+	"run:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.46%", labeldistance="0.50", penwidth="0.50"];
+}
