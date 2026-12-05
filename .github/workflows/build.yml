@@ -33,6 +33,24 @@ jobs:
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
 
+  # Merge Dependabot's minor and patch updates once the tests pass.
+  # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions
+  automerge:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - id: metadata
+      uses: dependabot/fetch-metadata@v2
+    - if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PR_URL: ${{ github.event.pull_request.html_url }}
+      run: gh pr merge --rebase --delete-branch "$PR_URL"
+
   # https://docs.github.com/en/actions/guides/building-and-testing-python#publishing-to-package-registries
   deploy:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')

@@ -1,0 +1,11 @@
+# Only GitHub Actions: the test dependencies are unpinned (no committed
+# uv.lock), and pre-commit.ci updates the pre-commit hook versions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
