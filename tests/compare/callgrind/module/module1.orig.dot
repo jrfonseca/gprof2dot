@@ -1,0 +1,11 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, style=filled, width=0];
+	edge [fontname=Arial];
+	helper [color="#0b9c76", fontcolor="#ffffff", fontsize="10.000000", label="libhelper.so\nhelper\n31.58%\n(31.58%)\n2×", orientation="0", shape=box];
+	main [color="#ff0000", fontcolor="#ffffff", fontsize="10.000000", label="main\n100.00%\n0 ×/ 0 ×\n(5.26%) + 4.737%\n0 ×/ 0 ×", orientation="0", shape=box];
+	main -> helper [arrowsize="0.56", color="#0b9c76", fontcolor="#0b9c76", fontsize="10.00", label="31.58%\n2×", labeldistance="1.26", penwidth="1.26"];
+	main -> work [arrowsize="0.79", color="#6dc808", fontcolor="#6dc808", fontsize="10.00", label="63.16% / 90.00%\n1× / 1×", labeldistance="2.53", penwidth="2.53"];
+	work [color="#6dc808", fontcolor="#ffffff", fontsize="10.000000", label="work\n63.16% + 26.842%\n1 ×/ 1 ×\n(63.16%) + 26.842%\n1 ×/ 1 ×", orientation="0", shape=cds];
+}

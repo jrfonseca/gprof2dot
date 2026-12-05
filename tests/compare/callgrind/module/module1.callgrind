@@ -1,0 +1,23 @@
+# callgrind format
+version: 1
+creator: test
+positions: line
+events: Ir
+
+ob=/usr/bin/app
+fn=main
+0 5
+cfn=work
+calls=1 0
+0 60
+cob=/usr/lib/libhelper.so
+cfn=helper
+calls=2 0
+0 30
+
+fn=work
+0 60
+
+ob=/usr/lib/libhelper.so
+fn=helper
+0 30

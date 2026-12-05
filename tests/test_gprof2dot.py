@@ -208,6 +208,7 @@ def test_options(fmt, stem, name, args, tmp_path, force_refs):
 COMPARE_OPTION_CASES = [
     ('callgrind', 'test', 'color-by-difference', ['--compare-color-by-difference']),
     ('callgrind', 'test', 'only-slower', ['--compare-only-slower']),
+    ('callgrind', 'module', 'color-by-difference', ['--compare-color-by-difference']),
     ('callgrind', 'unmatched', 'strip-wrap', ['-s', '-w']),
 ]
 
@@ -255,6 +256,23 @@ def test_cycle_merge():
     new.add_function(f1)
     assert new.functions == {f1, f2, f3}
     assert all(f.cycle is new for f in (f1, f2, f3))
+
+
+def test_perf_without_callchains(capfd, tmp_path):
+    # Without `perf record -g`, each sample is a single line.
+    profile = tmp_path / 'flat.perf'
+    profile.write_text(
+        'demo  1000 100.000001:     100000 cycles:  5555000010a0 work+0x10 (/tmp/demo)\n'
+        'demo  1000 100.000002:     100000 cycles:  5555000010a4 work+0x14 (/tmp/demo)\n',
+        encoding='UTF-8',
+    )
+    capfd.readouterr()
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['-f', 'perf', '-o', str(tmp_path / 'flat.dot'), str(profile)])
+    assert excinfo.value.code == 1
+    err = capfd.readouterr().err
+    assert 'error: unexpected perf script line' in err
+    assert 'perf record -g' in err
 
 
 def test_stdin(monkeypatch, tmp_path):

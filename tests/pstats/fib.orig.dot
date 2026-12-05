@@ -1,0 +1,17 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	1 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="profile:0:<function main at 0x7d99405d0af0>\n100.00%\n(0.24%)\n1×", tooltip=profile];
+	1 -> 2 [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.05%\n1×", labeldistance="3.96", penwidth="3.96"];
+	1 -> 6 [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.70%\n1×", labeldistance="0.50", penwidth="0.50"];
+	2 [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="fib:16:main\n99.05%\n(0.13%)\n1×", tooltip="fib.py"];
+	2 -> 3 [arrowsize="0.96", color="#f25302", fontcolor="#f25302", fontsize="10.00", label="91.54%\n3×", labeldistance="3.66", penwidth="3.66"];
+	3 [color="#f25302", fontcolor="#ffffff", fontsize="10.00", label="fib:5:work\n91.54%\n(4.66%)\n3×", tooltip="fib.py"];
+	3 -> 4 [arrowsize="0.35", color="#0d1c77", fontcolor="#0d1c77", fontsize="10.00", label="3.60%\n600×", labeldistance="0.50", penwidth="0.50"];
+	4 [color="#0d1c77", fontcolor="#ffffff", fontsize="10.00", label="fib:12:square\n3.60%\n(3.60%)\n601×", tooltip="fib.py"];
+	5 [color="#f15b02", fontcolor="#ffffff", fontsize="10.00", label="fib:1:fib\n90.66%\n(90.66%)\n6384×", tooltip="fib.py"];
+	5 -> 5 [arrowsize="0.95", color="#f15c02", fontcolor="#f15c02", fontsize="10.00", label="90.60%\n6380×", labeldistance="3.62", penwidth="3.62"];
+	6 [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label=":0:setprofile\n0.70%\n(0.70%)\n1×", tooltip=""];
+}

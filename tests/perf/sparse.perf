@@ -1,0 +1,15 @@
+# A sample without a call chain, and one whose frames are all inlined, so they
+# have no real frame to take a module from.
+demo  1000 100.000001:     100000 cycles: 
+	    5555000010a0 work+0x10 (/tmp/demo)
+	    555500001050 main+0x20 (/tmp/demo)
+
+demo  1000 100.000002:     100000 cycles: 
+
+demo  1000 100.000003:     100000 cycles: 
+	    5555000010b0 helper+0x8 (inlined)
+	    5555000010b0 work+0x20 (inlined)
+
+demo  1000 100.000004:     100000 cycles: 
+	    5555000010a4 work+0x14 (/tmp/demo)
+	    555500001050 main+0x20 (/tmp/demo)

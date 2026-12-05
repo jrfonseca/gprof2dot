@@ -1,0 +1,12 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#8bcd07", fontcolor="#ffffff", fontsize="10.00", label="server[1234]\nserver\nmain\n66.67%\n(0.00%)\n0×"];
+	0 -> 1 [arrowsize="0.82", color="#8bcd07", fontcolor="#8bcd07", fontsize="10.00", label="66.67%", labeldistance="2.67", penwidth="2.67"];
+	1 [color="#8bcd07", fontcolor="#ffffff", fontsize="10.00", label="server[1234]\nserver\nhandle\n66.67%\n(16.67%)\n1×"];
+	1 -> 2 [arrowsize="0.71", color="#0ab60a", fontcolor="#0ab60a", fontsize="10.00", label="50.00%", labeldistance="2.00", penwidth="2.00"];
+	2 [color="#0ab60a", fontcolor="#ffffff", fontsize="10.00", label="server[1234]\nlibc.so.6\nmemcpy\n50.00%\n(50.00%)\n1×"];
+	3 [color="#0b9f6e", fontcolor="#ffffff", fontsize="10.00", label="client[5678]\nclient\nmain\n33.33%\n(33.33%)\n1×"];
+}

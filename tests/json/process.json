@@ -1,0 +1,44 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Functions labelled with their process and module."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "module": "server",
+      "process": "server[1234]"
+    },
+    {
+      "name": "handle",
+      "module": "server",
+      "process": "server[1234]"
+    },
+    {
+      "name": "memcpy",
+      "module": "libc.so.6",
+      "process": "server[1234]"
+    },
+    {
+      "name": "main",
+      "module": "client",
+      "process": "client[5678]"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 2, 1, 0 ],
+      "cost": [ 3 ]
+    },
+    {
+      "callchain": [ 1, 0 ],
+      "cost": [ 1 ]
+    },
+    {
+      "callchain": [ 3 ],
+      "cost": [ 2 ]
+    }
+  ]
+}

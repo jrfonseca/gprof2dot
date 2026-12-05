@@ -1,0 +1,15 @@
+# callgrind format
+version: 1
+creator: test
+positions: line
+events: Ir
+
+ob=/usr/bin/app
+fn=main
+0 5
+cfn=work
+calls=1 0
+0 45
+
+fn=work
+0 45
