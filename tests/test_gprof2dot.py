@@ -47,6 +47,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 
 FORMATS = [
     "axe",
+    "bpftrace",
     "callgrind",
     "collapse",
     "json",

@@ -4,7 +4,7 @@ Guidance for coding agents (and humans) working in this repository.
 
 ## Overview
 
-gprof2dot converts output from many profilers (perf, callgrind, gprof, pstats, VTune/axe, sleepy, dtrace, stackcollapse, JSON) into a Graphviz dot call graph. The entire tool is a single, dependency-free, standard-library-only module: `gprof2dot.py`. It is also distributed as a standalone script, so keep it self-contained (no new third-party imports, no splitting into a package). Supports Python >= 3.10 (CI tests 3.10 and 3.15 on an `ubuntu-24.04` runner). The CLI uses `argparse`. Tests use pytest (+ pytest-xdist, pytest-cov), configured in `pyproject.toml`.
+gprof2dot converts output from many profilers (perf, callgrind, gprof, pstats, VTune/axe, sleepy, dtrace, bpftrace, stackcollapse, JSON) into a Graphviz dot call graph. The entire tool is a single, dependency-free, standard-library-only module: `gprof2dot.py`. It is also distributed as a standalone script, so keep it self-contained (no new third-party imports, no splitting into a package). Supports Python >= 3.10 (CI tests 3.10 and 3.15 on an `ubuntu-24.04` runner). The CLI uses `argparse`. Tests use pytest (+ pytest-xdist, pytest-cov), configured in `pyproject.toml`.
 
 The project is in maintenance mode (see README "Status").
 
@@ -59,6 +59,7 @@ uv run ./validate-schema.py profile.json...
 ```sh
 python3 tests/generate/generate.py                      # all tools
 python3 tests/generate/generate.py perf callgrind       # just some (perf, callgrind, gprof, python)
+python3 tests/generate/generate.py bpftrace             # opt-in, runs `sudo -n bpftrace`
 python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)"   # extra interpreter
 ```
 
@@ -66,7 +67,7 @@ python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)
 - Outputs go to `tests/<format>/sample-<tool><version>.<format>` (e.g. `tests/perf/sample-perf6.17.perf`), so profiles from successive versions sit side by side. Rerunning with the same versions overwrites them. Commit a new file only for a new version, not for a rerun.
 - The script replaces the temporary build directory with `/tmp/sample`, the repository with `.` and the home directory with `~`, and warns when the host name appears in the output. Check the files for anything machine-specific before committing.
 - Then record the references (the Python 3.15 sampler's pstats needs `uv run --isolated -p 3.15 python -m pytest -k sample-`, because older Pythons can't read it), look at the graphs, and commit inputs and references together.
-- dtrace/bpftrace aren't covered: they need root, and bpftrace's output isn't in the DTrace format the `dtrace` parser reads.
+- bpftrace needs root, so it only runs when named, through `sudo -n bpftrace`. That needs a passwordless sudoers rule for bpftrace (the script's docstring shows one). DTrace isn't covered (it isn't available on Linux).
 
 ## Architecture (gprof2dot.py)
 

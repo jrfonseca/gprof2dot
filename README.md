@@ -12,6 +12,7 @@ It can:
     * [Python profilers](https://docs.python.org/3/library/profile.html#profile-stats)
     * prof, [gprof](https://sourceware.org/binutils/docs/gprof/)
     * [DTrace](https://en.wikipedia.org/wiki/DTrace)
+    * [bpftrace](https://bpftrace.org/)
     * stackcollapse from [FlameGraph](https://github.com/brendangregg/FlameGraph)
   * prune nodes and edges below a certain threshold;
   * use an heuristic to propagate time inside mutually recursive functions;
@@ -87,12 +88,12 @@ Options:
   -e PERCENTAGE, --edge-thres=PERCENTAGE
                         eliminate edges below this threshold [default: 0.1]
   -f FORMAT, --format=FORMAT
-                        profile format: axe, callgrind, collapse, dtrace,
-                        json, perf, prof, pstats or sleepy [default:
+                        profile format: axe, bpftrace, callgrind, collapse,
+                        dtrace, json, perf, prof, pstats or sleepy [default:
                         prof]
   --total=TOTALMETHOD   preferred method of calculating total time: callratios
-                        or callstacks (affects only perf, dtrace and collapse
-                        formats) [default: callratios]
+                        or callstacks (affects only perf, dtrace, bpftrace and
+                        collapse formats) [default: callratios]
   -c THEME, --colormap=THEME
                         color map: bw, color, gray, pink or print [default:
                         color]
@@ -198,6 +199,17 @@ under Python 3.15 or later, because older `pstats` modules can't read it.
     # To solve this problem, you should use iconv to convert to UTF-8 explicitly.
     # TODO: add an encoding flag to tell gprof2dot how to decode the profile file.
     iconv -f ISO-8859-1 -t UTF-8 out.user_stacks | gprof2dot.py -f dtrace
+
+### bpftrace
+
+    sudo bpftrace -e 'profile:hz:997 /pid == 12345/ { @[ustack] = count(); } interval:s:60 { exit(); }' -o out.stacks
+    gprof2dot.py -f bpftrace out.stacks | dot -Tpng -o output.png
+
+Maps keyed by `ustack`, `ustack(perf)`, `kstack` or both stacks
+(`@[kstack, ustack]`) are understood; other keys such as `comm` are ignored.
+bpftrace looks up the symbols when it prints the maps, so stop it while the
+process is still running.  If the process has already exited, for example when
+it was started with `-c`, the output has only bare addresses.
 
 ### stackcollapse
 

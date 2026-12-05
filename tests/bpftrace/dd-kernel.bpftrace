@@ -1,0 +1,1261 @@
+Attaching 2 probes...
+
+
+@[
+	ffffffff8a480113 aa_file_perm+51
+	ffffffff8a47be9c common_file_perm+108
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec258f0 0x56dd9ec258f0 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258851 __fsnotify_parent+145
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e7945 vfs_read+85
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a4800e0 aa_file_perm+0
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89c89d22 x64_sys_call+18
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1c682 0x56dd9ec1c682 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a8b3ed7 read_zero+151
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8afa54c0 __cond_resched+16
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89e72311 __rcu_read_lock+33
+	ffffffff8a47be9c common_file_perm+108
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e8c6e __x64_sys_write+14
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e46ca rw_verify_area+106
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e83de vfs_write+62
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a48015e aa_file_perm+126
+	ffffffff8a47be9c common_file_perm+108
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47be63 common_file_perm+51
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47bea3 common_file_perm+115
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e79fa vfs_read+266
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258894 __fsnotify_parent+212
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a40584a security_file_permission+26
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec2517c 0x56dd9ec2517c ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8af9669c do_syscall_64+92
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e83b2 vfs_write+18
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e79ee vfs_read+254
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec25955 0x56dd9ec25955 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1b5e0 0x56dd9ec1b5e0 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47beb2 common_file_perm+130
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec2510e 0x56dd9ec2510e ([unknown])
+	56dd9ec25903 0x56dd9ec25903 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a8b3f28 read_zero+232
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89c89d22 x64_sys_call+18
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	7e0fecf1c80c __write+28 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1c704 0x56dd9ec1c704 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258836 __fsnotify_parent+118
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e46b2 rw_verify_area+82
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258861 __fsnotify_parent+161
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e86bc vfs_write+796
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e4690 rw_verify_area+48
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258869 __fsnotify_parent+169
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47c0c0 apparmor_file_permission+0
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e8b75 ksys_write+21
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e7a0f vfs_read+287
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a405830 security_file_permission+0
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e8679 vfs_write+729
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a48015e aa_file_perm+126
+	ffffffff8a47be9c common_file_perm+108
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a219428 fdget_pos+40
+	ffffffff8a1e8a0d ksys_read+45
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e7980 vfs_read+144
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1c6e7 0x56dd9ec1c6e7 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a25886f __fsnotify_parent+175
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e79c3 vfs_read+211
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47be63 common_file_perm+51
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a47be88 common_file_perm+88
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a219446 fdget_pos+70
+	ffffffff8a1e8a0d ksys_read+45
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89c89d7c x64_sys_call+108
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a2587d8 __fsnotify_parent+24
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec251ca 0x56dd9ec251ca ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a21941a fdget_pos+26
+	ffffffff8a1e8b8d ksys_write+45
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec258c2 0x56dd9ec258c2 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a219438 fdget_pos+56
+	ffffffff8a1e8b8d ksys_write+45
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1c6e2 0x56dd9ec1c6e2 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e8685 vfs_write+741
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89e7e8e0 __rcu_read_unlock+0
+	ffffffff8a47be9c common_file_perm+108
+	ffffffff8a47c0df apparmor_file_permission+31
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec251bb 0x56dd9ec251bb ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec251db 0x56dd9ec251db ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec25084 0x56dd9ec25084 ([unknown])
+	56dd9ec25903 0x56dd9ec25903 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a25884a __fsnotify_parent+138
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff89c89d10 x64_sys_call+0
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a219449 fdget_pos+73
+	ffffffff8a1e8a0d ksys_read+45
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8afa54bc __cond_resched+12
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a25881b __fsnotify_parent+91
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[, 
+	56dd9ec1d280 0x56dd9ec1d280 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 1
+@[
+	ffffffff8a258861 __fsnotify_parent+161
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a1e7a2b vfs_read+315
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a258836 __fsnotify_parent+118
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a1e46ca rw_verify_area+106
+	ffffffff8a1e8416 vfs_write+118
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[, 
+	56dd9ec25103 0x56dd9ec25103 ([unknown])
+	56dd9ec25176 0x56dd9ec25176 ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff89c89d7c x64_sys_call+108
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a47be30 common_file_perm+0
+	ffffffff8a405866 security_file_permission+54
+	ffffffff8a1e46b7 rw_verify_area+87
+	ffffffff8a1e796c vfs_read+124
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[, 
+	56dd9ec25103 0x56dd9ec25103 ([unknown])
+	56dd9ec25903 0x56dd9ec25903 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a1e7a22 vfs_read+306
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a2587c0 __fsnotify_parent+0
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[, 
+	56dd9ec251c8 0x56dd9ec251c8 ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[, 
+	56dd9ec25184 0x56dd9ec25184 ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[, 
+	56dd9ec25985 0x56dd9ec25985 ([unknown])
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 2
+@[
+	ffffffff8a258827 __fsnotify_parent+103
+	ffffffff8a1e7a63 vfs_read+371
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 3
+@[
+	ffffffff8a8b3eab read_zero+107
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 3
+@[
+	ffffffff8a1e8689 vfs_write+745
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 3
+@[
+	ffffffff89c89d40 x64_sys_call+48
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 3
+@[
+	ffffffff8a1e7a17 vfs_read+295
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 3
+@[, 
+	56dd9ec25160 0x56dd9ec25160 ([unknown])
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 4
+@[
+	ffffffff8a219438 fdget_pos+56
+	ffffffff8a1e8a0d ksys_read+45
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 4
+@[
+	ffffffff8a219449 fdget_pos+73
+	ffffffff8a1e8b8d ksys_write+45
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 5
+@[
+	ffffffff8a8b3eb8 read_zero+120
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 6
+@[
+	ffffffff8a258827 __fsnotify_parent+103
+	ffffffff8a1e86c4 vfs_write+804
+	ffffffff8a1e8bd1 ksys_write+113
+	ffffffff8a1e8c79 __x64_sys_write+25
+	ffffffff89c89d89 x64_sys_call+121
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 7
+@[
+	ffffffff8a8b3eb2 read_zero+114
+	ffffffff8a1e79a7 vfs_read+183
+	ffffffff8a1e8a51 ksys_read+113
+	ffffffff8a1e8af9 __x64_sys_read+25
+	ffffffff89c8bb72 x64_sys_call+7778
+	ffffffff8af966c0 do_syscall_64+128
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 8
+@[, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 22
+@[
+	ffffffff8af96687 do_syscall_64+71
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1bcf1 __read+17 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c7ee 0x56dd9ec1c7ee ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 39
+@[, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 41
+@[
+	ffffffff8af96687 do_syscall_64+71
+	ffffffff89a0012b entry_SYSCALL_64_after_hwframe+118
+, 
+	7e0fecf1c804 __write+20 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1c999 0x56dd9ec1c999 ([unknown])
+	7e0fece2a1ca __libc_start_call_main+122 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7e0fece2a28b __libc_start_main_impl+139 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	56dd9ec1d795 0x56dd9ec1d795 ([unknown])
+]: 51

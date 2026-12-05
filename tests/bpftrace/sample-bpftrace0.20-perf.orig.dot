@@ -1,0 +1,30 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"0x5f963ec88070:" [color="#0d1977", fontcolor="#ffffff", fontsize="10.00", label="0x5f963ec88070\n3.01%\n(3.01%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/sample" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:/tmp/sample/sample" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\n_start\n100.00%\n(0.00%)"];
+	"_start:/tmp/sample/sample" -> "__libc_start_main_impl:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"fill:/tmp/sample/sample" [color="#0d1675", fontcolor="#ffffff", fontsize="10.00", label="sample\nfill\n2.11%\n(2.11%)"];
+	"main:/tmp/sample/sample" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n100.00%\n(0.00%)"];
+	"main:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1274", fontcolor="#0d1274", fontsize="10.00", label="1.30%", labeldistance="0.50", penwidth="0.50"];
+	"main:/tmp/sample/sample" -> "run:/tmp/sample/sample" [arrowsize="0.99", color="#fd0e00", fontcolor="#fd0e00", fontsize="10.00", label="98.70%", labeldistance="3.95", penwidth="3.95"];
+	"mix:/tmp/sample/libsample.so" [color="#a0d107", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n69.01%\n(69.01%)"];
+	"ping:/tmp/sample/sample" [color="#0c9493", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n25.07%\n(13.64%)"];
+	"ping:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.50", color="#0c9493", fontcolor="#0c9493", fontsize="10.00", label="", labeldistance="1.00", penwidth="1.00"];
+	"ping:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d4281", fontcolor="#0d4281", fontsize="10.00", label="11.43%", labeldistance="0.50", penwidth="0.50"];
+	"pong:/tmp/sample/sample" [color="#0d4b84", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n13.14%\n(12.24%)"];
+	"pong:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.90%", labeldistance="0.50", penwidth="0.50"];
+	"pong:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.36", color="#0d4b84", fontcolor="#0d4b84", fontsize="10.00", label="", labeldistance="0.53", penwidth="0.53"];
+	"run:/tmp/sample/sample" [color="#fd0e00", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n98.70%\n(0.00%)"];
+	"run:/tmp/sample/sample" -> "0x5f963ec88070:" [arrowsize="0.35", color="#0d1977", fontcolor="#0d1977", fontsize="10.00", label="3.01%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "fill:/tmp/sample/sample" [arrowsize="0.35", color="#0d1675", fontcolor="#0d1675", fontsize="10.00", label="2.11%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "mix:/tmp/sample/libsample.so" [arrowsize="0.83", color="#a0d107", fontcolor="#a0d107", fontsize="10.00", label="69.01%", labeldistance="2.76", penwidth="2.76"];
+	"run:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.48", color="#0c8591", fontcolor="#0c8591", fontsize="10.00", label="22.87%", labeldistance="0.91", penwidth="0.91"];
+	"run:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d1475", fontcolor="#0d1475", fontsize="10.00", label="1.71%", labeldistance="0.50", penwidth="0.50"];
+}

@@ -2346,6 +2346,83 @@ class DtraceParser(LineParser):
         return function, None
 
 
+class BpftraceParser(DtraceParser):
+    """Parser for bpftrace stack aggregations.
+
+    It expects the maps that bpftrace prints on exit, keyed by ustack and/or
+    kstack, as generated with
+
+        sudo bpftrace -e 'profile:hz:997 /pid == 12345/ { @[ustack] = count(); }' -o out.stacks
+
+    which look like
+
+        @[
+            mix+29
+            fill+52
+            main+43
+        ]: 123
+
+    or, with ustack(perf), lines like "<address> <symbol>+<offset> (<module>)".
+    Other keys besides the stacks (e.g. @[comm, ustack]) are ignored, a kernel
+    and user stack in the same key (@[kstack, ustack]) are joined, and maps
+    that hold no stacks are skipped.
+
+    Stacks must be symbolized while the process is still running, so stop
+    bpftrace before the process exits; with -c the process is gone by then and
+    only bare addresses are printed.
+    """
+
+    start_re = re.compile(r'^@\w*\[')
+    end_re = re.compile(r'\]: (?P<count>\d+)$')
+    # ustack(perf)/kstack(perf) frames; kernel ones have no module.
+    perf_re = re.compile(
+        r'^\t[0-9a-fA-F]+ (?P<symbol>.*?)(?:\+\d+)?(?: \((?P<module>.*)\))?$'
+    )
+    plain_re = re.compile(r'^\s+(?P<symbol>.*?)(?:\+\d+)?$')
+
+    def readline(self):
+        LineParser.readline(self)
+
+    def parse_event(self):
+        line = self.consume()
+        if self.start_re.match(line) and not self.end_re.search(line):
+            DtraceParser.parse_event(self)
+
+    def parse_callchain(self):
+        callchain = []
+        while not self.eof():
+            line = self.consume()
+            mo = self.end_re.search(line)
+            if mo:
+                return callchain, int(mo.group('count'))
+            if not line[:1].isspace():
+                # Separator between keys, or another key, as in "comm, "
+                continue
+            mo = self.perf_re.match(line)
+            if mo:
+                module = mo.group('module') or ''
+                if module == '[unknown]':
+                    module = ''
+            else:
+                mo = self.plain_re.match(line)
+                module = ''
+            callchain.append(self.get_function(mo.group('symbol'), module))
+        return [], 0
+
+    def get_function(self, function_name, module):
+        function_id = function_name + ':' + module
+        try:
+            function = self.profile.functions[function_id]
+        except KeyError:
+            function = Function(function_id, function_name)
+            if module:
+                function.module = os.path.basename(module)
+            function[SAMPLES] = 0
+            function[TOTAL_SAMPLES] = 0
+            self.profile.add_function(function)
+        return function
+
+
 class CollapseParser(LineParser):
     """Parser for the output of stackcollapse
 
@@ -2461,6 +2538,7 @@ formats = {
     "pstats": PstatsParser,
     "sleepy": SleepyParser,
     "dtrace": DtraceParser,
+    "bpftrace": BpftraceParser,
 }
 
 
@@ -3173,7 +3251,7 @@ def main(argv=sys.argv[1:]):
         choices=('callratios', 'callstacks'),
         dest="totalMethod",
         default=DEFAULT_TOTAL_METHOD,
-        help="preferred method of calculating total time: callratios or callstacks (affects only perf, dtrace and collapse formats) [default: %(default)s]",
+        help="preferred method of calculating total time: callratios or callstacks (affects only perf, dtrace, bpftrace and collapse formats) [default: %(default)s]",
     )
     argparser.add_argument(
         '-c',

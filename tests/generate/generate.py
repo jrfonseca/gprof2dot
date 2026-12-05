@@ -20,7 +20,11 @@
 Builds sample.c (plus the libsample.so shared library) and profiles it, and
 profiles its Python counterpart sample.py, writing the results into
 tests/<format>/sample-<tool><version>.<format>.  Tools that are not
-installed are skipped.
+installed are skipped.  bpftrace needs root, so it only runs when asked for
+by name, through `sudo -n`, which needs a sudoers rule such as
+
+    echo "$USER ALL=(root) NOPASSWD: $(command -v bpftrace)" > bpftrace.sudoers
+    visudo -cf bpftrace.sudoers && sudo install -m 0440 bpftrace.sudoers /etc/sudoers.d/bpftrace
 
 Run by hand, never in CI: the output depends on the machine, the timing and
 the tool versions.  Afterwards run the tests to record the .orig.dot
@@ -65,6 +69,10 @@ SCALE_CALLGRIND = 10
 SCALE_GPROF = 10000
 SCALE_CPROFILE = 100
 SCALE_SAMPLING = 200
+# bpftrace samples for BPFTRACE_SECONDS while the program runs, and stops before
+# it exits, because the stacks are symbolized when bpftrace prints them.
+SCALE_BPFTRACE = 100000
+BPFTRACE_SECONDS = 1
 
 
 def log(msg):
@@ -176,6 +184,40 @@ class Generator:
         text = output(['gprof', exe, self.build_dir / 'gmon.out'])
         self.write('prof', 'gprof' + version, text)
 
+    def bpftrace(self):
+        version = first_version(output(['bpftrace', '--version']))
+        exe = self.build('sample')
+        # Joining the kernel and user stacks exercises keys with several
+        # stacks (the kernel one is empty for this CPU-bound program).
+        for suffix, key in [('', 'ustack'), ('-perf', 'kstack, ustack(perf)')]:
+            self.write(
+                'bpftrace',
+                'bpftrace' + version + suffix,
+                self.run_bpftrace(exe, '@[%s] = count();' % key),
+            )
+
+    def run_bpftrace(self, exe, action):
+        proc = subprocess.Popen(
+            [exe, str(SCALE_BPFTRACE)], cwd=self.build_dir, stdout=subprocess.DEVNULL
+        )
+        try:
+            script = 'profile:hz:997 /pid == %u/ { %s } interval:s:%u { exit(); }' % (
+                proc.pid,
+                action,
+                BPFTRACE_SECONDS,
+            )
+            args = ['sudo', '-n', 'bpftrace', '-p', str(proc.pid), '-e', script]
+            log('+ ' + ' '.join(args))
+            text = subprocess.run(
+                args, check=True, capture_output=True, text=True
+            ).stdout
+            if proc.poll() is not None:
+                sys.exit('error: the sample program exited before bpftrace stopped')
+        finally:
+            proc.kill()
+            proc.wait()
+        return text
+
     def python(self, python):
         version = output(
             [python, '-c', 'import sys; print("%u.%u" % sys.version_info[:2])']
@@ -261,7 +303,11 @@ TOOLS = {
     'callgrind': 'valgrind',
     'gprof': 'gprof',
     'python': None,
+    'bpftrace': 'bpftrace',
 }
+
+# Tools that only run when named, because they need root.
+OPT_IN_TOOLS = {'bpftrace'}
 
 
 def main():
@@ -279,14 +325,15 @@ def main():
         'tools',
         nargs='*',
         metavar='TOOL',
-        help='tools to run: %s (default: all)' % ', '.join(TOOLS),
+        help='tools to run: %s (default: all but %s)'
+        % (', '.join(TOOLS), ', '.join(sorted(OPT_IN_TOOLS))),
     )
     args = parser.parse_args()
     for tool in args.tools:
         if tool not in TOOLS:
             parser.error('unknown tool %r' % tool)
 
-    tools = args.tools or list(TOOLS)
+    tools = args.tools or [tool for tool in TOOLS if tool not in OPT_IN_TOOLS]
     with tempfile.TemporaryDirectory(prefix='gprof2dot-') as tmp:
         gen = Generator(Path(tmp).resolve())
         for tool in tools:
