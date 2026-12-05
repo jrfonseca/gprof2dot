@@ -343,7 +343,7 @@ See question above for ways to increase execution time.
 Options which are _essential_ to produce suitable results are:
 
   * **`-g`** : produce debugging information
-  * **`-fno-omit-frame-pointer`** : use the frame pointer (frame pointer usage is disabled by default in some architectures like x86\_64 and for some optimization levels; it is impossible to walk the call stack without it)
+  * **`-fno-omit-frame-pointer`** : use the frame pointer (frame pointer usage is disabled by default in some architectures like x86\_64 and for some optimization levels; it is impossible to walk the call stack without it).  Note that GCC (13 at least) still leaves it out of leaf functions that don't use the stack, so profilers that walk frame pointers, such as `perf record -g`, skip their caller and attribute them to the caller's caller.  Clang keeps it.
 
 _If_ you're using gprof you will also need `-pg` option, but nowadays you can get much better results with other profiling tools, most of which require no special code instrumentation when compiling.
 
@@ -357,6 +357,8 @@ However many of the optimizations performed by gcc interfere with the accuracy/g
 
   * **`-fno-inline-functions`** : do not inline functions into their parents (otherwise the time spent on these functions will be attributed to the caller)
   * **`-fno-inline-functions-called-once`** : similar to above
+  * **`-fno-inline-small-functions`** : similar to above, for functions that gcc deems small (enabled at `-O2`; without it gcc still inlines many functions)
+  * **`-fno-ipa-cp`** : do not clone functions specialized for constant arguments (otherwise a function may show up as `foo.constprop.0`, or split across several clones)
   * **`-fno-optimize-sibling-calls`** : do not optimize sibling and tail recursive calls (otherwise tail calls may be attributed to the parent function)
 
 If the granularity is still too low, you _may_ pass these options to achieve finer granularity:
