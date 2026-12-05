@@ -187,6 +187,18 @@ OPTION_CASES = sorted(
         ),
         ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
         ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
+        (
+            'pstats',
+            'memtrail',
+            'path-callees-show',
+            ['-p', 'memtrail', '--path-callees=show'],
+        ),
+        (
+            'pstats',
+            'memtrail',
+            'path-callees-summary',
+            ['-p', 'memtrail', '--path-callees=summary'],
+        ),
         ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
     ]
 )
@@ -302,6 +314,57 @@ def test_dupnames(name, args, tmp_path, force_refs):
     actual = tmp_path / (name + '.txt')
     run_gprof2dot('-f', 'collapse', '-e0', '-n0', '-o', actual, *args)
     check_reference(actual, DUPNAMES_DIR / (name + '.orig.txt'), force_refs)
+
+
+def dot_node_line(dot, name):
+    """Return the statement of the node labelled name."""
+    lines = [
+        line
+        for line in dot.splitlines()
+        if ' -> ' not in line and 'label="' + name + '\\n' in line
+    ]
+    assert len(lines) == 1, name
+    return lines[0]
+
+
+# --path-callees, filtered on the functions of memtrail: a direct callee
+# outside the path is kept dashed (show); a function of the path is marked
+# with the time spent in its calls not shown (summary); and nothing is marked
+# when nothing is pruned.
+PATH_CALLEES_CASES = [
+    (
+        'show',
+        ['-p', 'memtrail', '--path-callees=show'],
+        [
+            ('posixpath:337:normpath', 'dashed', True),
+            ('memtrail:236:__str__', 'dashed', False),
+        ],
+    ),
+    (
+        'summary',
+        ['-p', 'memtrail', '--path-callees=summary'],
+        [
+            ('memtrail:236:__str__', '+8.45% not shown', True),
+            ('memtrail:236:__str__', 'peripheries=2', True),
+        ],
+    ),
+    ('unpruned', ['-n', '0', '-e', '0', '--path-callees=summary'], []),
+]
+
+
+@pytest.mark.parametrize(
+    'name,args,checks', PATH_CALLEES_CASES, ids=[case[0] for case in PATH_CALLEES_CASES]
+)
+def test_path_callees(name, args, checks, tmp_path):
+    out = tmp_path / (name + '.dot')
+    run_gprof2dot(
+        '-f', 'pstats', '-o', out, *args, TESTS_DIR / 'pstats' / 'memtrail.pstats'
+    )
+    dot = out.read_text(encoding='UTF-8')
+    for node, text, present in checks:
+        assert (text in dot_node_line(dot, node)) == present, (node, text)
+    if not checks:
+        assert 'not shown' not in dot
 
 
 JSON_PROFILES = sorted((TESTS_DIR / 'json').glob('*.json'))
