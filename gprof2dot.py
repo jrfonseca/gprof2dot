@@ -551,7 +551,7 @@ class Profile(Object):
                         else:
                             total = function_totals[callee]
                         call.ratio = ratio(call[event], total)
-                    else:
+                    else:  # pragma: no cover
                         # Warnings here would only repeat those issued above.
                         call.ratio = 0.0
 
@@ -771,10 +771,7 @@ class Profile(Object):
 
         # compute the prune ratios
         for function in self.functions.values():
-            try:
-                function.weight = function[TOTAL_TIME_RATIO]
-            except UndefinedEvent:
-                pass
+            function.weight = function[TOTAL_TIME_RATIO]
 
             for call in function.calls.values():
                 callee = self.functions[call.callee_id]
@@ -783,13 +780,10 @@ class Profile(Object):
                     # handle exact cases first
                     call.weight = call[TOTAL_TIME_RATIO]
                 else:
-                    try:
-                        # make a safe estimate
-                        call.weight = min(
-                            function[TOTAL_TIME_RATIO], callee[TOTAL_TIME_RATIO]
-                        )
-                    except UndefinedEvent:
-                        pass
+                    # make a safe estimate
+                    call.weight = min(
+                        function[TOTAL_TIME_RATIO], callee[TOTAL_TIME_RATIO]
+                    )
 
         # prune the nodes
         for function_id in list(self.functions.keys()):
@@ -824,20 +818,15 @@ class Profile(Object):
                     del function.calls[callee_id]
 
         if color_nodes_by_selftime:
-            weights = []
-            for function in self.functions.values():
-                try:
-                    weights.append(function[TIME_RATIO])
-                except UndefinedEvent:
-                    pass
-            max_ratio = max(weights or [1])
+            # TIME_RATIO is positive somewhere, unless there are no functions.
+            max_ratio = max(
+                (function[TIME_RATIO] for function in self.functions.values()),
+                default=1.0,
+            )
 
-            # apply rescaled weights for coloriung
+            # apply rescaled weights for coloring
             for function in self.functions.values():
-                try:
-                    function.weight = function[TIME_RATIO] / max_ratio
-                except (ZeroDivisionError, UndefinedEvent):
-                    pass
+                function.weight = function[TIME_RATIO] / max_ratio
 
 
 ########################################################################
@@ -1926,9 +1915,6 @@ class PerfParser(LineParser):
         return profile
 
     def parse_event(self):
-        if self.eof():
-            return
-
         line = self.consume()
         assert line
 
@@ -1961,8 +1947,7 @@ class PerfParser(LineParser):
         frames = []
         while self.lookahead():
             frames.append(self.parse_call())
-        if self.lookahead() == '':
-            self.consume()
+        self.consume()  # the empty line ending the call chain
 
         # perf prints inlined frames as "addr func+off (inlined)".  The frame
         # they were inlined into isn't always next, nor at the same address,
@@ -2202,18 +2187,9 @@ class PstatsParser:
                 caller = self.get_function(fn)
                 call = Call(callee.id)
                 if isinstance(value, tuple):
-                    for i in range(0, len(value), 4):
-                        nc, cc, tt, ct = value[i : i + 4]
-                        if CALLS in call:
-                            call[CALLS] += cc
-                        else:
-                            call[CALLS] = cc
-
-                        if TOTAL_TIME in call:
-                            call[TOTAL_TIME] += ct
-                        else:
-                            call[TOTAL_TIME] = ct
-
+                    # pstats.Stats.add() sums these element by element when
+                    # merging profiles, so there is always one tuple.
+                    _, call[CALLS], _, call[TOTAL_TIME] = value
                 else:
                     call[CALLS] = value
                     call[TOTAL_TIME] = ratio(value, nc) * ct
@@ -2304,9 +2280,6 @@ class DtraceParser(LineParser):
         return profile
 
     def parse_event(self):
-        if self.eof():
-            return
-
         callchain, count = self.parse_callchain()
         if not callchain:
             return
@@ -2355,8 +2328,7 @@ class DtraceParser(LineParser):
         function_name = mo.group('symbol')
 
         # If present, amputate program counter from function name.
-        if function_name:
-            function_name = re.sub(self.addr2_re, '', function_name)
+        function_name = re.sub(self.addr2_re, '', function_name)
 
         # if not function_name or function_name == '[unknown]':
         #     function_name = mo.group('address')
@@ -2828,7 +2800,7 @@ class DotWriter:
                                         f'{event.format(event1)} +'
                                         f' {round_difference(difference, tolerance)}%'
                                     )
-                                elif event2 < event1:
+                                else:
                                     label = (
                                         f'{event.format(event1)} - '
                                         f'{round_difference(difference, tolerance)}%'
