@@ -92,7 +92,7 @@ def fmtduration(seconds):
         value = float('%.3g' % value)
         if value >= 1.0 or unit == 'ns':
             break
-    decimals = max(2 - int(math.floor(math.log10(value))), 0) if value > 0 else 0
+    decimals = max(2 - math.floor(math.log10(value)), 0) if value > 0 else 0
     return '%s%.*f %s' % (sign, decimals, value, unit)
 
 

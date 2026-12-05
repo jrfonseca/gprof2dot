@@ -188,6 +188,7 @@ OPTION_CASES = sorted(
         ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
         ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
         ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
+        ('pstats', 'memtrail', 'total-time', ['--show-total-time']),
     ]
 )
 

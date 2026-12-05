@@ -15,20 +15,19 @@ from contextlib import redirect_stderr, redirect_stdout
 TEST_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(TEST_DIR))
 
-import gprof2dot  # noqa: E402
+import gprof2dot
 from gprof2dot import (
-    DotWriter,
-    Profile,
-    Function,
-    TOTAL_TIME,
     TIME,
-    themes,
+    TOTAL_TIME,
+    DotWriter,
+    Function,
+    Profile,
     fmtduration,
-)  # noqa: E402
-
+    themes,
+)
 
 PSTATS_FILE = os.path.join(TEST_DIR, 'pstats', 'memtrail.pstats')
-TOTAL_TIME_LINE = re.compile(r'^\t"\[total time\]" \[(?P<attrs>.*)\];$', re.M)
+TOTAL_TIME_LINE = re.compile(r'^\t"\[total time\]" \[(?P<attrs>.*)\];$', re.MULTILINE)
 
 
 def total_time_lines(dot):
