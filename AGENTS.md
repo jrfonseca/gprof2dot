@@ -49,6 +49,7 @@ uv run ./validate-schema.py profile.json...
 - If a change alters output on purpose, regenerate with `--force-refs`, review the `git diff` of the references, and commit them with the change. Any unintended diff is a regression.
 - Because tests run in-process and in parallel, `main()` must not leak state between calls (it resets the `totalMethod`/`timeFormat` globals each call), must close its output, and must look up `sys.stderr` at call time rather than binding it as a default argument. Test parametrizations are sorted so all xdist workers collect the same order.
 - Command-line option variants are listed in `OPTION_CASES` (references at `<stem>.<name>.orig.dot` next to the input) and `COMPARE_OPTION_CASES` (`<dir>1.<name>.orig.dot`).
+- Prefer testing through input files and the command line, which are stable interfaces: add a profile under `tests/<format>/` (a hand-written `tests/json/*.json` profile is the easiest way to build a specific call graph), or an `OPTION_CASES` entry for an option. Avoid tests that build or inspect internal objects (`Profile`, `Function`, `Call`, …) directly, since those can change at any time. The exception is a targeted unit test aimed squarely at a particular class or function.
 - To add a test case, drop a profile file into `tests/<format>/` with the format name as its extension. A new format also has to be added to `FORMATS` in `tests/test_gprof2dot.py`, and its extension to `MANIFEST.in` (test data ships in the sdist).
 
 ## Architecture (gprof2dot.py)
