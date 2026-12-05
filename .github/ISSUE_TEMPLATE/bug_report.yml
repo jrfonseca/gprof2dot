@@ -1,0 +1,51 @@
+name: Bug report
+description: gprof2dot crashes or produces a wrong graph.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most bugs can only be reproduced with the input profile, so please attach it.
+  - type: input
+    id: version
+    attributes:
+      label: gprof2dot version
+      description: From `pip show gprof2dot`, or the git commit if you run it from a checkout.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: Python 3.12, Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: profiler
+    attributes:
+      label: Profiler and its version
+      placeholder: perf 6.8, valgrind 3.22, gprof 2.42, cProfile, ...
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command line
+      description: The exact commands you ran, including how the profile was produced.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output or what is wrong in the graph
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: Input profile
+      description: Attach the profile file (compress it if large). Without it the bug probably can't be fixed.
+    validations:
+      required: true

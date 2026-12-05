@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        gprof2dot is in maintenance mode: new features are unlikely to be implemented
+        unless you send a pull request yourself. See CONTRIBUTING.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Command-line options, example output, and so on.
+  - type: dropdown
+    id: pr
+    attributes:
+      label: Would you send a pull request?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
