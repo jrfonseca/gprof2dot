@@ -2788,8 +2788,8 @@ class DotWriter:
 
         return name
 
-    show_function_events = (TOTAL_TIME_RATIO, TIME_RATIO)
-    show_edge_events = (TOTAL_TIME_RATIO, CALLS)
+    show_function_events: ClassVar[list[Event]] = [TOTAL_TIME_RATIO, TIME_RATIO]
+    show_edge_events: ClassVar[list[Event]] = [TOTAL_TIME_RATIO, CALLS]
 
     def graphs_compare(self, profile1, profile2, theme, options):
         self.begin_graph()
