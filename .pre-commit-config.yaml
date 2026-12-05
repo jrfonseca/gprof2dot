@@ -1,0 +1,31 @@
+# Run locally with `uvx pre-commit run --all-files`; pre-commit.ci runs it on
+# every push and pull request and updates the hook versions.
+ci:
+  autoupdate_schedule: monthly
+
+# Profiler outputs and reference graphs are test data, kept byte for byte.
+exclude: ^tests/.*(?<!\.py)$|\.svg$
+
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: check-added-large-files
+  - id: check-merge-conflict
+  - id: check-toml
+  - id: check-yaml
+  - id: end-of-file-fixer
+  - id: trailing-whitespace
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.6
+  hooks:
+  - id: ruff-check
+  - id: ruff-format
+- repo: https://github.com/codespell-project/codespell
+  rev: v2.4.3
+  hooks:
+  - id: codespell
+- repo: https://github.com/rhysd/actionlint
+  rev: v1.7.12
+  hooks:
+  - id: actionlint

@@ -32,6 +32,9 @@ uv run python -m pytest --force-refs
 # Run the tool manually
 python3 gprof2dot.py -f perf tests/perf/glxgears.perf | dot -Tpng -o out.png
 
+# Lint and format checks (ruff, codespell, actionlint, whitespace), as pre-commit.ci runs them
+uvx pre-commit run --all-files
+
 # Build sdist/wheel
 uv build
 
@@ -59,6 +62,10 @@ The pipeline runs top to bottom through the file: **parse → derive → prune �
 5. **Output**: `Theme` instances (`TEMPERATURE_COLORMAP`, `PINK_COLORMAP`, `GRAY_COLORMAP`, `BW_COLORMAP`, `PRINT_COLORMAP`) map weights to colors. `DotWriter.graph()` emits the dot graph, and `DotWriter.graphs_compare()` handles `--compare` mode, which parses and prunes two profiles and shows the differences.
 
 Output is deterministic (the writer sorts items via `sorted_iteritems`), which is what makes the dot-diff tests work. Keep any new output ordering stable.
+
+## Style
+
+Formatted with `ruff format` (single quotes kept) and linted with `ruff check` (configured in `pyproject.toml`). `[tool.ruff.lint] ignore` holds a baseline of rules that were violated when ruff was adopted: when fixing one, remove it from the list. Keep `%`-formatting as is (`UP031` is ignored on purpose).
 
 ## Release
 

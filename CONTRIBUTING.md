@@ -29,10 +29,11 @@ Please include:
 - If your change alters the output for existing tests on purpose, regenerate
   the references with `./test.sh --force-refs` and commit them, so the diff
   shows what changed.
-- Run the test suite before submitting:
+- Run the test suite and the lint/format checks before submitting:
 
   ```sh
   ./test.sh
+  uvx pre-commit run --all-files
   ```
 
   It needs [uv](https://docs.astral.sh/uv/), which installs the test

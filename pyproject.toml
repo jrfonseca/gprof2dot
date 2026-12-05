@@ -30,6 +30,19 @@ include = [
 [tool.ruff]
 target-version = "py310"
 
+[tool.ruff.lint]
+ignore = [
+    "UP031",  # printf-style formatting is fine; converting it is pure churn
+    # Baseline: violations present when ruff was adopted.  Remove one entry
+    # at a time, fixing its violations, as time permits.
+    "C403", "C405", "F401", "F841", "FLY002", "I001", "PIE810",
+    "RUF012", "RUF059", "SIM102", "SIM103", "SIM114", "SIM115", "SIM118",
+    "SIM201", "UP034",
+]
+
 [tool.ruff.format]
 # Keep the existing single quotes, to keep the reformat diff small.
 quote-style = "preserve"
+
+[tool.codespell]
+ignore-words-list = "ist"  # citeseer.ist.psu.edu
