@@ -65,7 +65,7 @@ Output is deterministic (the writer sorts items via `sorted_iteritems`), which i
 
 ## Style
 
-Formatted with `ruff format` (single quotes kept) and linted with `ruff check` (configured in `pyproject.toml`). `[tool.ruff.lint] ignore` holds a baseline of rules that were violated when ruff was adopted: when fixing one, remove it from the list. Keep `%`-formatting as is (`UP031` is ignored on purpose).
+Formatted with `ruff format` (single quotes kept) and linted with `ruff check` (configured in `pyproject.toml`). Keep `%`-formatting as is (`UP031` is ignored on purpose). New rule families go in one at a time, each with its fixes.
 
 ## Release
 

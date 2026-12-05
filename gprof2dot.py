@@ -33,6 +33,7 @@ import os.path
 import re
 import sys
 import textwrap
+from typing import ClassVar
 
 assert sys.version_info >= (3, 10)
 
@@ -1694,7 +1695,7 @@ class CallgrindParser(LineParser):
             or self.parse_cost_summary()
         )
 
-    _detail_keys = {'cmd', 'pid', 'thread', 'part'}
+    _detail_keys = frozenset(('cmd', 'pid', 'thread', 'part'))
 
     def parse_part_detail(self):
         return self.parse_keys(self._detail_keys)
@@ -1815,7 +1816,7 @@ class CallgrindParser(LineParser):
         r'^(?P<position>[cj]?(?:ob|fl|fi|fe|fn))=\s*(?:\((?P<id>\d+)\))?(?:\s*(?P<name>.+))?'
     )
 
-    _position_table_map = {
+    _position_table_map: ClassVar[dict[str, str]] = {
         'ob': 'ob',
         'fl': 'fl',
         'fi': 'fl',
@@ -1829,7 +1830,7 @@ class CallgrindParser(LineParser):
         'jfi': 'fl',
     }
 
-    _position_map = {
+    _position_map: ClassVar[dict[str, str]] = {
         'ob': 'ob',
         'fl': 'fl',
         'fi': 'fl',
@@ -2787,8 +2788,8 @@ class DotWriter:
 
         return name
 
-    show_function_events = [TOTAL_TIME_RATIO, TIME_RATIO]
-    show_edge_events = [TOTAL_TIME_RATIO, CALLS]
+    show_function_events = (TOTAL_TIME_RATIO, TIME_RATIO)
+    show_edge_events = (TOTAL_TIME_RATIO, CALLS)
 
     def graphs_compare(self, profile1, profile2, theme, options):
         self.begin_graph()
@@ -3187,7 +3188,7 @@ def naturalJoin(values):
 def openInput(path):
     """Open a text profile, consuming the byte order mark when there is one."""
 
-    fp = open(path, 'rb')
+    fp = open(path, 'rb')  # noqa: SIM115 (returned to the caller, wrapped)
     bom = fp.read(2)
     if bom in (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE):
         # Default on Windows PowerShell (https://github.com/jrfonseca/gprof2dot/issues/88)
@@ -3464,9 +3465,13 @@ with '%%', a dump of all available information is performed for selected entries
         profile = parser.parse()
 
     if options.output is None:
-        output = open(sys.stdout.fileno(), mode='wt', encoding='UTF-8', closefd=False)
+        output = open(  # noqa: SIM115 (closed at the end of main)
+            sys.stdout.fileno(), mode='wt', encoding='UTF-8', closefd=False
+        )
     else:
-        output = open(options.output, 'wt', encoding='UTF-8')
+        output = open(  # noqa: SIM115 (closed at the end of main)
+            options.output, 'wt', encoding='UTF-8'
+        )
 
     dot = DotWriter(output)
     dot.strip = options.strip
