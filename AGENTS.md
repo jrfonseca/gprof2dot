@@ -1,0 +1,61 @@
+# AGENTS.md
+
+Guidance for coding agents (and humans) working in this repository.
+
+## Overview
+
+gprof2dot converts output from many profilers (perf, callgrind, gprof, pstats, VTune/axe, sleepy, dtrace, stackcollapse, JSON) into a Graphviz dot call graph. The entire tool is a single, dependency-free, standard-library-only module: `gprof2dot.py`. It is also distributed as a standalone script, so keep it self-contained (no new third-party imports, no splitting into a package). Supports Python >= 3.10 (CI tests 3.10 and 3.15 on an `ubuntu-24.04` runner). The CLI uses `argparse`. Tests use pytest (+ pytest-xdist, pytest-cov), configured in `pyproject.toml`.
+
+The project is in maintenance mode (see README "Status").
+
+## Commands
+
+Test dependencies (the tool itself has none) are the `dev` dependency group in `pyproject.toml`; uv installs them on demand, both locally and in CI.
+
+```sh
+# Run the regression test suite in parallel, as CI does (Graphviz `dot` on PATH renders PNGs; skipped if absent).
+# Extra arguments go to pytest; UV_PYTHON=3.10 picks the interpreter.
+./test.sh
+
+# Or directly
+uv run python -m pytest -n auto
+
+# Test only specific formats / cases (test ids are <format>-<profile stem>)
+uv run python -m pytest -k "perf or callgrind"
+
+# With coverage (what CI runs, with --cov-report=xml); opens an HTML report when interactive
+./coverage.sh
+
+# Regenerate reference outputs
+uv run python -m pytest --force-refs
+
+# Run the tool manually
+python3 gprof2dot.py -f perf tests/perf/glxgears.perf | dot -Tpng -o out.png
+
+# Build sdist/wheel
+uv build
+```
+
+### How the tests work (important caveats)
+
+- `tests/test_gprof2dot.py` calls `gprof2dot.main(argv)` **in-process** (so pytest-cov measures it directly) for every `tests/<format>/*.<format>` file (`test_format`), writes the output to the test's `tmp_path`, renders it with `dot`, and diffs it against `<name>.orig.dot` next to the input. It also runs `--compare` cases from `tests/compare/<format>/<dir>/` (`test_compare`: `<dir>1.<ext>` vs `<dir>2.<ext>`, reference `<dir>1.orig.dot`), a `--list-functions` test checked against the tracked `tests/pstats/function-list.orig.txt`, and duplicate-name `--root`/`--compare` tests (`dupnames-*.orig.txt`).
+- `*.orig.dot` / `*.png` reference files are **gitignored, not committed**. A missing reference is recorded from the current output and the test is **skipped** ("reference recorded"). So on a fresh checkout (and in CI) the first run only records a baseline. To check for regressions from a change, run the suite on the unmodified code first, then make the change and run it again.
+- Because tests run in-process and in parallel, `main()` must not leak state between calls (it resets the `totalMethod`/`timeFormat` globals each call), must close its output, and must look up `sys.stderr` at call time rather than binding it as a default argument. Test parametrizations are sorted so all xdist workers collect the same order.
+- Command-line option variants are listed in `OPTION_CASES` (references at `<stem>.<name>.orig.dot` next to the input) and `COMPARE_OPTION_CASES` (`<dir>1.<name>.orig.dot`).
+- To add a test case, drop a profile file into `tests/<format>/` with the format name as its extension. A new format also has to be added to `FORMATS` in `tests/test_gprof2dot.py`, and its extension to `MANIFEST.in` (test data ships in the sdist).
+
+## Architecture (gprof2dot.py)
+
+The pipeline runs top to bottom through the file: **parse → derive → prune → write**.
+
+1. **Data model**: `Event` objects (`SAMPLES`, `CALLS`, `TIME`, `TIME_RATIO`, `TOTAL_TIME_RATIO`, `SAMPLES2`, `TOTAL_SAMPLES`, …) are keys into dict-like `Object`s. `Profile` holds `functions` (id → `Function`) and `cycles`. Each `Function` holds `calls` (callee_id → `Call`). Asking an object for an event it doesn't have raises `UndefinedEvent`.
+2. **Parsers**: one class per format, registered in the module-level `formats` dict (format name → parser class), which drives the `-f` choices. Base classes are `Parser` and `LineParser` (line-oriented text with `readline`/`lookahead`/`consume`/`eof`). The class attributes `stdinInput` and `multipleInput` tell `main()` how to open input: most parsers get a file object (stdin if no file is given), while `SleepyParser` and `PstatsParser` (`stdinInput = False`) get filenames, and `PstatsParser` accepts several (`multipleInput = True`). `JsonParser` implements the generic format described by `schema.json`.
+3. **Derived data**: each parser's `parse()` must end by filling in the events later stages need, usually `profile.validate()`, then `find_cycles()`, then `ratio(TIME_RATIO, SAMPLES)`, then `call_ratios(...)`/`integrate(TOTAL_TIME_RATIO, TIME_RATIO)`. `integrate` spreads time through the call graph and handles mutual recursion via `Cycle`s. The `--total=callstacks` alternative is read through the module global `totalMethod` (used by the perf and collapse parsers).
+4. **Pruning**: `Profile.prune` (node and edge thresholds, `-p` path filter), then `prune_root`/`prune_leaf` for `-z`/`-l` with `--depth`.
+5. **Output**: `Theme` instances (`TEMPERATURE_COLORMAP`, `PINK_COLORMAP`, `GRAY_COLORMAP`, `BW_COLORMAP`, `PRINT_COLORMAP`) map weights to colors. `DotWriter.graph()` emits the dot graph, and `DotWriter.graphs_compare()` handles `--compare` mode, which parses and prunes two profiles and shows the differences.
+
+Output is deterministic (the writer sorts items via `sorted_iteritems`), which is what makes the dot-diff tests work. Keep any new output ordering stable.
+
+## Release
+
+The version lives in `setup.cfg` (`version = YYYY.MM.DD`). Pushing a git tag makes the GitHub Actions `deploy` job build and upload to PyPI and create a GitHub release.
