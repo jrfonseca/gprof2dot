@@ -194,9 +194,6 @@ class Object:
     def __init__(self):
         self.events = {}
 
-    def __lt__(self, other):
-        return id(self) < id(other)
-
     def __contains__(self, event):
         return event in self.events
 
