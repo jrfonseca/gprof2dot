@@ -24,6 +24,7 @@ __author__ = "Jose Fonseca et al"
 import argparse
 import codecs
 import collections
+import contextlib
 import fnmatch
 import hashlib
 import io
@@ -1197,7 +1198,6 @@ class GprofParser(Parser):
 
     def parse(self):
         self.parse_cg()
-        self.fp.close()
 
         profile = Profile()
         profile[TIME] = 0.0
@@ -1484,7 +1484,6 @@ class AXEParser(Parser):
             'warning: for axe format, edge weights are unreliable estimates derived from function total times.\n'
         )
         self.parse_cg()
-        self.fp.close()
 
         profile = Profile()
         profile[TIME] = 0.0
@@ -2101,8 +2100,9 @@ class SleepyParser(Parser):
         profile = self.profile
         profile[SAMPLES] = 0
 
-        self.parse_symbols()
-        self.parse_callstacks()
+        with self.database:
+            self.parse_symbols()
+            self.parse_callstacks()
 
         # Compute derived events
         profile.validate()
@@ -3339,40 +3339,42 @@ with '%%', a dump of all available information is performed for selected entries
     except KeyError:  # pragma: no cover
         argparser.error('invalid format \'%s\'' % options.format)
 
-    if Format.stdinInput:
-        if not args:
-            fp = sys.stdin
-            parser = Format(fp)
-        elif options.compare:
-            fp1 = openInput(args[0])
-            fp2 = openInput(args[1])
-            parser1 = Format(fp1)
-            parser2 = Format(fp2)
+    # Close the input files once parsed, even when a parser exits on an error.
+    with contextlib.ExitStack() as inputs:
+        if Format.stdinInput:
+            if not args:
+                fp = sys.stdin
+                parser = Format(fp)
+            elif options.compare:
+                fp1 = inputs.enter_context(openInput(args[0]))
+                fp2 = inputs.enter_context(openInput(args[1]))
+                parser1 = Format(fp1)
+                parser2 = Format(fp2)
+            else:
+                fp = inputs.enter_context(openInput(args[0]))
+                parser = Format(fp)
+        elif Format.multipleInput:
+            if not args:  # pragma: no cover
+                argparser.error(
+                    'at least a file must be specified for %s input' % options.format
+                )
+            if options.compare:
+                parser1 = Format(args[-2])
+                parser2 = Format(args[-1])
+            else:
+                parser = Format(*args)
         else:
-            fp = openInput(args[0])
-            parser = Format(fp)
-    elif Format.multipleInput:
-        if not args:  # pragma: no cover
-            argparser.error(
-                'at least a file must be specified for %s input' % options.format
-            )
-        if options.compare:
-            parser1 = Format(args[-2])
-            parser2 = Format(args[-1])
-        else:
-            parser = Format(*args)
-    else:
-        if len(args) != 1:  # pragma: no cover
-            argparser.error(
-                'exactly one file must be specified for %s input' % options.format
-            )
-        parser = Format(args[0])
+            if len(args) != 1:  # pragma: no cover
+                argparser.error(
+                    'exactly one file must be specified for %s input' % options.format
+                )
+            parser = Format(args[0])
 
-    if options.compare:
-        profile1 = parser1.parse()
-        profile2 = parser2.parse()
-    else:
-        profile = parser.parse()
+        if options.compare:
+            profile1 = parser1.parse()
+            profile2 = parser2.parse()
+        else:
+            profile = parser.parse()
 
     if options.output is None:
         output = open(  # noqa: SIM115 (closed at the end of main)
