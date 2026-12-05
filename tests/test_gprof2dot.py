@@ -43,7 +43,6 @@ import pytest
 
 import gprof2dot
 
-
 TESTS_DIR = Path(__file__).resolve().parent
 
 FORMATS = [

@@ -21,18 +21,18 @@
 __author__ = "Jose Fonseca et al"
 
 
-import sys
+import argparse
+import codecs
+import collections
+import fnmatch
+import hashlib
+import io
+import json
 import math
 import os.path
 import re
+import sys
 import textwrap
-import argparse
-import collections
-import json
-import fnmatch
-import codecs
-import io
-import hashlib
 
 assert sys.version_info >= (3, 10)
 
@@ -368,7 +368,7 @@ class Profile(Object):
 
     def prune_root(self, roots, depth=-1):
         visited = set()
-        frontier = set([(root_node, depth) for root_node in roots])
+        frontier = {(root_node, depth) for root_node in roots}
         while len(frontier) > 0:
             node, node_depth = frontier.pop()
             visited.add(node)
@@ -383,7 +383,7 @@ class Profile(Object):
         for n in visited:
             f = self.functions[n]
             newCalls = {}
-            for c in f.calls.keys():
+            for c in f.calls:
                 if c in visited:
                     newCalls[c] = f.calls[c]
             f.calls = newCalls
@@ -392,12 +392,12 @@ class Profile(Object):
 
     def prune_leaf(self, leafs, depth=-1):
         edgesUp = collections.defaultdict(set)
-        for f in self.functions.keys():
-            for n in self.functions[f].calls.keys():
+        for f in self.functions:
+            for n in self.functions[f].calls:
                 edgesUp[n].add(f)
         # build the tree up
         visited = set()
-        frontier = set([(leaf_node, depth) for leaf_node in leafs])
+        frontier = {(leaf_node, depth) for leaf_node in leafs}
         while len(frontier) > 0:
             node, node_depth = frontier.pop()
             visited.add(node)
@@ -414,7 +414,7 @@ class Profile(Object):
         for n in path:
             f = self.functions[n]
             newCalls = {}
-            for c in f.calls.keys():
+            for c in f.calls:
                 if c in path:
                     newCalls[c] = f.calls[c]
             f.calls = newCalls
@@ -438,10 +438,7 @@ class Profile(Object):
             file = sys.stderr
         if selector is None or selector in ("+", "*"):
             v = ",\n".join(
-                (
-                    "%s:\t%s" % (kf, self.functions[kf].name)
-                    for kf in self.functions.keys()
-                )
+                "%s:\t%s" % (kf, self.functions[kf].name) for kf in self.functions
             )
         else:
             if selector[0] == "%":
@@ -452,15 +449,13 @@ class Profile(Object):
                     if fnmatch.fnmatch(v.name, selector)
                 }
                 v = ",\n".join(
-                    (
-                        f"{v.name}\t({k})\t({type(v)})::\n\t{v.dump()}"
-                        for (k, v) in function_info.items()
-                    )
+                    f"{v.name}\t({k})\t({type(v)})::\n\t{v.dump()}"
+                    for (k, v) in function_info.items()
                 )
 
             else:
                 function_names = (v.name for v in self.functions.values())
-                v = ",\n".join((nm for nm in fnmatch.filter(function_names, selector)))
+                v = ",\n".join(nm for nm in fnmatch.filter(function_names, selector))
 
         file.write(v + "\n")
         file.flush()
@@ -683,7 +678,7 @@ class Profile(Object):
         Q = []
         Qd = {}
         p = {}
-        visited = set([function])
+        visited = {function}
 
         ranks[function] = 0
         for call in function.calls.values():
@@ -727,14 +722,11 @@ class Profile(Object):
             for call in function.calls.values():
                 if call.callee_id != function.id:
                     callee = self.functions[call.callee_id]
-                    if callee.cycle is cycle:
-                        if ranks[callee] > ranks[function]:
-                            call_ratios[callee] = (
-                                call_ratios.get(callee, 0.0) + call.ratio
-                            )
-                            self._call_ratios_cycle(
-                                cycle, callee, ranks, call_ratios, visited
-                            )
+                    if callee.cycle is cycle and ranks[callee] > ranks[function]:
+                        call_ratios[callee] = call_ratios.get(callee, 0.0) + call.ratio
+                        self._call_ratios_cycle(
+                            cycle, callee, ranks, call_ratios, visited
+                        )
 
     def _integrate_cycle_function(
         self,
@@ -833,23 +825,21 @@ class Profile(Object):
         # prune the nodes
         for function_id in list(self.functions.keys()):
             function = self.functions[function_id]
-            if function.weight is not None:
-                if function.weight < node_thres:
-                    del self.functions[function_id]
+            if function.weight is not None and function.weight < node_thres:
+                del self.functions[function_id]
 
         # prune file paths
         for function_id in list(self.functions.keys()):
             function = self.functions[function_id]
-            if (
-                paths
-                and function.filename
-                and not any(function.filename.startswith(path) for path in paths)
-            ):
-                del self.functions[function_id]
-            elif (
-                paths
-                and function.module
-                and not any((function.module.find(path) > -1) for path in paths)
+            if paths and (
+                (
+                    function.filename
+                    and not any(function.filename.startswith(path) for path in paths)
+                )
+                or (
+                    function.module
+                    and not any(path in function.module for path in paths)
+                )
             ):
                 del self.functions[function_id]
 
@@ -1704,7 +1694,7 @@ class CallgrindParser(LineParser):
             or self.parse_cost_summary()
         )
 
-    _detail_keys = set(('cmd', 'pid', 'thread', 'part'))
+    _detail_keys = {'cmd', 'pid', 'thread', 'part'}
 
     def parse_part_detail(self):
         return self.parse_keys(self._detail_keys)
@@ -1714,9 +1704,7 @@ class CallgrindParser(LineParser):
 
     def parse_event_specification(self):
         event = self.parse_key('event')
-        if event is None:
-            return False
-        return True
+        return event is not None
 
     def parse_cost_line_def(self):
         pair = self.parse_keys(('events', 'positions'))
@@ -1735,9 +1723,7 @@ class CallgrindParser(LineParser):
 
     def parse_cost_summary(self):
         pair = self.parse_keys(('summary', 'totals'))
-        if pair is None:
-            return False
-        return True
+        return pair is not None
 
     def parse_body_line(self):
         return (
@@ -1860,7 +1846,7 @@ class CallgrindParser(LineParser):
     def parse_position_spec(self):
         line = self.lookahead()
 
-        if line.startswith('jump=') or line.startswith('jcnd='):
+        if line.startswith(('jump=', 'jcnd=')):
             self.consume()
             return True
 
@@ -2148,7 +2134,7 @@ class SleepyParser(Parser):
             if mo:
                 symbol_id, module, procname, _sourcefile, _sourceline = mo.groups()
 
-                function_id = ':'.join([module, procname])
+                function_id = f"{module}:{procname}"
 
                 try:
                     function = self.profile.functions[function_id]
@@ -2340,7 +2326,7 @@ class DtraceParser(LineParser):
                 #   1  29684                        :tick-60s
                 # Skip next line
                 LineParser.readline(self)
-            elif not line == '':
+            elif line != '':
                 break
 
     def parse(self):
