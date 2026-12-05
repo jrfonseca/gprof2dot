@@ -2414,7 +2414,14 @@ class CollapseParser(LineParser):
             call[SAMPLES2] += count
             callee = caller
 
-    call_re = re.compile(r'^(?P<func>[^ ]+) \((?P<file>.*):(?P<line>[0-9]+)\)$')
+    # Frames that carry the current line number, which is dropped so that all
+    # samples within a function go to the same node:
+    # - `func (file:line)`, from py-spy
+    # - `file:func:line`, from Python 3.15's `profiling.sampling --collapsed`
+    call_res = (
+        re.compile(r'^(?P<func>[^ ]+) \((?P<file>.*):(?P<line>[0-9]+)\)$'),
+        re.compile(r'^(?P<file>[^:;]+):(?P<func>[^:;\s]+):(?P<line>[0-9]+)$'),
+    )
 
     def _make_function(self, call):
         """turn a call str into a Function
@@ -2422,9 +2429,13 @@ class CollapseParser(LineParser):
         takes a call site, as found between semicolons in the input, and returns
         a Function definition corresponding to that call site.
         """
-        mo = self.call_re.match(call)
+        for call_re in self.call_res:
+            mo = call_re.match(call)
+            if mo:
+                break
         if mo:
-            name, module, _line = mo.groups()
+            name = mo.group('func')
+            module = mo.group('file')
             func_id = "%s:%s" % (module, name)
         else:
             name = func_id = call
