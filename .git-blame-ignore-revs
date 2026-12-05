@@ -1,0 +1,5 @@
+# Mass reformatting commits, skipped by git blame.
+# Use: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Reformat with ruff format
+5860e600b1527d59eb0bc11856b8cb77f3150a3e
