@@ -1,0 +1,17 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"edge" [color="#0c9b7a", fontcolor="#ffffff", fontsize="10.00", label="edge\n30.77%\n(30.77%)"];
+	"graph" [color="#f34c02", fontcolor="#ffffff", fontsize="10.00", label="graph\n92.31%\n(0.00%)"];
+	"graph" -> "edge" [arrowsize="0.55", color="#0c9b7a", fontcolor="#0c9b7a", fontsize="10.00", label="30.77%", labeldistance="1.23", penwidth="1.23"];
+	"graph" -> "node" [arrowsize="0.68", color="#0ab024", fontcolor="#0ab024", fontsize="10.00", label="46.15%", labeldistance="1.85", penwidth="1.85"];
+	"graph" -> "subgraph" [arrowsize="0.39", color="#0c5887", fontcolor="#0c5887", fontsize="10.00", label="15.38%", labeldistance="0.62", penwidth="0.62"];
+	main [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	main -> "graph" [arrowsize="0.96", color="#f34c02", fontcolor="#f34c02", fontsize="10.00", label="92.31%", labeldistance="3.69", penwidth="3.69"];
+	main -> "strict" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.69%", labeldistance="0.50", penwidth="0.50"];
+	"node" [color="#0ab024", fontcolor="#ffffff", fontsize="10.00", label="node\n46.15%\n(46.15%)"];
+	"strict" [color="#0d2f7d", fontcolor="#ffffff", fontsize="10.00", label="strict\n7.69%\n(7.69%)"];
+	"subgraph" [color="#0c5887", fontcolor="#ffffff", fontsize="10.00", label="subgraph\n15.38%\n(15.38%)"];
+}

@@ -1,0 +1,19 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"kernel32:BaseThreadInitThunk" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="kernel32\nBaseThreadInitThunk\n100.00%\n(0.00%)"];
+	"kernel32:BaseThreadInitThunk" -> "val3:__tmainCRTStartup" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"ntdll:RtlInitializeExceptionChain" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="ntdll\nRtlInitializeExceptionChain\n100.00%\n(0.00%)"];
+	"ntdll:RtlInitializeExceptionChain" -> "kernel32:BaseThreadInitThunk" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"ntdll:RtlInitializeExceptionChain" -> "ntdll:RtlInitializeExceptionChain" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="", labeldistance="4.00", penwidth="4.00"];
+	"val3:__tmainCRTStartup" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="val3\n__tmainCRTStartup\n100.00%\n(0.00%)"];
+	"val3:__tmainCRTStartup" -> "val3:main" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"val3:cycfn1" [color="#0b9f6b", fontcolor="#ffffff", fontsize="10.00", label="val3\ncycfn1\n33.83%\n(33.83%)"];
+	"val3:cycfn1" -> "val3:cycfn2" [arrowsize="0.58", color="#0b9f6b", fontcolor="#0b9f6b", fontsize="10.00", label="", labeldistance="1.35", penwidth="1.35"];
+	"val3:cycfn2" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="val3\ncycfn2\n100.00%\n(66.17%)"];
+	"val3:cycfn2" -> "val3:cycfn1" [arrowsize="0.58", color="#0b9f6b", fontcolor="#0b9f6b", fontsize="10.00", label="33.83%", labeldistance="1.35", penwidth="1.35"];
+	"val3:main" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="val3\nmain\n100.00%\n(0.00%)"];
+	"val3:main" -> "val3:cycfn2" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+}

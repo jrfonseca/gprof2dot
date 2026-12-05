@@ -23,7 +23,12 @@ Please include:
 - One change per pull request, with a test where possible.
 - For a parser fix or a new profiler version, add a small input profile to
   `tests/<format>/`, with the format name as its extension (e.g.
-  `tests/perf/myprogram.perf`). It is picked up automatically.
+  `tests/perf/myprogram.perf`). It is picked up automatically: the first
+  run of `./test.sh` records its reference output as
+  `tests/perf/myprogram.orig.dot`, which you commit too.
+- If your change alters the output for existing tests on purpose, regenerate
+  the references with `./test.sh --force-refs` and commit them, so the diff
+  shows what changed.
 - Run the test suite before submitting:
 
   ```sh

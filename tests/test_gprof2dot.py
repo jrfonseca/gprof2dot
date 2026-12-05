@@ -16,16 +16,22 @@
 """Regression tests: run gprof2dot on sample profiles and diff the output
 against reference files.
 
-Most references (*.orig.dot) are not committed.  A missing reference is
-recorded from the current output and the test is skipped, so the first run
-on a fresh checkout only records a baseline.  Pass --force-refs to
-regenerate references.
+References (*.orig.dot, *.orig.txt) are committed next to the inputs.  A
+missing reference is recorded from the current output and the test is
+skipped, so a new test case only needs its input file; commit the recorded
+reference with it.  On CI (the CI environment variable is set) a missing
+reference fails instead.  Pass --force-refs to regenerate references after
+an intended output change, and review the diff before committing.
+
+Rendered *.orig.png files depend on the Graphviz version, so they are only
+for local viewing and are not committed.
 
 Generated outputs are written to per-test temporary directories, so the
 tests can run in parallel (pytest -n auto).
 """
 
 import difflib
+import os
 import re
 import shutil
 import subprocess
@@ -59,6 +65,8 @@ FORMATS_COMPARE = [
 
 HAVE_DOT = shutil.which('dot') is not None
 
+ON_CI = bool(os.environ.get('CI'))
+
 
 def run_gprof2dot(*args):
     try:
@@ -77,6 +85,9 @@ def render(dot, png):
 
 def check_reference(actual, ref, force_refs):
     """Diff actual against ref, recording ref when missing or forced."""
+    if not force_refs and not ref.exists() and ON_CI:
+        pytest.fail('missing reference: %s (run the tests locally and commit it)'
+                    % ref.relative_to(TESTS_DIR), pytrace=False)
     if force_refs or not ref.exists():
         shutil.copy(actual, ref)
         pytest.skip('reference recorded: %s' % ref.relative_to(TESTS_DIR))

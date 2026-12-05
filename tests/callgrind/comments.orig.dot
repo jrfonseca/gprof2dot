@@ -1,0 +1,9 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	helper [color="#f53f02", fontcolor="#ffffff", fontsize="10.00", label="helper\n93.75%\n(93.75%)\n3×"];
+	main [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(6.25%)\n0×"];
+	main -> helper [arrowsize="0.97", color="#f53f02", fontcolor="#f53f02", fontsize="10.00", label="93.75%\n3×", labeldistance="3.75", penwidth="3.75"];
+}

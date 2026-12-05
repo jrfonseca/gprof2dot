@@ -1,0 +1,15 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	fold [color="#0b9f6e", fontcolor="#ffffff", fontsize="10.00", label="fold\n33.33%\n(33.33%)"];
+	lex [color="#0ab60a", fontcolor="#ffffff", fontsize="10.00", label="lex\n50.00%\n(50.00%)"];
+	main [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	main -> parse [arrowsize="0.91", color="#e69b04", fontcolor="#e69b04", fontsize="10.00", label="83.33%", labeldistance="3.33", penwidth="3.33"];
+	main -> render [arrowsize="0.41", color="#0c5f88", fontcolor="#0c5f88", fontsize="10.00", label="16.67%", labeldistance="0.67", penwidth="0.67"];
+	parse [color="#e69b04", fontcolor="#ffffff", fontsize="10.00", label="parse\n83.33%\n(0.00%)"];
+	parse -> fold [arrowsize="0.58", color="#0b9f6e", fontcolor="#0b9f6e", fontsize="10.00", label="33.33%", labeldistance="1.33", penwidth="1.33"];
+	parse -> lex [arrowsize="0.71", color="#0ab60a", fontcolor="#0ab60a", fontsize="10.00", label="50.00%", labeldistance="2.00", penwidth="2.00"];
+	render [color="#0c5f88", fontcolor="#ffffff", fontsize="10.00", label="render\n16.67%\n(16.67%)"];
+}

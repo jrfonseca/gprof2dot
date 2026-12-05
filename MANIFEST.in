@@ -1,6 +1,7 @@
 recursive-include tests *.axe
 recursive-include tests *.callgrind
 recursive-include tests *.collapse
+recursive-include tests *.orig.dot
 recursive-include tests *.txt
 recursive-include tests *.callgrind
 recursive-include tests *.pstats

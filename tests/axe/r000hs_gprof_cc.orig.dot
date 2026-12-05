@@ -1,0 +1,46 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_main\n100.00%\n(0.00%)"];
+	0 -> 1 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	1 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	1 -> 6 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	3 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="draw_trace\n99.93%\n(0.00%)"];
+	3 -> 9 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	4 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="trace_shm\n99.93%\n(0.00%)"];
+	4 -> 5 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	5 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="thread_trace\n99.93%\n(0.00%)"];
+	5 -> 3 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	6 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="tachyon_video::on_process\n99.93%\n(0.00%)"];
+	6 -> 7 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	7 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="rt_renderscene\n99.93%\n(0.00%)"];
+	7 -> 8 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	8 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="trace_region\n99.93%\n(0.00%)"];
+	8 -> 4 [arrowsize="1.00", color="#ff0100", fontcolor="#ff0100", fontsize="10.00", label="99.93%", labeldistance="4.00", penwidth="4.00"];
+	9 [color="#ff0100", fontcolor="#ffffff", fontsize="10.00", label="render_one_pixel\n99.93%\n(0.05%)"];
+	9 -> 11 [arrowsize="0.73", color="#1dba09", fontcolor="#1dba09", fontsize="10.00", label="52.78%", labeldistance="2.11", penwidth="2.11"];
+	9 -> 15 [arrowsize="0.69", color="#0ab21e", fontcolor="#0ab21e", fontsize="10.00", label="47.01%", labeldistance="1.88", penwidth="1.88"];
+	11 [color="#1dba09", fontcolor="#ffffff", fontsize="10.00", label="trace\n52.78%\n(0.04%)"];
+	11 -> 12 [arrowsize="0.53", color="#0c9788", fontcolor="#0c9788", fontsize="10.00", label="27.78%", labeldistance="1.11", penwidth="1.11"];
+	11 -> 16 [arrowsize="0.67", color="#0aaf29", fontcolor="#0aaf29", fontsize="10.00", label="45.36%", labeldistance="1.81", penwidth="1.81"];
+	12 [color="#15b809", fontcolor="#ffffff", fontsize="10.00", label="intersect_objects\n51.65%\n(0.14%)"];
+	12 -> 14 [arrowsize="0.72", color="#12b709", fontcolor="#12b709", fontsize="10.00", label="51.20%", labeldistance="2.05", penwidth="2.05"];
+	14 [color="#12b709", fontcolor="#ffffff", fontsize="10.00", label="grid_intersect\n51.20%\n(21.07%)"];
+	14 -> 14 [arrowsize="0.72", color="#12b709", fontcolor="#12b709", fontsize="10.00", label="51.20%", labeldistance="2.05", penwidth="2.05"];
+	14 -> 17 [arrowsize="0.52", color="#0c968c", fontcolor="#0c968c", fontsize="10.00", label="26.88%", labeldistance="1.08", penwidth="1.08"];
+	14 -> 19 [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.57%", labeldistance="0.50", penwidth="0.50"];
+	14 -> 21 [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.61%", labeldistance="0.50", penwidth="0.50"];
+	15 [color="#0ab21e", fontcolor="#ffffff", fontsize="10.00", label="initialize_2D_buffer\n47.01%\n(47.01%)"];
+	16 [color="#0aaf29", fontcolor="#ffffff", fontsize="10.00", label="shader\n45.36%\n(0.32%)"];
+	16 -> 12 [arrowsize="0.49", color="#0c8c92", fontcolor="#0c8c92", fontsize="10.00", label="23.87%", labeldistance="0.95", penwidth="0.95"];
+	16 -> 18 [arrowsize="0.49", color="#0c8f92", fontcolor="#0c8f92", fontsize="10.00", label="24.29%", labeldistance="0.97", penwidth="0.97"];
+	17 [color="#0c968c", fontcolor="#ffffff", fontsize="10.00", label="sphere_intersect\n26.88%\n(25.78%)"];
+	17 -> 20 [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="1.05%", labeldistance="0.50", penwidth="0.50"];
+	18 [color="#0c8f92", fontcolor="#ffffff", fontsize="10.00", label="shade_reflection\n24.29%\n(0.03%)"];
+	18 -> 11 [arrowsize="0.35", color="#0d3c80", fontcolor="#0d3c80", fontsize="10.00", label="10.32%", labeldistance="0.50", penwidth="0.50"];
+	19 [color="#0d1375", fontcolor="#ffffff", fontsize="10.00", label="grid_bounds_intersect\n1.57%\n(1.57%)"];
+	20 [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="[Import thunk mcount]\n1.09%\n(1.09%)"];
+	21 [color="#0d0f74", fontcolor="#ffffff", fontsize="10.00", label="Raypnt\n0.61%\n(0.55%)"];
+}

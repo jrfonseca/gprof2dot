@@ -1,0 +1,14 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	60 [color="#31bd09", fontcolor="#ffffff", fontsize="10.00", label="memtrail:624:parse_frames\n55.53%\n(16.78%)\n262144×", tooltip=memtrail];
+	60 -> 306 [arrowsize="0.56", color="#0c9c78", fontcolor="#0c9c78", fontsize="10.00", label="31.28%\n3670019×", labeldistance="1.25", penwidth="1.25"];
+	306 [color="#0ba165", fontcolor="#ffffff", fontsize="10.00", label="memtrail:567:read_fmt\n35.08%\n(11.81%)\n4063237×", tooltip=memtrail];
+	337 [color="#e2b004", fontcolor="#ffffff", fontsize="10.00", label="memtrail:597:parse\n80.57%\n(0.74%)\n1×", tooltip=memtrail];
+	337 -> 338 [arrowsize="0.89", color="#e1b605", fontcolor="#e1b605", fontsize="10.00", label="79.83%\n393217×", labeldistance="3.19", penwidth="3.19"];
+	338 [color="#e1b605", fontcolor="#ffffff", fontsize="10.00", label="memtrail:609:parse_event\n79.83%\n(2.90%)\n393217×", tooltip=memtrail];
+	338 -> 60 [arrowsize="0.75", color="#31bd09", fontcolor="#31bd09", fontsize="10.00", label="55.53%\n262144×", labeldistance="2.22", penwidth="2.22"];
+	338 -> 306 [arrowsize="0.35", color="#0d1d78", fontcolor="#0d1d78", fontsize="10.00", label="3.80%\n393217×", labeldistance="0.50", penwidth="0.50"];
+}

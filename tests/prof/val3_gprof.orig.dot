@@ -1,0 +1,12 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	2 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	2 -> 3 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%\n1×", labeldistance="4.00", penwidth="4.00"];
+	3 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="cycfn2\n100.00%\n(67.18%)\n2×"];
+	3 -> 4 [arrowsize="0.57", color="#0b9e70", fontcolor="#0b9e70", fontsize="10.00", label="32.82%\n2×", labeldistance="1.31", penwidth="1.31"];
+	4 [color="#0b9e70", fontcolor="#ffffff", fontsize="10.00", label="cycfn1\n32.82%\n(32.82%)\n2×"];
+	4 -> 3 [arrowsize="0.57", color="#0b9e70", fontcolor="#0b9e70", fontsize="10.00", label="1×", labeldistance="1.31", penwidth="1.31"];
+}

@@ -1,0 +1,23 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#e0ba05", fontcolor="#ffffff", fontsize="10.00", label="sampled:4:leaf\n79.29%\n(79.29%)\n3671×", tooltip="sampled.py"];
+	1 [color="#ff0200", fontcolor="#ffffff", fontsize="10.00", label="sampled:8:compute\n99.85%\n(0.02%)\n4623×", tooltip="sampled.py"];
+	1 -> 0 [arrowsize="0.89", color="#e0ba05", fontcolor="#e0ba05", fontsize="10.00", label="79.29%\n3671×", labeldistance="3.17", penwidth="3.17"];
+	1 -> 7 [arrowsize="0.45", color="#0c768d", fontcolor="#0c768d", fontsize="10.00", label="20.50%\n949×", labeldistance="0.82", penwidth="0.82"];
+	2 [color="#92cf07", fontcolor="#ffffff", fontsize="10.00", label="sampled:17:main\n67.47%\n(0.00%)\n3124×", tooltip="sampled.py"];
+	2 -> 1 [arrowsize="0.82", color="#92cf07", fontcolor="#92cf07", fontsize="10.00", label="67.47%\n3124×", labeldistance="2.70", penwidth="2.70"];
+	3 [color="#0b9d72", fontcolor="#ffffff", fontsize="10.00", label="sampled:13:recurse\n32.40%\n(0.02%)\n1500×", tooltip="sampled.py"];
+	3 -> 1 [arrowsize="0.57", color="#0b9d72", fontcolor="#0b9d72", fontsize="10.00", label="32.38%\n1499×", labeldistance="1.30", penwidth="1.30"];
+	4 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sampled:20:<module>\n100.00%\n(0.00%)\n4630×", tooltip="sampled.py"];
+	4 -> 2 [arrowsize="0.82", color="#92cf07", fontcolor="#92cf07", fontsize="10.00", label="67.47%\n3124×", labeldistance="2.70", penwidth="2.70"];
+	4 -> 6 [arrowsize="0.57", color="#0b9e72", fontcolor="#0b9e72", fontsize="10.00", label="32.53%\n1506×", labeldistance="1.30", penwidth="1.30"];
+	5 [color="#fb1a01", fontcolor="#ffffff", fontsize="10.00", label="sampled:12:recurse\n97.43%\n(0.13%)\n4511×", tooltip="sampled.py"];
+	5 -> 3 [arrowsize="0.57", color="#0b9d72", fontcolor="#0b9d72", fontsize="10.00", label="32.40%\n1500×", labeldistance="1.30", penwidth="1.30"];
+	5 -> 5 [arrowsize="0.81", color="#7ccb07", fontcolor="#7ccb07", fontsize="10.00", label="64.90%\n3005×", labeldistance="2.60", penwidth="2.60"];
+	6 [color="#0b9e72", fontcolor="#ffffff", fontsize="10.00", label="sampled:18:main\n32.53%\n(0.00%)\n1506×", tooltip="sampled.py"];
+	6 -> 5 [arrowsize="0.57", color="#0b9e72", fontcolor="#0b9e72", fontsize="10.00", label="32.53%\n1506×", labeldistance="1.30", penwidth="1.30"];
+	7 [color="#0c768d", fontcolor="#ffffff", fontsize="10.00", label="sampled:3:leaf\n20.50%\n(20.50%)\n949×", tooltip="sampled.py"];
+}

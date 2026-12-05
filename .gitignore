@@ -3,6 +3,7 @@
 .pytest_cache/
 coverage.xml
 *.dot
+!/tests/**/*.orig.dot
 *.egg-info
 *.orig
 *.png

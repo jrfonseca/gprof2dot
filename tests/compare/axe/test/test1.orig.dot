@@ -1,0 +1,21 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, style=filled, width=0];
+	edge [fontname=Arial];
+	1 [color="#ff0000", fontcolor="#ffffff", fontsize="10.000000", label="__libc_start_main\n100.00%\n(0.00%)", orientation="0", shape=box];
+	1 -> 3 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00% / 100.00%", labeldistance="4.00", penwidth="4.00"];
+	2 [color="#ff0000", fontcolor="#ffffff", fontsize="10.000000", label="_start\n100.00%\n(0.00%)", orientation="0", shape=box];
+	2 -> 1 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00% / 100.00%", labeldistance="4.00", penwidth="4.00"];
+	3 [color="#ff0000", fontcolor="#ffffff", fontsize="10.000000", label="main\n100.00%\n(0.00%)", orientation="0", shape=box];
+	3 -> 5 [arrowsize="0.97", color="#f63a01", fontcolor="#f63a01", fontsize="10.00", label="94.23% / 98.58%", labeldistance="3.77", penwidth="3.77"];
+	3 -> 7 [arrowsize="0.35", color="#0d267a", fontcolor="#0d267a", fontsize="10.00", label="5.77% / 1.31%", labeldistance="0.50", penwidth="0.50"];
+	4 [color="#f63a01", fontcolor="#ffffff", fontsize="10.000000", label="add_elements\n94.23% + 4.35%\n(65.71%) + 11.767%", orientation="0", shape=cds];
+	4 -> 6 [arrowsize="0.53", color="#0c9884", fontcolor="#0c9884", fontsize="10.00", label="28.53% / 21.11%", labeldistance="1.14", penwidth="1.14"];
+	5 [color="#f63a01", fontcolor="#ffffff", fontsize="10.000000", label="matrix_multiply\n94.23% + 4.35%\n(0.00%)", orientation="0", shape=cds];
+	5 -> 4 [arrowsize="0.97", color="#f63a01", fontcolor="#f63a01", fontsize="10.00", label="94.23% / 98.58%", labeldistance="3.77", penwidth="3.77"];
+	6 [color="#0c9884", fontcolor="#ffffff", fontsize="10.000000", label="elements_multiply\n28.53% - 7.42%\n(28.53%) - 7.413%", orientation="90", shape=cds];
+	7 [color="#0d267a", fontcolor="#ffffff", fontsize="10.000000", label="print_matrix\n5.77% - 4.46%\n(0.32%) - 0.058%", orientation="90", shape=cds];
+	7 -> 8 [arrowsize="0.35", color="#0d247a", fontcolor="#0d247a", fontsize="10.00", label="5.45% / 1.05%", labeldistance="0.50", penwidth="0.50"];
+	8 [color="#0d247a", fontcolor="#ffffff", fontsize="10.000000", label="printf\n5.45% - 4.4%\n(5.45%) - 4.397%", orientation="90", shape=cds];
+}

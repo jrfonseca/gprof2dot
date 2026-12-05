@@ -1,0 +1,25 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#fe0400", fontcolor="#ffffff", fontsize="10.000000", label="~:0:<built-in method builtins.exec>\n99.60% + 0.313%\n1 ×/ 1 ×\n(2.39%) - 2.006%\n1 ×/ 1 ×", orientation="0", shape=cds, tooltip="~"];
+	0 -> 9 [arrowsize="0.99", color="#fb1d01", fontcolor="#fb1d01", fontsize="10.00", label="97.21% / 99.53%\n1× / 1×", labeldistance="3.89", penwidth="3.89"];
+	1 [color="#0b9f6c", fontcolor="#ffffff", fontsize="10.000000", label="~:0:<built-in method builtins.print>\n33.63% + 30.342%\n4 ×/ 64 ×\n(33.63%) + 30.342%\n4 ×/ 64 ×", orientation="0", shape=cds, tooltip="~"];
+	2 [color="#0ba555", fontcolor="#ffffff", fontsize="10.000000", label="test:1:print_method\n38.06% + 32.992%\n4 ×/ 64 ×\n(4.43%) + 2.649%\n4 ×/ 64 ×", orientation="0", shape=cds, tooltip="test.py"];
+	2 -> 1 [arrowsize="0.58", color="#0b9f6c", fontcolor="#0b9f6c", fontsize="10.00", label="33.63% / 63.97%\n4× / 64×", labeldistance="1.35", penwidth="1.35"];
+	3 [color="#0d247a", fontcolor="#ffffff", fontsize="10.000000", label="~:0:<built-in method builtins.sum>\n5.31% - 3.096%\n12 ×/ 24 ×\n(5.31%) - 3.096%\n12 ×/ 24 ×", orientation="90", shape=cds, tooltip="~"];
+	4 [color="#0d4482", fontcolor="#ffffff", fontsize="10.000000", label="test:10:add_elems\n11.88% - 7.376%\n12 ×/ 24 ×\n(6.57%) - 4.28%\n12 ×/ 24 ×", orientation="90", shape=cds, tooltip="test.py"];
+	4 -> 3 [arrowsize="0.35", color="#0d247a", fontcolor="#0d247a", fontsize="10.00", label="5.31% / 2.22%\n12× / 24×", labeldistance="0.50", penwidth="0.50"];
+	5 [color="#0baa3f", fontcolor="#ffffff", fontsize="10.000000", label="test:5:test_print_method\n41.76% + 36.406%\n2 ×/ 8 ×\n(3.70%) + 3.414%\n2 ×/ 8 ×", orientation="0", shape=cds, tooltip="test.py"];
+	5 -> 2 [arrowsize="0.62", color="#0ba555", fontcolor="#0ba555", fontsize="10.00", label="38.06% / 71.05%\n4× / 64×", labeldistance="1.52", penwidth="1.52"];
+	6 [color="#f44502", fontcolor="#ffffff", fontsize="10.000000", label="test:24:main\n93.02% + 5.74%\n1 ×/ 1 ×\n(4.24%) - 2.082%\n1 ×/ 1 ×", orientation="0", shape=cds, tooltip="test.py"];
+	6 -> 5 [arrowsize="0.65", color="#0baa3f", fontcolor="#0baa3f", fontsize="10.00", label="41.76% / 78.17%\n2× / 8×", labeldistance="1.67", penwidth="1.67"];
+	6 -> 7 [arrowsize="0.69", color="#0ab21e", fontcolor="#0ab21e", fontsize="10.00", label="47.02% / 18.44%\n2× / 8×", labeldistance="1.88", penwidth="1.88"];
+	7 [color="#0ab21e", fontcolor="#ffffff", fontsize="10.000000", label="test:14:test_add_elems\n47.02% - 28.584%\n2 ×/ 8 ×\n(19.85%) - 12.09%\n2 ×/ 8 ×", orientation="90", shape=cds, tooltip="test.py"];
+	7 -> 4 [arrowsize="0.35", color="#0d4482", fontcolor="#0d4482", fontsize="10.00", label="11.88% / 4.51%\n12× / 24×", labeldistance="0.50", penwidth="0.50"];
+	7 -> 8 [arrowsize="0.39", color="#0c5787", fontcolor="#0c5787", fontsize="10.00", label="15.29% / 6.17%\n12× / 24×", labeldistance="0.61", penwidth="0.61"];
+	8 [color="#0c5787", fontcolor="#ffffff", fontsize="10.000000", label="test:16:<listcomp>\n15.29% - 9.118%\n12 ×/ 24 ×\n(15.29%) - 9.118%\n12 ×/ 24 ×", orientation="90", shape=cds, tooltip="test.py"];
+	9 [color="#fb1d01", fontcolor="#ffffff", fontsize="10.000000", label="test:1:<module>\n97.21% + 2.318%\n1 ×/ 1 ×\n(4.19%) - 3.422%\n1 ×/ 1 ×", orientation="0", shape=cds, tooltip="test.py"];
+	9 -> 6 [arrowsize="0.96", color="#f44502", fontcolor="#f44502", fontsize="10.00", label="93.02% / 98.76%\n1× / 1×", labeldistance="3.72", penwidth="3.72"];
+}

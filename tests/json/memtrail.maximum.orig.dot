@@ -1,0 +1,19 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="sample\ntest_cxx\n20.03%\n(20.03%)\n4×"];
+	1 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n100.00%\n(0.00%)\n0×"];
+	1 -> 0 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.03%", labeldistance="0.80", penwidth="0.80"];
+	1 -> 4 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="19.99%", labeldistance="0.80", penwidth="0.80"];
+	1 -> 5 [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="19.99%", labeldistance="0.80", penwidth="0.80"];
+	1 -> 6 [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="39.98%", labeldistance="1.60", penwidth="1.60"];
+	2 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main\n100.00%\n(0.00%)\n0×"];
+	2 -> 1 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	3 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\n_start\n100.00%\n(0.00%)\n0×"];
+	3 -> 2 [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	4 [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="sample\ntest_memalign\n19.99%\n(19.99%)\n1×"];
+	5 [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="sample\ntest_malloc\n19.99%\n(19.99%)\n1×"];
+	6 [color="#0ba84a", fontcolor="#ffffff", fontsize="10.00", label="sample\ntest_calloc\n39.98%\n(39.98%)\n1×"];
+}
