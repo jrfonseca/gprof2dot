@@ -65,6 +65,14 @@ def fmttime(t):
     return timeFormat % t
 
 
+def strip_c0_controls(text, keep=''):
+    # Profile-supplied names are untrusted: drop C0 control characters
+    # (CR, ESC, ...) before they reach a terminal or a .dot file, where
+    # they can spoof output. Characters in `keep` are preserved for the
+    # caller to escape itself.
+    return ''.join(char for char in text if char in keep or ord(char) >= 0x20)
+
+
 def add(a, b):
     return a + b
 
@@ -245,7 +253,10 @@ class Function(Object):
         if call.callee_id in self.calls:  # pragma: no cover
             sys.stderr.write(
                 'warning: overwriting call from function %s to %s\n'
-                % (str(self.id), str(call.callee_id))
+                % (
+                    strip_c0_controls(str(self.id)),
+                    strip_c0_controls(str(call.callee_id)),
+                )
             )
         self.calls[call.callee_id] = call
 
@@ -320,7 +331,10 @@ class Profile(Object):
         if function.id in self.functions:  # pragma: no cover
             sys.stderr.write(
                 'warning: overwriting function %s (id %s)\n'
-                % (function.name, str(function.id))
+                % (
+                    strip_c0_controls(function.name),
+                    strip_c0_controls(str(function.id)),
+                )
             )
         self.functions[function.id] = function
 
@@ -336,7 +350,10 @@ class Profile(Object):
                 if callee_id not in self.functions:  # pragma: no cover
                     sys.stderr.write(
                         'warning: call to undefined function %s from function %s\n'
-                        % (str(callee_id), function.name)
+                        % (
+                            strip_c0_controls(str(callee_id)),
+                            strip_c0_controls(function.name),
+                        )
                     )
                     del function.calls[callee_id]
 
@@ -432,7 +449,12 @@ class Profile(Object):
             file = sys.stderr
         if selector is None or selector in ("+", "*"):
             v = ",\n".join(
-                "%s:\t%s" % (kf, self.functions[kf].name) for kf in self.functions
+                "%s:\t%s"
+                % (
+                    strip_c0_controls(str(kf)),
+                    strip_c0_controls(self.functions[kf].name),
+                )
+                for kf in self.functions
             )
         else:
             if selector[0] == "%":
@@ -443,13 +465,22 @@ class Profile(Object):
                     if fnmatch.fnmatch(v.name, selector)
                 }
                 v = ",\n".join(
-                    f"{v.name}\t({k})\t({type(v)})::\n\t{v.dump()}"
+                    "%s\t(%s)\t(%s)::\n\t%s"
+                    % (
+                        strip_c0_controls(v.name),
+                        strip_c0_controls(str(k)),
+                        type(v),
+                        strip_c0_controls(v.dump(), keep='\n\t'),
+                    )
                     for (k, v) in function_info.items()
                 )
 
             else:
                 function_names = (v.name for v in self.functions.values())
-                v = ",\n".join(nm for nm in fnmatch.filter(function_names, selector))
+                v = ",\n".join(
+                    strip_c0_controls(nm)
+                    for nm in fnmatch.filter(function_names, selector)
+                )
 
         file.write(v + "\n")
         file.flush()
@@ -527,9 +558,9 @@ class Profile(Object):
                     else:  # pragma: no cover
                         sys.stderr.write(
                             "call_ratios: No data for "
-                            + function.name
+                            + strip_c0_controls(function.name)
                             + " call to "
-                            + callee.name
+                            + strip_c0_controls(callee.name)
                             + "\n"
                         )
 
@@ -2780,7 +2811,7 @@ class DotWriter:
         if len(name) >= self.MAX_FUNCTION_NAME:
             sys.stderr.write(
                 'warning: truncating function name with %u chars (%s)\n'
-                % (len(name), name[:32] + '...')
+                % (len(name), strip_c0_controls(name)[:32] + '...')
             )
             name = name[: self.MAX_FUNCTION_NAME - 1] + chr(0x2026)
 
@@ -3164,6 +3195,7 @@ class DotWriter:
         return "#" + "".join(["%02x" % float2int(c) for c in (r, g, b)])
 
     def escape(self, s):
+        s = strip_c0_controls(s, keep='\n\t')
         s = s.replace('\\', r'\\')
         s = s.replace('\n', r'\n')
         s = s.replace('\t', r'\t')

@@ -247,6 +247,20 @@ def test_list_functions_dump(capfd):
     assert 'called:=' in err
 
 
+def test_control_chars_stripped(capfd):
+    # C0 controls in profile-supplied names must not reach the terminal
+    # via --list-functions (dot output is covered by the json
+    # control-chars reference case).
+    profile = TESTS_DIR / 'json' / 'control-chars.json'
+    capfd.readouterr()
+    run_gprof2dot('-f', 'json', '--list-functions=*', profile)
+    err = capfd.readouterr().err
+    assert '\x1b' not in err
+    assert '\r' not in err
+    assert '\x07' not in err
+    assert 'evil[31mRED[0mSPOOF' in err
+
+
 def test_cycle_merge():
     # Adding a function that already belongs to a cycle absorbs that cycle.
     f1, f2, f3 = (gprof2dot.Function(i, 'f%u' % i) for i in range(3))

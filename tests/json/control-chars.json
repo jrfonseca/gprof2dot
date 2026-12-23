@@ -1,0 +1,26 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Profile-supplied names carrying C0 control characters (ANSI escapes, CR, BEL) must not reach the dot output raw."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "module": "server",
+      "process": "server[1234]"
+    },
+    {
+      "name": "evil\u001b[31mRED\u001b[0m\rSPOOF\u0007",
+      "module": "mod\u001b[32m",
+      "process": "proc\rX"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 1, 0 ],
+      "cost": [ 1 ]
+    }
+  ]
+}
