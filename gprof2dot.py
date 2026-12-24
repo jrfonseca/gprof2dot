@@ -894,10 +894,43 @@ class JsonParser(Parser):
         # refuse the tokens instead of accepting them.
         raise ValueError('invalid JSON token %r' % token)
 
+    @staticmethod
+    def _parse_float(token):
+        # A finite JSON number can still overflow float (e.g. 1e999 becomes
+        # inf) without going through _reject_constant, with the same
+        # poisoning effect, so refuse non-finite results here too.
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError('invalid JSON token %r' % token)
+        return value
+
+    @staticmethod
+    def _parse_int(token):
+        # An integer cost can overflow float too (e.g. 10**400): it parses
+        # exactly as a Python int, then float() in ratio() raises an
+        # uncaught OverflowError. Refuse integers with no finite float
+        # value the same way; ordinary integers keep their int type, so
+        # version/callchain indices are unchanged.
+        try:
+            value = int(token)
+            finite = math.isfinite(float(value))
+        except (OverflowError, ValueError):
+            # OverflowError: too large for float. ValueError: beyond
+            # Python's int-string conversion digit limit.
+            finite = False
+        if not finite:
+            raise ValueError('invalid JSON token %r' % token)
+        return value
+
     def parse(self):
 
         try:
-            obj = json.load(self.stream, parse_constant=self._reject_constant)
+            obj = json.load(
+                self.stream,
+                parse_constant=self._reject_constant,
+                parse_float=self._parse_float,
+                parse_int=self._parse_int,
+            )
         except ValueError as ex:  # pragma: no cover
             sys.stderr.write('error: %s\n' % ex)
             sys.exit(1)

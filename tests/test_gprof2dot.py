@@ -336,3 +336,21 @@ def test_json_schema(profile):
     schema = json.loads((TESTS_DIR.parent / 'schema.json').read_text(encoding='utf-8'))
     instance = json.loads(profile.read_text(encoding='utf-8-sig'))
     jsonschema.Draft7Validator(schema).validate(instance)
+
+
+@pytest.mark.parametrize('cost', ['1e999', '1' + '0' * 400])
+def test_json_overflow_cost(capfd, tmp_path, cost):
+    # 1e999 and 10**400 are finite JSON numbers but overflow float (to inf,
+    # or an uncaught OverflowError in ratio()); they must be refused like
+    # the NaN/Infinity tokens, not poison every ratio with nan.
+    profile = tmp_path / 'overflow.json'
+    profile.write_text(
+        '{"version": 0, "costs": [{}], "functions": [{"name": "a"}],'
+        ' "events": [{"callchain": [0], "cost": [%s]}]}' % cost,
+        encoding='UTF-8',
+    )
+    capfd.readouterr()
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['-f', 'json', '-o', str(tmp_path / 'overflow.dot'), str(profile)])
+    assert excinfo.value.code == 1
+    assert "error: invalid JSON token '%s'" % cost in capfd.readouterr().err
