@@ -1,0 +1,34 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "The outermost function is part of a cycle, that nothing outside it calls."
+    }
+  ],
+  "functions": [
+    {
+      "name": "walk"
+    },
+    {
+      "name": "visit"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 0 ],
+      "cost": [ 1 ]
+    },
+    {
+      "callchain": [ 1, 0 ],
+      "cost": [ 2 ]
+    },
+    {
+      "callchain": [ 0, 1, 0 ],
+      "cost": [ 3 ]
+    },
+    {
+      "callchain": [ 1, 0, 1, 0 ],
+      "cost": [ 4 ]
+    }
+  ]
+}

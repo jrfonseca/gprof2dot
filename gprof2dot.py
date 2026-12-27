@@ -164,7 +164,8 @@ CALLS = Event("Calls", 0, add, times)
 SAMPLES = Event("Samples", 0, add, times)
 SAMPLES2 = Event("Samples", 0, add, times)
 
-# Count of samples where a given function was either executing or on the stack.
+# Count of samples where a given function was either executing or on the stack,
+# or where a given call was on the stack.
 # This is used to calculate the total time ratio according to the
 # straightforward method described in Mike Dunlavey's answer to
 # stackoverflow.com/questions/1777556/alternatives-to-gprof, item 4 (the myth
@@ -187,7 +188,7 @@ labels = {
 }
 defaultLabelNames = ['total-time-percentage', 'self-time-percentage']
 
-DEFAULT_TOTAL_METHOD = 'callratios'
+DEFAULT_TOTAL_METHOD = 'callstacks'
 totalMethod = DEFAULT_TOTAL_METHOD
 
 
@@ -342,45 +343,58 @@ class Profile(Object):
         self[SAMPLES] = 0
         for function in self.functions.values():
             function[SAMPLES] = 0
-            function[TOTAL_SAMPLES] = 0
-
         for stack, weight in self.stacks.items():
             self[SAMPLES] += weight
             self.functions[stack[0]][SAMPLES] += weight
-
-            for callee_id, caller_id in itertools.pairwise(stack):
-                caller = self.functions[caller_id]
-                try:
-                    call = caller.calls[callee_id]
-                except KeyError:
-                    call = Call(callee_id)
-                    call[SAMPLES2] = 0
-                    caller.add_call(call)
-                call[SAMPLES2] += weight
-
-            # Increment TOTAL_SAMPLES only once on each function.
-            for function_id in set(stack):
-                self.functions[function_id][TOTAL_SAMPLES] += weight
-
-        self.validate()
-        self.find_cycles()
         self.ratio(TIME_RATIO, SAMPLES)
-        self.call_ratios(SAMPLES2)
-        if totalMethod == "callratios":
-            # Heuristic approach.  TOTAL_SAMPLES is unused.
-            self.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
-        elif totalMethod == "callstacks":
-            # Use the actual call chains for functions.
-            self[TOTAL_SAMPLES] = self[SAMPLES]
-            self.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
-            # Then propagate that total time to the calls.
-            for function in self.functions.values():
-                for call in function.calls.values():
-                    if call.ratio is not None:
-                        callee = self.functions[call.callee_id]
-                        call[TOTAL_TIME_RATIO] = call.ratio * callee[TOTAL_TIME_RATIO]
+
+        if totalMethod == "callstacks":
+            self._total_from_stacks()
+        elif totalMethod == "callratios":
+            self._total_from_call_ratios()
         else:  # pragma: no cover
             assert False
+
+    def _total_from_stacks(self):
+        """Count the backtraces where each function, and each call, appears.
+
+        A backtrace counts only once, no matter how many times the function or
+        the call repeats in it, so recursion needs no special care.
+        """
+
+        self[TOTAL_SAMPLES] = self[SAMPLES]
+        for function in self.functions.values():
+            function[TOTAL_SAMPLES] = 0
+        for stack, weight in self.stacks.items():
+            for function_id in set(stack):
+                self.functions[function_id][TOTAL_SAMPLES] += weight
+            for callee_id, caller_id in set(itertools.pairwise(stack)):
+                call = self._get_call(caller_id, callee_id, TOTAL_SAMPLES)
+                call[TOTAL_SAMPLES] += weight
+        self.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
+
+    def _total_from_call_ratios(self):
+        """Reduce the backtraces to calls between two functions, and estimate
+        the total times from these, as for the formats without backtraces."""
+
+        for stack, weight in self.stacks.items():
+            for callee_id, caller_id in itertools.pairwise(stack):
+                call = self._get_call(caller_id, callee_id, SAMPLES2)
+                call[SAMPLES2] += weight
+        self.find_cycles()
+        self.call_ratios(SAMPLES2)
+        self.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
+
+    def _get_call(self, caller_id, callee_id, event):
+        """Get the call between two functions, adding it when missing."""
+        caller = self.functions[caller_id]
+        try:
+            return caller.calls[callee_id]
+        except KeyError:
+            call = Call(callee_id)
+            call[event] = event.null()
+            caller.add_call(call)
+            return call
 
     def validate(self):
         """Validate the edges."""
@@ -3127,7 +3141,7 @@ def main(argv=sys.argv[1:]):
         choices=('callratios', 'callstacks'),
         dest="totalMethod",
         default=DEFAULT_TOTAL_METHOD,
-        help="preferred method of calculating total time: callratios or callstacks (affects only perf, dtrace, bpftrace and collapse formats) [default: %(default)s]",
+        help="method of calculating total time: callstacks counts the samples where a function is on the stack, callratios estimates it from the calls between pairs of functions (affects only the formats with sampled call stacks: perf, bpftrace, dtrace, collapse, json and sleepy) [default: %(default)s]",
     )
     argparser.add_argument(
         '-c',

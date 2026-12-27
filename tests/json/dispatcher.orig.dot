@@ -1,0 +1,33 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)\n0×"];
+	0 -> 1 [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+	0 -> 4 [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="15.00%", labeldistance="0.60", penwidth="0.60"];
+	0 -> 6 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	0 -> 8 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	0 -> 10 [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+	1 [color="#53c408", fontcolor="#ffffff", fontsize="10.00", label="caller_a\n60.00%\n(0.00%)\n0×"];
+	1 -> 2 [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+	2 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatch\n100.00%\n(0.00%)\n0×"];
+	2 -> 3 [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+	2 -> 5 [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="15.00%", labeldistance="0.60", penwidth="0.60"];
+	2 -> 7 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	2 -> 9 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	2 -> 11 [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+	3 [color="#53c408", fontcolor="#ffffff", fontsize="10.00", label="callee_a\n60.00%\n(60.00%)\n1×"];
+	4 [color="#0c5586", fontcolor="#ffffff", fontsize="10.00", label="caller_b\n15.00%\n(0.00%)\n0×"];
+	4 -> 2 [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="15.00%", labeldistance="0.60", penwidth="0.60"];
+	5 [color="#0c5586", fontcolor="#ffffff", fontsize="10.00", label="callee_b\n15.00%\n(15.00%)\n1×"];
+	6 [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="caller_c\n10.00%\n(0.00%)\n0×"];
+	6 -> 2 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	7 [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="callee_c\n10.00%\n(10.00%)\n1×"];
+	8 [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="caller_d\n10.00%\n(0.00%)\n0×"];
+	8 -> 2 [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	9 [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="callee_d\n10.00%\n(10.00%)\n1×"];
+	10 [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="caller_e\n5.00%\n(0.00%)\n0×"];
+	10 -> 2 [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+	11 [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="callee_e\n5.00%\n(5.00%)\n1×"];
+}

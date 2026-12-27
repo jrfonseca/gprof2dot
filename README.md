@@ -15,7 +15,8 @@ It can:
     * [bpftrace](https://bpftrace.org/)
     * stackcollapse from [FlameGraph](https://github.com/brendangregg/FlameGraph)
   * prune nodes and edges below a certain threshold;
-  * use an heuristic to propagate time inside mutually recursive functions;
+  * use the whole call stacks of sampling profilers to get exact total times, even for recursive functions;
+  * use an heuristic to propagate time inside mutually recursive functions, for the other profilers;
   * use color efficiently to draw attention to hot-spots;
   * work on any platform where Python and Graphviz is available, i.e, virtually anywhere;
   * compare two graphs with almost identical structures for the analysis of performance metrics such as time or function calls.
@@ -93,9 +94,12 @@ Options:
                         profile format: axe, bpftrace, callgrind, collapse,
                         dtrace, json, perf, prof, pstats or sleepy [default:
                         prof]
-  --total=TOTALMETHOD   preferred method of calculating total time: callratios
-                        or callstacks (affects only perf, dtrace, bpftrace and
-                        collapse formats) [default: callratios]
+  --total=TOTALMETHOD   method of calculating total time: callstacks counts
+                        the samples where a function is on the stack,
+                        callratios estimates it from the calls between pairs
+                        of functions (affects only the formats with sampled
+                        call stacks: perf, bpftrace, dtrace, collapse, json
+                        and sleepy) [default: callstacks]
   -c THEME, --colormap=THEME
                         color map: bw, color, gray, pink or print [default:
                         color]
@@ -292,7 +296,9 @@ Where:
   * _total time %_ is the percentage of the running time transferred from the children to this parent (if available);
   * _calls_ is the number of calls the parent function called the children.
 
-Note that in recursive cycles, the _total time %_ in the node is the same for the whole functions in the cycle, and there is no _total time %_ figure in the edges inside the cycle, since such figure would make no sense.
+For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions. `--total=callratios` uses the method for other profilers instead.
+
+For the other profilers the _total time %_ inside recursive cycles is only an estimate, and some edges inside the cycle have no _total time %_ figure.
 
 The color of the nodes and edges varies according to the _total time %_ value. In the default _temperature-like_ color-map, functions where most time is spent (hot-spots) are marked as saturated red, and functions where little time is spent are marked as dark blue. Note that functions where negligible or no time is spent do not appear in the graph by default.
 
