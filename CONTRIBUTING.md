@@ -21,6 +21,9 @@ Please include:
 - Keep gprof2dot a single, standard-library-only module (`gprof2dot.py`) that
   supports Python 3.10 and newer. No third-party imports.
 - One change per pull request, with a test where possible.
+- Don't send hardening against malicious or hand-crafted profiles: gprof2dot
+  trusts its input (see [SECURITY.md](SECURITY.md)). A robustness fix should
+  come with output from a real profiler that triggers the problem.
 - For a parser fix or a new profiler version, add a small input profile to
   `tests/<format>/`, with the format name as its extension (e.g.
   `tests/perf/myprogram.perf`). It is picked up automatically: the first

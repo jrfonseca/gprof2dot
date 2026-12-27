@@ -73,6 +73,8 @@ On RedHat/Fedora run
 
 # Documentation
 
+> **Note** _gprof2dot_ trusts its input: it is meant for profiles you generated yourself.  Don't run it on profiles from sources you don't trust.  See [SECURITY.md](SECURITY.md).
+
 ## Usage
 
 ```

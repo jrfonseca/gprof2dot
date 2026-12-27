@@ -81,6 +81,14 @@ The pipeline runs top to bottom through the file: **parse → derive → prune �
 
 Output is deterministic (the writer sorts items via `sorted_iteritems`), which is what makes the dot-diff tests work. Keep any new output ordering stable.
 
+## Threat model: input is trusted
+
+gprof2dot is a developer tool for visualizing profiles that the user generated. Malicious or crafted profiles are out of scope (see `SECURITY.md`). When writing, reviewing or auditing code here:
+
+- Don't report crashes, resource exhaustion, terminal escape sequences or odd output as vulnerabilities, or open issues or pull requests for them, when they need a crafted profile.
+- Don't add validation, sanitization or limits only to defend against such input. Existing checks (e.g. `JsonParser` refusing `NaN`) are not a precedent for more.
+- Do fix failures on output that a real profiler produces, with that output (or a reduced version of it) as the test case. Correct escaping of names that occur in real programs (quotes, backslashes, `<`, `>`, non-ASCII) is a matter of correctness, and stays in scope.
+
 ## Style
 
 Formatted with `ruff format` (single quotes kept) and linted with `ruff check` (configured in `pyproject.toml`). Keep `%`-formatting as is (`UP031` is ignored on purpose). New rule families go in one at a time, each with its fixes.

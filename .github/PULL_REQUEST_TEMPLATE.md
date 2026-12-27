@@ -1,4 +1,5 @@
-<!-- Thanks! See CONTRIBUTING.md. Keep gprof2dot a single, standard-library-only module. -->
+<!-- Thanks! See CONTRIBUTING.md. Keep gprof2dot a single, standard-library-only module.
+     Hardening against malicious or crafted profiles is out of scope: see SECURITY.md. -->
 
 ## What and why
 
