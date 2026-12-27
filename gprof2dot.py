@@ -28,6 +28,7 @@ import contextlib
 import fnmatch
 import hashlib
 import io
+import itertools
 import json
 import math
 import os.path
@@ -315,6 +316,9 @@ class Profile(Object):
         Object.__init__(self)
         self.functions = {}
         self.cycles = []
+        # Sampled backtraces: tuple of function ids, innermost first -> weight.
+        # Empty for the formats that only have figures per function and call.
+        self.stacks = {}
 
     def add_function(self, function):
         if function.id in self.functions:  # pragma: no cover
@@ -326,6 +330,57 @@ class Profile(Object):
 
     def add_cycle(self, cycle):
         self.cycles.append(cycle)
+
+    def add_stack(self, functions, weight):
+        """Add a sampled backtrace, given its functions, innermost first."""
+        stack = tuple(function.id for function in functions)
+        self.stacks[stack] = self.stacks.get(stack, 0) + weight
+
+    def derive_from_stacks(self):
+        """Compute the calls, and all the figures, from the backtraces."""
+
+        self[SAMPLES] = 0
+        for function in self.functions.values():
+            function[SAMPLES] = 0
+            function[TOTAL_SAMPLES] = 0
+
+        for stack, weight in self.stacks.items():
+            self[SAMPLES] += weight
+            self.functions[stack[0]][SAMPLES] += weight
+
+            for callee_id, caller_id in itertools.pairwise(stack):
+                caller = self.functions[caller_id]
+                try:
+                    call = caller.calls[callee_id]
+                except KeyError:
+                    call = Call(callee_id)
+                    call[SAMPLES2] = 0
+                    caller.add_call(call)
+                call[SAMPLES2] += weight
+
+            # Increment TOTAL_SAMPLES only once on each function.
+            for function_id in set(stack):
+                self.functions[function_id][TOTAL_SAMPLES] += weight
+
+        self.validate()
+        self.find_cycles()
+        self.ratio(TIME_RATIO, SAMPLES)
+        self.call_ratios(SAMPLES2)
+        if totalMethod == "callratios":
+            # Heuristic approach.  TOTAL_SAMPLES is unused.
+            self.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
+        elif totalMethod == "callstacks":
+            # Use the actual call chains for functions.
+            self[TOTAL_SAMPLES] = self[SAMPLES]
+            self.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
+            # Then propagate that total time to the calls.
+            for function in self.functions.values():
+                for call in function.calls.values():
+                    if call.ratio is not None:
+                        callee = self.functions[call.callee_id]
+                        call[TOTAL_TIME_RATIO] = call.ratio * callee[TOTAL_TIME_RATIO]
+        else:  # pragma: no cover
+            assert False
 
     def validate(self):
         """Validate the edges."""
@@ -905,7 +960,6 @@ class JsonParser(Parser):
         assert obj['version'] == 0
 
         profile = Profile()
-        profile[SAMPLES] = 0
 
         fns = obj['functions']
 
@@ -920,45 +974,18 @@ class JsonParser(Parser):
                 function.process = fn['process']
             except KeyError:
                 pass
-            function[SAMPLES] = 0
             function.called = 0
             profile.add_function(function)
 
         for event in obj['events']:
-            callchain = []
-
-            for functionIndex in event['callchain']:
-                function = profile.functions[functionIndex]
-                callchain.append(function)
+            callchain = [profile.functions[index] for index in event['callchain']]
 
             # increment the call count of the first in the callchain
-            function = profile.functions[event['callchain'][0]]
-            function.called = function.called + 1
+            callchain[0].called += 1
 
-            cost = event['cost'][0]
+            profile.add_stack(callchain, event['cost'][0])
 
-            callee = callchain[0]
-            callee[SAMPLES] += cost
-            profile[SAMPLES] += cost
-
-            for caller in callchain[1:]:
-                try:
-                    call = caller.calls[callee.id]
-                except KeyError:
-                    call = Call(callee.id)
-                    call[SAMPLES2] = cost
-                    caller.add_call(call)
-                else:
-                    call[SAMPLES2] += cost
-
-                callee = caller
-
-        # compute derived data
-        profile.validate()
-        profile.find_cycles()
-        profile.ratio(TIME_RATIO, SAMPLES)
-        profile.call_ratios(SAMPLES2)
-        profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
+        profile.derive_from_stacks()
 
         return profile
 
@@ -1884,30 +1911,10 @@ class PerfParser(LineParser):
         self.readline()
 
         profile = self.profile
-        profile[SAMPLES] = 0
         while not self.eof():
             self.parse_event()
 
-        # compute derived data
-        profile.validate()
-        profile.find_cycles()
-        profile.ratio(TIME_RATIO, SAMPLES)
-        profile.call_ratios(SAMPLES2)
-        if totalMethod == "callratios":
-            # Heuristic approach.  TOTAL_SAMPLES is unused.
-            profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
-        elif totalMethod == "callstacks":
-            # Use the actual call chains for functions.
-            profile[TOTAL_SAMPLES] = profile[SAMPLES]
-            profile.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
-            # Then propagate that total time to the calls.
-            for function in profile.functions.values():
-                for call in function.calls.values():
-                    if call.ratio is not None:
-                        callee = profile.functions[call.callee_id]
-                        call[TOTAL_TIME_RATIO] = call.ratio * callee[TOTAL_TIME_RATIO]
-        else:  # pragma: no cover
-            assert False
+        profile.derive_from_stacks()
 
         return profile
 
@@ -1916,29 +1923,8 @@ class PerfParser(LineParser):
         assert line
 
         callchain = self.parse_callchain()
-        if not callchain:
-            return
-
-        callee = callchain[0]
-        callee[SAMPLES] += 1
-        self.profile[SAMPLES] += 1
-
-        for caller in callchain[1:]:
-            try:
-                call = caller.calls[callee.id]
-            except KeyError:
-                call = Call(callee.id)
-                call[SAMPLES2] = 1
-                caller.add_call(call)
-            else:
-                call[SAMPLES2] += 1
-
-            callee = caller
-
-        # Increment TOTAL_SAMPLES only once on each function.
-        stack = set(callchain)
-        for function in stack:
-            function[TOTAL_SAMPLES] += 1
+        if callchain:
+            self.profile.add_stack(callchain, 1)
 
     def parse_callchain(self):
         frames = []
@@ -2004,8 +1990,6 @@ class PerfParser(LineParser):
             function = Function(function_id, function_name)
             if module is not None:
                 function.module = os.path.basename(module)
-            function[SAMPLES] = 0
-            function[TOTAL_SAMPLES] = 0
             self.profile.add_function(function)
 
         return function
@@ -2065,7 +2049,6 @@ class SleepyParser(Parser):
                 except KeyError:
                     function = Function(function_id, procname)
                     function.module = module
-                    function[SAMPLES] = 0
                     self.profile.add_function(function)
 
                 self.symbols[symbol_id] = function
@@ -2079,38 +2062,16 @@ class SleepyParser(Parser):
             callstack = fields[1:]
 
             callstack = [self.symbols[symbol_id] for symbol_id in callstack]
-
-            callee = callstack[0]
-
-            callee[SAMPLES] += samples
-            self.profile[SAMPLES] += samples
-
-            for caller in callstack[1:]:
-                try:
-                    call = caller.calls[callee.id]
-                except KeyError:
-                    call = Call(callee.id)
-                    call[SAMPLES2] = samples
-                    caller.add_call(call)
-                else:
-                    call[SAMPLES2] += samples
-
-                callee = caller
+            self.profile.add_stack(callstack, samples)
 
     def parse(self):
         profile = self.profile
-        profile[SAMPLES] = 0
 
         with self.database:
             self.parse_symbols()
             self.parse_callstacks()
 
-        # Compute derived events
-        profile.validate()
-        profile.find_cycles()
-        profile.ratio(TIME_RATIO, SAMPLES)
-        profile.call_ratios(SAMPLES2)
-        profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
+        profile.derive_from_stacks()
 
         return profile
 
@@ -2251,58 +2212,17 @@ class DtraceParser(LineParser):
         self.readline()
 
         profile = self.profile
-        profile[SAMPLES] = 0
         while not self.eof():
             self.parse_event()
 
-        # compute derived data
-        profile.validate()
-        profile.find_cycles()
-        profile.ratio(TIME_RATIO, SAMPLES)
-        profile.call_ratios(SAMPLES2)
-        if totalMethod == "callratios":
-            # Heuristic approach.  TOTAL_SAMPLES is unused.
-            profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
-        elif totalMethod == "callstacks":
-            # Use the actual call chains for functions.
-            profile[TOTAL_SAMPLES] = profile[SAMPLES]
-            profile.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
-            # Then propagate that total time to the calls.
-            for function in profile.functions.values():
-                for call in function.calls.values():
-                    if call.ratio is not None:
-                        callee = profile.functions[call.callee_id]
-                        call[TOTAL_TIME_RATIO] = call.ratio * callee[TOTAL_TIME_RATIO]
-        else:  # pragma: no cover
-            assert False
+        profile.derive_from_stacks()
 
         return profile
 
     def parse_event(self):
         callchain, count = self.parse_callchain()
-        if not callchain:
-            return
-
-        callee = callchain[0]
-        callee[SAMPLES] += count
-        self.profile[SAMPLES] += count
-
-        for caller in callchain[1:]:
-            try:
-                call = caller.calls[callee.id]
-            except KeyError:
-                call = Call(callee.id)
-                call[SAMPLES2] = count
-                caller.add_call(call)
-            else:
-                call[SAMPLES2] += count
-
-            callee = caller
-
-        # Increment TOTAL_SAMPLES only once on each function.
-        stack = set(callchain)
-        for function in stack:
-            function[TOTAL_SAMPLES] += count
+        if callchain:
+            self.profile.add_stack(callchain, count)
 
     def parse_callchain(self):
         callchain = []
@@ -2341,8 +2261,6 @@ class DtraceParser(LineParser):
         except KeyError:
             function = Function(function_id, function_name)
             function.module = os.path.basename(module)
-            function[SAMPLES] = 0
-            function[TOTAL_SAMPLES] = 0
             self.profile.add_function(function)
 
         return function, None
@@ -2419,8 +2337,6 @@ class BpftraceParser(DtraceParser):
             function = Function(function_id, function_name)
             if module:
                 function.module = os.path.basename(module)
-            function[SAMPLES] = 0
-            function[TOTAL_SAMPLES] = 0
             self.profile.add_function(function)
         return function
 
@@ -2437,32 +2353,12 @@ class CollapseParser(LineParser):
 
     def parse(self):
         profile = self.profile
-        profile[SAMPLES] = 0
 
         self.readline()
         while not self.eof():
             self.parse_event()
 
-        # compute derived data
-        profile.validate()
-        profile.find_cycles()
-        profile.ratio(TIME_RATIO, SAMPLES)
-        profile.call_ratios(SAMPLES2)
-        if totalMethod == "callratios":
-            # Heuristic approach.  TOTAL_SAMPLES is unused.
-            profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
-        elif totalMethod == "callstacks":
-            # Use the actual call chains for functions.
-            profile[TOTAL_SAMPLES] = profile[SAMPLES]
-            profile.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
-            # Then propagate that total time to the calls.
-            for function in profile.functions.values():
-                for call in function.calls.values():
-                    if call.ratio is not None:
-                        callee = profile.functions[call.callee_id]
-                        call[TOTAL_TIME_RATIO] = call.ratio * callee[TOTAL_TIME_RATIO]
-        else:  # pragma: no cover
-            assert False
+        profile.derive_from_stacks()
 
         return profile
 
@@ -2470,28 +2366,8 @@ class CollapseParser(LineParser):
         line = self.consume()
 
         stack, count = line.rsplit(' ', maxsplit=1)
-        count = int(count)
-        self.profile[SAMPLES] += count
-
-        calls = stack.split(';')
-        functions = [self._make_function(call) for call in calls]
-
-        functions[-1][SAMPLES] += count
-
-        # TOTAL_SAMPLES excludes loops
-        for func in set(functions):
-            func[TOTAL_SAMPLES] += count
-
-        # add call data
-        callee = functions[-1]
-        for caller in reversed(functions[:-1]):
-            call = caller.calls.get(callee.id)
-            if call is None:
-                call = Call(callee.id)
-                call[SAMPLES2] = 0
-                caller.add_call(call)
-            call[SAMPLES2] += count
-            callee = caller
+        functions = [self._make_function(call) for call in stack.split(';')]
+        self.profile.add_stack(reversed(functions), int(count))
 
     # Frames that carry the current line number, which is dropped so that all
     # samples within a function go to the same node:
@@ -2524,8 +2400,6 @@ class CollapseParser(LineParser):
         if func is None:
             func = Function(func_id, name)
             func.module = module
-            func[SAMPLES] = 0
-            func[TOTAL_SAMPLES] = 0
             self.profile.add_function(func)
         return func
 
