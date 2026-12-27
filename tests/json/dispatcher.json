@@ -1,0 +1,68 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Each caller leads to one callee, through a common dispatcher. The graph alone can't tell which one, but the backtraces can."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "caller_a"
+    },
+    {
+      "name": "dispatch"
+    },
+    {
+      "name": "callee_a"
+    },
+    {
+      "name": "caller_b"
+    },
+    {
+      "name": "callee_b"
+    },
+    {
+      "name": "caller_c"
+    },
+    {
+      "name": "callee_c"
+    },
+    {
+      "name": "caller_d"
+    },
+    {
+      "name": "callee_d"
+    },
+    {
+      "name": "caller_e"
+    },
+    {
+      "name": "callee_e"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 3, 2, 1, 0 ],
+      "cost": [ 60 ]
+    },
+    {
+      "callchain": [ 5, 2, 4, 0 ],
+      "cost": [ 15 ]
+    },
+    {
+      "callchain": [ 7, 2, 6, 0 ],
+      "cost": [ 10 ]
+    },
+    {
+      "callchain": [ 9, 2, 8, 0 ],
+      "cost": [ 10 ]
+    },
+    {
+      "callchain": [ 11, 2, 10, 0 ],
+      "cost": [ 5 ]
+    }
+  ]
+}

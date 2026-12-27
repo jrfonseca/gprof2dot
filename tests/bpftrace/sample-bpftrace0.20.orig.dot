@@ -15,12 +15,12 @@ digraph {
 	"main:" -> "ping:" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.80%", labeldistance="0.50", penwidth="0.50"];
 	"main:" -> "run:" [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.20%", labeldistance="3.97", penwidth="3.97"];
 	"mix:" [color="#a5d207", fontcolor="#ffffff", fontsize="10.00", label="mix\n69.51%\n(69.51%)"];
-	"ping:" [color="#0c8f93", fontcolor="#ffffff", fontsize="10.00", label="ping\n24.37%\n(13.24%)"];
-	"ping:" -> "ping:" [arrowsize="0.49", color="#0c8f93", fontcolor="#0c8f93", fontsize="10.00", label="", labeldistance="0.97", penwidth="0.97"];
-	"ping:" -> "pong:" [arrowsize="0.35", color="#0d4081", fontcolor="#0d4081", fontsize="10.00", label="11.13%", labeldistance="0.50", penwidth="0.50"];
-	"pong:" [color="#0d4a83", fontcolor="#ffffff", fontsize="10.00", label="pong\n12.83%\n(11.94%)"];
-	"pong:" -> "ping:" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.90%", labeldistance="0.50", penwidth="0.50"];
-	"pong:" -> "pong:" [arrowsize="0.36", color="#0d4a83", fontcolor="#0d4a83", fontsize="10.00", label="", labeldistance="0.51", penwidth="0.51"];
+	"ping:" [color="#0c8991", fontcolor="#ffffff", fontsize="10.00", label="ping\n23.47%\n(13.24%)"];
+	"ping:" -> "ping:" [arrowsize="0.35", color="#0d4783", fontcolor="#0d4783", fontsize="10.00", label="12.44%", labeldistance="0.50", penwidth="0.50"];
+	"ping:" -> "pong:" [arrowsize="0.47", color="#0c7f8f", fontcolor="#0c7f8f", fontsize="10.00", label="21.87%", labeldistance="0.87", penwidth="0.87"];
+	"pong:" [color="#0c8a92", fontcolor="#ffffff", fontsize="10.00", label="pong\n23.57%\n(11.94%)"];
+	"pong:" -> "ping:" [arrowsize="0.45", color="#0c768d", fontcolor="#0c768d", fontsize="10.00", label="20.46%", labeldistance="0.82", penwidth="0.82"];
+	"pong:" -> "pong:" [arrowsize="0.35", color="#0d3c80", fontcolor="#0d3c80", fontsize="10.00", label="10.23%", labeldistance="0.50", penwidth="0.50"];
 	"run:" [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="run\n99.20%\n(0.00%)"];
 	"run:" -> "0x60a1e0080070:" [arrowsize="0.35", color="#0d1977", fontcolor="#0d1977", fontsize="10.00", label="3.01%", labeldistance="0.50", penwidth="0.50"];
 	"run:" -> "fill:" [arrowsize="0.35", color="#0d1676", fontcolor="#0d1676", fontsize="10.00", label="2.31%", labeldistance="0.50", penwidth="0.50"];

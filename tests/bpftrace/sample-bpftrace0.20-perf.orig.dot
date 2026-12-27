@@ -15,12 +15,12 @@ digraph {
 	"main:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1274", fontcolor="#0d1274", fontsize="10.00", label="1.30%", labeldistance="0.50", penwidth="0.50"];
 	"main:/tmp/sample/sample" -> "run:/tmp/sample/sample" [arrowsize="0.99", color="#fd0e00", fontcolor="#fd0e00", fontsize="10.00", label="98.70%", labeldistance="3.95", penwidth="3.95"];
 	"mix:/tmp/sample/libsample.so" [color="#a0d107", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n69.01%\n(69.01%)"];
-	"ping:/tmp/sample/sample" [color="#0c9493", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n25.07%\n(13.64%)"];
-	"ping:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.50", color="#0c9493", fontcolor="#0c9493", fontsize="10.00", label="", labeldistance="1.00", penwidth="1.00"];
-	"ping:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d4281", fontcolor="#0d4281", fontsize="10.00", label="11.43%", labeldistance="0.50", penwidth="0.50"];
-	"pong:/tmp/sample/sample" [color="#0d4b84", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n13.14%\n(12.24%)"];
-	"pong:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.90%", labeldistance="0.50", penwidth="0.50"];
-	"pong:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.36", color="#0d4b84", fontcolor="#0d4b84", fontsize="10.00", label="", labeldistance="0.53", penwidth="0.53"];
+	"ping:/tmp/sample/sample" [color="#0c8e92", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n24.17%\n(13.64%)"];
+	"ping:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d4783", fontcolor="#0d4783", fontsize="10.00", label="12.34%", labeldistance="0.50", penwidth="0.50"];
+	"ping:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.47", color="#0c7e8f", fontcolor="#0c7e8f", fontsize="10.00", label="21.66%", labeldistance="0.87", penwidth="0.87"];
+	"pong:/tmp/sample/sample" [color="#0c8991", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n23.37%\n(12.24%)"];
+	"pong:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.46", color="#0c798e", fontcolor="#0c798e", fontsize="10.00", label="20.96%", labeldistance="0.84", penwidth="0.84"];
+	"pong:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d3d80", fontcolor="#0d3d80", fontsize="10.00", label="10.53%", labeldistance="0.50", penwidth="0.50"];
 	"run:/tmp/sample/sample" [color="#fd0e00", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n98.70%\n(0.00%)"];
 	"run:/tmp/sample/sample" -> "0x5f963ec88070:" [arrowsize="0.35", color="#0d1977", fontcolor="#0d1977", fontsize="10.00", label="3.01%", labeldistance="0.50", penwidth="0.50"];
 	"run:/tmp/sample/sample" -> "fill:/tmp/sample/sample" [arrowsize="0.35", color="#0d1675", fontcolor="#0d1675", fontsize="10.00", label="2.11%", labeldistance="0.50", penwidth="0.50"];

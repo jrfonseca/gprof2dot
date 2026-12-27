@@ -169,9 +169,13 @@ def test_compare(fmt, case_dir, tmp_path, force_refs):
 OPTION_CASES = sorted(
     [
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
-        ('collapse', 'synapse', 'callstacks', ['--total=callstacks']),
-        ('dtrace', 'go', 'callstacks', ['--total=callstacks']),
-        ('perf', 'glxgears', 'callstacks', ['--total=callstacks']),
+        ('collapse', 'synapse', 'callratios', ['--total=callratios']),
+        ('dtrace', 'rust', 'callratios', ['--total=callratios']),
+        ('json', 'cycle', 'callratios', ['--total=callratios']),
+        ('json', 'cycle-shortcut', 'callratios', ['--total=callratios']),
+        ('json', 'cycle-zero-calls', 'callratios', ['--total=callratios']),
+        ('perf', 'glxgears', 'callratios', ['--total=callratios']),
+        ('perf', 'xwax', 'callratios', ['--total=callratios']),
         ('perf', 'glxgears', 'path', ['-p', 'libGL']),
         ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
         ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
