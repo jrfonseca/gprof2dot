@@ -13,9 +13,9 @@ digraph {
 	5 [color="#0b9c76", fontcolor="#ffffff", fontsize="10.00", label="digest\n31.55%\n(0.00%)\n10000×"];
 	5 -> 3 [arrowsize="0.56", color="#0b9c76", fontcolor="#0b9c76", fontsize="10.00", label="31.55%\n122880000×", labeldistance="1.26", penwidth="1.26"];
 	6 [color="#0aaf29", fontcolor="#ffffff", fontsize="10.00", label="ping\n45.36%\n(24.74%)\n90000×"];
-	6 -> 8 [arrowsize="0.45", color="#0c778e", fontcolor="#0c778e", fontsize="10.00", label="20.62%\n80000×", labeldistance="0.82", penwidth="0.82"];
+	6 -> 8 [arrowsize="0.67", color="#0aaf29", fontcolor="#0aaf29", fontsize="10.00", label="45.36%\n80000×", labeldistance="1.81", penwidth="1.81"];
 	7 [color="#0c8791", fontcolor="#ffffff", fontsize="10.00", label="fill\n23.09%\n(2.06%)\n10000×"];
 	7 -> 3 [arrowsize="0.46", color="#0c798e", fontcolor="#0c798e", fontsize="10.00", label="21.03%\n81920000×", labeldistance="0.84", penwidth="0.84"];
-	8 [color="#0c778e", fontcolor="#ffffff", fontsize="10.00", label="pong\n20.62%\n(20.62%)\n80000×"];
-	8 -> 6 [arrowsize="0.45", color="#0c778e", fontcolor="#0c778e", fontsize="10.00", label="80000×", labeldistance="0.82", penwidth="0.82"];
+	8 [color="#0aaf29", fontcolor="#ffffff", fontsize="10.00", label="pong\n45.36%\n(20.62%)\n80000×"];
+	8 -> 6 [arrowsize="0.67", color="#0aaf29", fontcolor="#0aaf29", fontsize="10.00", label="45.36%\n80000×", labeldistance="1.81", penwidth="1.81"];
 }

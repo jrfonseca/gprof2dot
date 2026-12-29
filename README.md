@@ -16,7 +16,7 @@ It can:
     * stackcollapse from [FlameGraph](https://github.com/brendangregg/FlameGraph)
   * prune nodes and edges below a certain threshold;
   * use the whole call stacks of sampling profilers to get accurate total times, even for recursive functions;
-  * use an heuristic to propagate time inside mutually recursive functions, for the other profilers;
+  * estimate the total times of recursive functions, for the profilers that don't record call stacks;
   * use color efficiently to draw attention to hot-spots;
   * work on any platform where Python and Graphviz is available, i.e, virtually anywhere;
   * compare two graphs with almost identical structures for the analysis of performance metrics such as time or function calls.
@@ -336,7 +336,11 @@ The [sampling profiler of Python 3.15](#python-sampling-profiler-python-315) onl
   * `perf record --call-graph dwarf` copies only 8 KB of the stack of each sample. `--call-graph dwarf,32768` copies more, at the cost of larger files. Functions with large stack frames (big local arrays, `alloca()`) hide their callers. A caller that is always hidden doesn't show at all, and its time goes to the other callers.
   * Code built without frame pointers yields broken call stacks with `perf record -g` and bpftrace. See [which options to pass to gcc](#which-options-should-i-pass-to-gcc-when-compiling-for-profiling).
 
-For the other profilers the _total time %_ inside recursive cycles is only an estimate, and some edges inside the cycle have no _total time %_ figure.
+The other profilers only have figures for each function and each call. That's enough when there is no recursion, but functions that call each other in a cycle repeat on the call stack, and their time must be counted only once:
+
+  * **callgrind** measures the cost of every call, so _gprof2dot_ looks for call stacks that add up to the same costs. The _total time %_ inside cycles is an estimate, but usually a close one.
+  * **gprof** only counts the calls, so _gprof2dot_ assumes, like gprof itself, that every call to a function takes the same time. This can be far off, with or without cycles, when the time depends on the caller.
+  * **pstats** and **axe** report the _total time %_ of every function.
 
 The color of the nodes and edges varies according to the _total time %_ value. In the default _temperature-like_ color-map, functions where most time is spent (hot-spots) are marked as saturated red, and functions where little time is spent are marked as dark blue. Note that functions where negligible or no time is spent do not appear in the graph by default.
 

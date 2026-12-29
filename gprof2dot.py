@@ -654,6 +654,11 @@ class Profile(Object):
         # is because threads start there.
         through = {id: function[inevent] for id, function in self.functions.items()}
         started = dict(through)
+        for function in self.functions.values():
+            for call in function.calls.values():
+                if call.callee_id != function.id:
+                    # Calls that never happened have no flow.
+                    call[outevent] = outevent.null()
         for callee_id, callers in flows.items():
             for caller_id, weight in callers.items():
                 if caller_id != callee_id:
@@ -729,6 +734,117 @@ class Profile(Object):
             if len(members) > 1:
                 recursions.append(members)
         return recursions
+
+    def estimate_flows(self, inevent, callevent):
+        """Estimate how much time goes through each call, for derive_from_flows(),
+        from the time spent in each function alone and the number of calls.
+
+        As gprof does, assume that the time of a function is the same for all
+        calls, so it goes to its callers in proportion to their calls.
+
+        See also:
+        - http://citeseer.ist.psu.edu/graham82gprof.html
+        """
+
+        callers = {function_id: {} for function_id in self.functions}
+        for function in self.functions.values():
+            for call in function.calls.values():
+                if call.callee_id != function.id and call[callevent] > 0:
+                    callers[call.callee_id][function.id] = call[callevent]
+        for function in self.functions.values():
+            for call in function.calls.values():
+                # Never called, as far as the profiler knows.
+                if call.callee_id != function.id and not callers[call.callee_id]:
+                    callers[call.callee_id][function.id] = 1
+
+        # Share of each caller.  None stands for where threads start.
+        shares = {}
+        for callee_id, counts in callers.items():
+            total = sum(counts.values())
+            shares[callee_id] = {id: count / total for id, count in counts.items()}
+        for callers in shares.values():
+            if not callers:
+                callers[None] = 1.0
+
+        through, starts = self._solve_shares(inevent, shares)
+        if starts:
+            # Nothing else calls these recursions, so the time went round until
+            # reaching an arbitrary function.  The one it goes through the most is
+            # the most likely to be where they start.
+            for function_id in starts:
+                members = {function_id: True}
+                queue = collections.deque(members)
+                while queue:
+                    for caller_id in shares[queue.popleft()]:
+                        if caller_id not in members:
+                            members[caller_id] = True
+                            queue.append(caller_id)
+                start_id = max(members, key=lambda id: through[id])
+                shares[start_id] = {None: 1.0}
+            through, _ = self._solve_shares(inevent, shares)
+
+        return {
+            callee_id: {
+                caller_id: through[callee_id] * share
+                for caller_id, share in callers.items()
+                if caller_id is not None
+            }
+            for callee_id, callers in shares.items()
+        }
+
+    def _solve_shares(self, inevent, shares):
+        """Compute how much time goes through each function, given the share of
+        each of its callers.
+
+        That's its own time, plus its share of the time that goes through each of
+        its callees.  Solve these equations by eliminating one function at a time.
+        Going through the callees first there is little to do, but for recursion.
+
+        Also return the functions chosen as the start of the recursions that
+        nothing else calls.
+        """
+
+        through = {id: function[inevent] for id, function in self.functions.items()}
+        pending = {id: dict(callers) for id, callers in shares.items()}
+        callees = collections.defaultdict(dict)
+        for callee_id, callers in shares.items():
+            for caller_id in callers:
+                callees[caller_id][callee_id] = True
+        starts = []
+        eliminated = {}
+        for function_id in self._callees_first():
+            callers = pending.pop(function_id)
+            # Whatever comes back to this function leaves it again.
+            callers.pop(function_id, None)
+            total = sum(callers.values())
+            if not total:
+                starts.append(function_id)
+                for _, terms in eliminated.values():
+                    terms.pop(function_id, None)
+                callers = {None: 1.0}
+                total = 1.0
+            callers = {id: share / total for id, share in callers.items()}
+            terms = {}
+            for callee_id in callees[function_id]:
+                if callee_id not in pending:
+                    continue
+                # Let the callee call this function's callers directly.
+                callee_callers = pending[callee_id]
+                share = terms[callee_id] = callee_callers.pop(function_id)
+                for caller_id, caller_share in callers.items():
+                    callee_callers[caller_id] = (
+                        callee_callers.get(caller_id, 0.0) + share * caller_share
+                    )
+                    callees[caller_id][callee_id] = True
+            for caller_id, share in callers.items():
+                if caller_id is not None:
+                    through[caller_id] += through[function_id] * share
+            eliminated[function_id] = total, terms
+        for function_id, (total, terms) in reversed(eliminated.items()):
+            for callee_id, share in terms.items():
+                through[function_id] += through[callee_id] * share
+            through[function_id] /= total
+        return through, starts
 
     def _callees_first(self):
         """List the functions, each after those it calls, except for recursion."""
@@ -1710,10 +1826,6 @@ class GprofParser(Parser):
         profile = Profile()
         profile[TIME] = 0.0
 
-        cycles = {}
-        for index in self.cycles:
-            cycles[index] = Cycle()
-
         for entry in self.functions.values():
             # populate the function
             function = Function(entry.index, entry.name)
@@ -1745,28 +1857,13 @@ class GprofParser(Parser):
 
             profile.add_function(function)
 
-            if entry.cycle is not None:
-                try:
-                    cycle = cycles[entry.cycle]
-                except KeyError:
-                    sys.stderr.write(
-                        'warning: <cycle %u as a whole> entry missing\n' % entry.cycle
-                    )
-                    cycle = Cycle()
-                    cycles[entry.cycle] = cycle
-                cycle.add_function(function)
-
             profile[TIME] = profile[TIME] + function[TIME]
-
-        for cycle in cycles.values():
-            profile.add_cycle(cycle)
 
         # Compute derived events
         profile.validate()
         profile.ratio(TIME_RATIO, TIME)
-        profile.call_ratios(CALLS)
-        profile.integrate(TOTAL_TIME, TIME)
-        profile.ratio(TOTAL_TIME_RATIO, TOTAL_TIME)
+        flows = profile.estimate_flows(TIME, CALLS)
+        profile.derive_from_flows(TIME, TOTAL_TIME, flows)
 
         return profile
 
