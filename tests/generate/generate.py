@@ -19,8 +19,8 @@
 
 Builds sample.c (plus the libsample.so shared library) and profiles it, and
 profiles its Python counterpart sample.py, writing the results into
-tests/<format>/sample-<tool><version>.<format>.  perf and bpftrace also
-profile, writing into <program>-<tool><version>.<format>:
+tests/<format>/sample-<tool><version>.<format>.  callgrind also profiles
+dispatcher.c.  perf and bpftrace also profile, writing into <program>-<tool><version>.<format>:
 
 - dispatcher.c, writing the same samples twice: with whole call stacks, and with
   only the innermost frames (-cut);
@@ -80,6 +80,7 @@ BUILD_PLACEHOLDER = '/tmp/sample'
 # Workload scale for each profiler, so runs stay short and outputs small.
 SCALE_PERF = 1000
 SCALE_CALLGRIND = 10
+SCALE_DISPATCHER_CALLGRIND = 100
 SCALE_GPROF = 10000
 SCALE_CPROFILE = 100
 SCALE_SAMPLING = 200
@@ -221,21 +222,27 @@ class Generator:
 
     def callgrind(self):
         version = first_version(output(['valgrind', '--version']))
-        exe = self.build('sample')
         out = self.build_dir / 'callgrind.out'
-        run(
-            [
-                'valgrind',
-                '-q',
-                '--tool=callgrind',
-                '--callgrind-out-file=%s' % out,
-                exe,
-                SCALE_CALLGRIND,
-            ],
-            stdout=subprocess.DEVNULL,
-        )
-        text = out.read_text()
-        self.write('callgrind', 'callgrind' + version, text)
+        for program, exe, scale in [
+            ('sample', self.build('sample'), SCALE_CALLGRIND),
+            (
+                'dispatcher',
+                self.build_single('dispatcher'),
+                SCALE_DISPATCHER_CALLGRIND,
+            ),
+        ]:
+            run(
+                [
+                    'valgrind',
+                    '-q',
+                    '--tool=callgrind',
+                    '--callgrind-out-file=%s' % out,
+                    exe,
+                    scale,
+                ],
+                stdout=subprocess.DEVNULL,
+            )
+            self.write('callgrind', 'callgrind' + version, out.read_text(), program)
 
     def gprof(self):
         version = first_version(output(['gprof', '--version']))

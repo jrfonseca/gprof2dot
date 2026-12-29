@@ -3,7 +3,7 @@ digraph {
 	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
 	node [fontcolor=white, fontname=Arial, height=0, style=filled, width=0];
 	edge [fontname=Arial];
-	"extra_helper" [color="#ff0000", fontcolor="#ffffff", fontsize="10.000000", label="extra_helper\n100.00%\n(58.82%)\n0×", orientation="0", shape=box];
-	"extra_helper" -> main [arrowsize="0.64", color="#0ba943", fontcolor="#0ba943", fontsize="10.00", label="41.18%\n1×", labeldistance="1.65", penwidth="1.65"];
+	"extra_helper" [color="#e4a204", fontcolor="#ffffff", fontsize="10.000000", label="extra_helper\n82.35%\n(58.82%)\n0×", orientation="0", shape=box];
+	"extra_helper" -> main [arrowsize="0.49", color="#0c8a91", fontcolor="#0c8a91", fontsize="10.00", label="23.53%\n1×", labeldistance="0.94", penwidth="0.94"];
 	main [color="#0ba943", fontcolor="#ffffff", fontsize="10.000000", label="main\n41.18% + 58.824%\n1 ×/ 0 ×\n(41.18%) + 58.824%\n1 ×/ 0 ×", orientation="0", shape=cds];
 }
