@@ -9,7 +9,7 @@ It can:
     * [Valgrind's callgrind tool](https://valgrind.org/docs/manual/cl-manual.html)
     * [VTune](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)
     * [Very Sleepy](https://www.codersnotes.com/sleepy/)
-    * [Python profilers](https://docs.python.org/3/library/profile.html#profile-stats)
+    * Python profilers: [cProfile](https://docs.python.org/3/library/profile.html), and the [sampling profiler](https://docs.python.org/3/library/profiling.sampling.html) of Python 3.15
     * prof, [gprof](https://sourceware.org/binutils/docs/gprof/)
     * [DTrace](https://en.wikipedia.org/wiki/DTrace)
     * [bpftrace](https://bpftrace.org/)
@@ -195,11 +195,28 @@ as of Python 3.15.
 
 ### python sampling profiler (Python 3.15+)
 
-    python -m profiling.sampling --collapsed -o output.collapse path/to/your/script arg1 arg2
+    python -m profiling.sampling run --collapsed -o output.collapse path/to/your/script arg1 arg2
     gprof2dot.py -f collapse output.collapse | dot -Tpng -o output.png
 
-Its `--pstats` output also works with `-f pstats`, but only if gprof2dot runs
-under Python 3.15 or later, because older `pstats` modules can't read it.
+Some of its options matter for the graph:
+
+  * `-a` samples all threads, instead of just the main one.
+  * `--mode cpu` leaves out the time spent waiting, which otherwise counts too.
+  * `--async-aware` follows which asyncio task awaits which, instead of showing the
+    event loop.  Tasks without a name share one node, so
+    [name](https://docs.python.org/3/library/asyncio-task.html#asyncio.Task.set_name)
+    those you want to tell apart.
+
+Recordings made with `--binary` can be converted later:
+
+    python -m profiling.sampling replay --collapsed -o output.collapse output.bin
+
+Files are shown without their directory, so functions with the same name in files
+with the same name, such as `__init__.py`, share one node.
+
+Its `--pstats` output also works with `-f pstats`, but it doesn't have the whole
+call stacks, so prefer `--collapsed`.  It also needs gprof2dot to run under Python
+3.15 or later, because older `pstats` modules can't read it.
 
 ### DTrace
 
@@ -312,6 +329,8 @@ For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, j
 Profilers don't always record whole call stacks: they may stop after some number of frames, or fail to find a caller. All call stacks of a thread should start at the same function, so when the outermost function of a call stack is called by another one in other samples of the same thread, _gprof2dot_ deems the call stack incomplete, and adds the missing callers in the same proportion as in the samples with the same last few frames. It prints how many samples were affected. This is only an estimate, so prefer recording deeper call stacks when there are many. `--raw-stacks` shows the call stacks as recorded instead. A caller missing from the middle of a call stack can't be detected.
 
 This works best when the profile tells the threads apart, as `perf script` does by default, and bpftrace does with `tid` among the keys. Otherwise a function that starts threads, and that is also seen being called by whoever creates them, may be taken for an incomplete call stack.
+
+The [sampling profiler of Python 3.15](#python-sampling-profiler-python-315) only records whole call stacks, so nothing is added to them. This doesn't hold for other Python sampling profilers, such as py-spy.
 
   * **Linux perf** and **bpftrace** record up to 127 frames by default. Raise `sysctl kernel.perf_event_max_stack` for more; bpftrace also needs `ustack(N)`, where N is the number of frames.
   * `perf record --call-graph dwarf` copies only 8 KB of the stack of each sample. `--call-graph dwarf,32768` copies more, at the cost of larger files. Functions with large stack frames (big local arrays, `alloca()`) hide their callers. A caller that is always hidden doesn't show at all, and its time goes to the other callers.

@@ -1,0 +1,16 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"<GC>" [color="#e1b505", fontcolor="#ffffff", fontsize="10.00", label="<GC>\n80.00%\n(80.00%)"];
+	"<frozen runpy>:_run_module_as_main" [color="#e1b505", fontcolor="#ffffff", fontsize="10.00", label="<frozen runpy>\n_run_module_as_main\n80.00%\n(0.00%)"];
+	"<frozen runpy>:_run_module_as_main" -> "app.py:<module>" [arrowsize="0.89", color="#e1b505", fontcolor="#e1b505", fontsize="10.00", label="80.00%", labeldistance="3.20", penwidth="3.20"];
+	"<unknown file>:<unknown function>" [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="<unknown file>\n<unknown function>\n20.00%\n(0.00%)"];
+	"<unknown file>:<unknown function>" -> "app.py:work" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	"app.py:<module>" [color="#e1b505", fontcolor="#ffffff", fontsize="10.00", label="app.py\n<module>\n80.00%\n(0.00%)"];
+	"app.py:<module>" -> "<unknown file>:<unknown function>" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	"app.py:<module>" -> "app.py:work" [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+	"app.py:work" [color="#e1b505", fontcolor="#ffffff", fontsize="10.00", label="app.py\nwork\n80.00%\n(20.00%)"];
+	"app.py:work" -> "<GC>" [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+}

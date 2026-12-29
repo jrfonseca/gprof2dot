@@ -252,11 +252,32 @@ def get_totals(fmt, profile, tmp_path, *args):
     return read_totals(dot)
 
 
-@pytest.mark.parametrize('fmt', ['perf', 'bpftrace'])
-@pytest.mark.parametrize('program', ['sample', 'dispatcher', 'alloca', 'starts'])
+# Python's sampling profiler has its own versions of the programs.
+SAMPLED_PROGRAMS = [
+    (fmt, program)
+    for fmt, large in [('perf', 'alloca'), ('bpftrace', 'alloca'), ('collapse', 'deep')]
+    for program in ('sample', 'dispatcher', large, 'starts')
+]
+
+
+@pytest.mark.parametrize('fmt,program', SAMPLED_PROGRAMS)
 def test_sampled_profiles(fmt, program):
     """No tool is left out."""
-    assert sampled_cases(program + '-*', [fmt])
+    assert sampled_cases(program + '-*[0-9]', [fmt])
+
+
+ALL_SAMPLED = ('perf', 'bpftrace', 'collapse')
+
+
+@pytest.mark.parametrize('fmt,profile', sampled_cases('dispatcher-*[0-9]', ALL_SAMPLED))
+def test_dispatcher(fmt, profile, tmp_path):
+    """The dispatcher doesn't mix up the time of its callers."""
+    totals = get_totals(fmt, profile, tmp_path)
+    # From the number of iterations in each function.
+    assert totals['main'] == pytest.approx(100, abs=2)
+    assert totals['caller_a'] == pytest.approx(100 * 42 / 52, abs=5)
+    assert totals['callee_a'] == pytest.approx(100 * 42 / 52, abs=5)
+    assert totals['visit'] == pytest.approx(100 * 36 / 52, abs=5)
 
 
 @pytest.mark.parametrize('fmt,cut', sampled_cases('dispatcher-*-cut'))
@@ -272,9 +293,13 @@ def test_incomplete_stacks(fmt, cut, tmp_path):
 
 
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
-@pytest.mark.parametrize('fmt,profile', sampled_cases('alloca-*[0-9]'))
+@pytest.mark.parametrize(
+    'fmt,profile',
+    sampled_cases('alloca-*[0-9]') + sampled_cases('deep-*', ['collapse']),
+)
 def test_large_frames(fmt, profile, args, tmp_path):
-    """Large stack frames don't matter when unwinding with frame pointers."""
+    """Large stack frames don't matter when unwinding with frame pointers, nor do
+    deep call stacks to Python's sampling profiler."""
     totals = get_totals(fmt, profile, tmp_path, *args)
     assert totals['main'] == pytest.approx(100, abs=2)
     assert totals['even_a'] == pytest.approx(100 * 3 / 6, abs=8)
@@ -301,7 +326,10 @@ def test_large_frames_dwarf(fmt, profile, tmp_path):
 
 
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
-@pytest.mark.parametrize('fmt,profile', sampled_cases('starts-*'))
+@pytest.mark.parametrize(
+    'fmt,profile',
+    sampled_cases('starts-*') + sampled_cases('starts-*[0-9]', ['collapse']),
+)
 def test_starting_points(fmt, profile, args, tmp_path):
     """Functions that start a thread or a fiber, and are also called by main.
 
@@ -313,6 +341,17 @@ def test_starting_points(fmt, profile, args, tmp_path):
     assert totals['fiber'] == pytest.approx(50, abs=8)
     main = 50 if profile.stem.endswith('-dwarf') else 75
     assert totals['main'] == pytest.approx(main, abs=8)
+
+
+@pytest.mark.parametrize('fmt,profile', sampled_cases('starts-*-async', ['collapse']))
+def test_tasks(fmt, profile, tmp_path):
+    """Tasks without a name go to the same node."""
+    totals = get_totals(fmt, profile, tmp_path)
+    assert totals['fiber'] == pytest.approx(100, abs=2)
+    assert totals['parent'] == pytest.approx(50, abs=8)
+    assert totals['parent task'] == totals['parent']
+    assert totals['Task'] == pytest.approx(100, abs=2)
+    assert not [name for name in totals if re.search(r'-(0x)?[0-9]', name)]
 
 
 # Hand-written profiles, and their actual figures.
@@ -329,6 +368,9 @@ STACK_CASES = [
         'threads-short',
         {'main': 58, 'clone3': 75, 'worker': 42, 'helper': 42},
     ),
+    # <GC> alone is from when the interpreter exits, not an incomplete stack.
+    ('collapse', 'python-gc', {'work': 80, '_run_module_as_main': 80, '<GC>': 80}),
+    ('collapse', 'python-tasks', {'Task': 90, 'Future': 20, 'load page: 1': 30}),
     ('json', 'thread-start', {'main': 50, 'clone3': 51, 'start_thread': 50}),
     ('json', 'incomplete-recursion', {'main': 100, 'walk': 100}),
     ('json', 'incomplete-syscall', {'main': 100, 'poll': 90, 'syscall': 30}),

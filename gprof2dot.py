@@ -347,8 +347,11 @@ class Profile(Object):
         stacks = self.thread_stacks.setdefault(thread, {})
         stacks[stack] = stacks.get(stack, 0) + weight
 
-    def derive_from_stacks(self):
-        """Compute the calls, and all the figures, from the backtraces."""
+    def derive_from_stacks(self, complete=False):
+        """Compute the calls, and all the figures, from the backtraces.
+
+        Pass complete=True when the profiler never misses the outermost callers.
+        """
 
         self[SAMPLES] = 0
         for function in self.functions.values():
@@ -359,7 +362,7 @@ class Profile(Object):
         self.ratio(TIME_RATIO, SAMPLES)
 
         if totalMethod == "callstacks":
-            if not rawStacks:
+            if not rawStacks and not complete:
                 self._extend_stacks()
             self._total_from_stacks()
         elif totalMethod == "callratios":
@@ -2641,6 +2644,7 @@ class CollapseParser(LineParser):
     def __init__(self, infile):
         LineParser.__init__(self, infile)
         self.profile = Profile()
+        self.complete = False
 
     def parse(self):
         profile = self.profile
@@ -2649,7 +2653,7 @@ class CollapseParser(LineParser):
         while not self.eof():
             self.parse_event()
 
-        profile.derive_from_stacks()
+        profile.derive_from_stacks(complete=self.complete)
 
         return profile
 
@@ -2657,8 +2661,26 @@ class CollapseParser(LineParser):
         line = self.consume()
 
         stack, count = line.rsplit(' ', maxsplit=1)
-        functions = [self._make_function(call) for call in stack.split(';')]
+        calls = stack.split(';')
+        if len(calls) > 1 and self.tid_re.match(calls[0]):
+            # Python's `profiling.sampling` discards the samples where it can't
+            # reach the outermost frame.  Some have just a `<GC>` frame, from when
+            # the interpreter exits, and are complete too.
+            self.complete = True
+            del calls[0]
+        functions = [self._make_function(call) for call in calls]
         self.profile.add_stack(reversed(functions), int(count))
+
+    # Python 3.15's `profiling.sampling --collapsed` puts the thread id first.
+    tid_re = re.compile(r'^tid:[0-9]+$')
+
+    # Tasks, from `profiling.sampling --async-aware`, which may have any name.
+    task_re = re.compile(r'^(?P<file><task>):(?P<func>.*):(?P<line>0)$')
+    # The ones without a name are numbered.  Leave the numbers out, for all of them
+    # to go to the same node.
+    task_suffix_re = re.compile(
+        r'((?<=^Task)-[0-9]+|(?<=^Future)-0x[0-9a-f]+)?( \([0-9]+ parents\))?$'
+    )
 
     # Frames that carry the current line number, which is dropped so that all
     # samples within a function go to the same node:
@@ -2666,7 +2688,9 @@ class CollapseParser(LineParser):
     # - `file:func:line`, from Python 3.15's `profiling.sampling --collapsed`
     call_res = (
         re.compile(r'^(?P<func>[^ ]+) \((?P<file>.*):(?P<line>[0-9]+)\)$'),
-        re.compile(r'^(?P<file>[^:;]+):(?P<func>[^:;\s]+):(?P<line>[0-9]+)$'),
+        re.compile(
+            r'^(?P<file>[^:;]+):(?P<func>[^:;\s]+|<unknown function>):(?P<line>-?[0-9]+)$'
+        ),
     )
 
     def _make_function(self, call):
@@ -2675,13 +2699,15 @@ class CollapseParser(LineParser):
         takes a call site, as found between semicolons in the input, and returns
         a Function definition corresponding to that call site.
         """
-        for call_re in self.call_res:
+        for call_re in (self.task_re, *self.call_res):
             mo = call_re.match(call)
             if mo:
                 break
         if mo:
             name = mo.group('func')
             module = mo.group('file')
+            if module == '<task>':
+                name = self.task_suffix_re.sub('', name)
             func_id = "%s:%s" % (module, name)
         else:
             name = func_id = call

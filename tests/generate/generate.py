@@ -28,6 +28,10 @@ profile, writing into <program>-<tool><version>.<format>:
   unwinds with DWARF (-dwarf);
 - starts.c, which starts a thread and a fiber with functions that it also calls.
 
+Python's sampling profiler does the same with their Python counterparts
+dispatcher.py, deep.py (instead of alloca.c) and starts.py, the last one also
+following the asyncio tasks (-async).
+
 Tools that are not installed are skipped.  perf needs
 `sysctl kernel.perf_event_paranoid` to be 2 or less (some distributions default
 to more).  bpftrace needs root, so it only runs when asked for by name, through
@@ -79,6 +83,9 @@ SCALE_CALLGRIND = 10
 SCALE_GPROF = 10000
 SCALE_CPROFILE = 100
 SCALE_SAMPLING = 200
+SCALE_DISPATCHER_SAMPLING = 300
+SCALE_DEEP_SAMPLING = 200
+SCALE_STARTS_SAMPLING = 8
 # bpftrace samples for BPFTRACE_SECONDS while the program runs, and stops before
 # it exits, because the stacks are symbolized when bpftrace prints them.
 SCALE_BPFTRACE = 100000
@@ -339,6 +346,22 @@ class Generator:
         )
         self.write('collapse', 'sampling' + version, out.read_text())
 
+        # Leave out the main thread when it waits for others.
+        starts = ['--all-threads', '--mode', 'cpu']
+        for program, scale, suffix, options in [
+            ('dispatcher', SCALE_DISPATCHER_SAMPLING, '', []),
+            ('deep', SCALE_DEEP_SAMPLING, '', []),
+            ('starts', SCALE_STARTS_SAMPLING, '', starts),
+            ('starts', SCALE_STARTS_SAMPLING, '-async', ['--async-aware']),
+        ]:
+            script = GENERATE_DIR / (program + '.py')
+            run(
+                [*sampling, *options, '--collapsed', '-o', out, script, scale],
+                stdout=subprocess.DEVNULL,
+            )
+            tool = 'sampling' + version + suffix
+            self.write('collapse', tool, out.read_text(), program)
+
     def write_pstats(self, python, src, tool):
         # pstats files are marshalled dicts keyed by (filename, line, name)
         # tuples, so the paths are rewritten by the Python that wrote them.
@@ -402,7 +425,7 @@ def main():
         action='append',
         default=[],
         metavar='PYTHON',
-        help='also profile sample.py with this interpreter (e.g. a Python 3.15 for its sampling profiler)',
+        help='also profile the Python programs with this interpreter (e.g. a Python 3.15 for its sampling profiler)',
     )
     parser.add_argument(
         'tools',
