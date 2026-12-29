@@ -54,7 +54,7 @@ uv run ./validate-schema.py profile.json...
 
 ### Generating fresh profiles
 
-`tests/generate/generate.py` builds a small sample program (`sample.c` plus the `libsample.so` shared library: a few call levels, a function with two callers, and a `ping`/`pong` cycle), profiles it with whichever of perf, callgrind and gprof are installed, and profiles its Python counterpart `sample.py` with cProfile and, on Python >= 3.15, the sampling profiler (pstats and collapsed output). Use it when a new profiler version comes out, so gprof2dot gets tested on that version's real output.
+`tests/generate/generate.py` builds a small sample program (`sample.c` plus the `libsample.so` shared library: a few call levels, a function with two callers, and a `ping`/`pong` cycle), profiles it with whichever of perf, callgrind and gprof are installed, and profiles its Python counterpart `sample.py` with cProfile and, on Python >= 3.15, the sampling profiler (pstats and collapsed output). perf and bpftrace also profile `dispatcher.c` (several callers of a re-entrant dispatcher, with whole and with cut call stacks), `alloca.c` (large stack frames, which cut the call stacks when perf unwinds with DWARF) and `starts.c` (functions that are both starting points and called by others). Both tools are equally important: `sampled_cases()` in the tests runs the same checks on both. Use it when a new profiler version comes out, so gprof2dot gets tested on that version's real output.
 
 ```sh
 python3 tests/generate/generate.py                      # all tools
@@ -64,9 +64,10 @@ python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)
 ```
 
 - Run it by hand, never in CI: the output depends on the machine, the timing and the tool versions.
-- Outputs go to `tests/<format>/sample-<tool><version>.<format>` (e.g. `tests/perf/sample-perf6.17.perf`), so profiles from successive versions sit side by side. Rerunning with the same versions overwrites them. Commit a new file only for a new version, not for a rerun.
+- Outputs go to `tests/<format>/sample-<tool><version>.<format>` (e.g. `tests/perf/sample-perf6.17.perf`), so profiles from successive versions sit side by side. The other programs' are `<program>-<tool><version>[-cut|-dwarf].<format>`. Rerunning with the same versions overwrites them. Commit a new file only for a new version, not for a rerun.
 - The script replaces the temporary build directory with `/tmp/sample`, the repository with `.` and the home directory with `~`, and warns when the host name appears in the output. Check the files for anything machine-specific before committing.
 - Then record the references (the Python 3.15 sampler's pstats needs `uv run --isolated -p 3.15 python -m pytest -k sample-`, because older Pythons can't read it), look at the graphs, and commit inputs and references together.
+- perf needs `sysctl kernel.perf_event_paranoid` to be 2 or less.
 - bpftrace needs root, so it only runs when named, through `sudo -n bpftrace`. That needs a passwordless sudoers rule for bpftrace (the script's docstring shows one). DTrace isn't covered (it isn't available on Linux).
 
 ## Architecture (gprof2dot.py)

@@ -1,0 +1,31 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"7a0c50a62e9f:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0c9491", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n7a0c50a62e9f\n25.52%\n(0.00%)"];
+	"7a0c50a62e9f:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "fiber:/tmp/sample/starts" [arrowsize="0.51", color="#0c9491", fontcolor="#0c9491", fontsize="10.00", label="25.52%", labeldistance="1.02", penwidth="1.02"];
+	"__GI___clone3:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0c9293", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__GI___clone3\n24.83%\n(0.00%)"];
+	"__GI___clone3:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "start_thread:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="0.50", color="#0c9293", fontcolor="#0c9293", fontsize="10.00", label="24.83%", labeldistance="0.99", penwidth="0.99"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0ab50c", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n49.66%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/starts" [arrowsize="0.70", color="#0ab50c", fontcolor="#0ab50c", fontsize="10.00", label="49.66%", labeldistance="1.99", penwidth="1.99"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0ab50c", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n49.66%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="0.70", color="#0ab50c", fontcolor="#0ab50c", fontsize="10.00", label="49.66%", labeldistance="1.99", penwidth="1.99"];
+	"_start:/tmp/sample/starts" [color="#0ab50c", fontcolor="#ffffff", fontsize="10.00", label="starts\n_start\n49.66%\n(0.00%)"];
+	"_start:/tmp/sample/starts" -> "__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="0.70", color="#0ab50c", fontcolor="#0ab50c", fontsize="10.00", label="49.66%", labeldistance="1.99", penwidth="1.99"];
+	"fiber:/tmp/sample/starts" [color="#0ab121", fontcolor="#ffffff", fontsize="10.00", label="starts\nfiber\n46.55%\n(0.00%)"];
+	"fiber:/tmp/sample/starts" -> "step:/tmp/sample/starts" [arrowsize="0.68", color="#0ab121", fontcolor="#0ab121", fontsize="10.00", label="46.55%", labeldistance="1.86", penwidth="1.86"];
+	"main:/tmp/sample/starts" [color="#0ab50c", fontcolor="#ffffff", fontsize="10.00", label="starts\nmain\n49.66%\n(0.00%)"];
+	"main:/tmp/sample/starts" -> "turn:/tmp/sample/starts" [arrowsize="0.70", color="#0ab50c", fontcolor="#0ab50c", fontsize="10.00", label="49.66%", labeldistance="1.99", penwidth="1.99"];
+	"spin:/tmp/sample/starts" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts\nspin\n100.00%\n(100.00%)"];
+	"start_thread:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0c9293", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\nstart_thread\n24.83%\n(0.00%)"];
+	"start_thread:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "worker:/tmp/sample/starts" [arrowsize="0.50", color="#0c9293", fontcolor="#0c9293", fontsize="10.00", label="24.83%", labeldistance="0.99", penwidth="0.99"];
+	"step:/tmp/sample/starts" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts\nstep\n100.00%\n(0.00%)"];
+	"step:/tmp/sample/starts" -> "spin:/tmp/sample/starts" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"step:/tmp/sample/starts" -> "step:/tmp/sample/starts" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"turn:/tmp/sample/starts" [color="#0ab50c", fontcolor="#ffffff", fontsize="10.00", label="starts\nturn\n49.66%\n(0.00%)"];
+	"turn:/tmp/sample/starts" -> "fiber:/tmp/sample/starts" [arrowsize="0.46", color="#0c7a8e", fontcolor="#0c7a8e", fontsize="10.00", label="21.03%", labeldistance="0.84", penwidth="0.84"];
+	"turn:/tmp/sample/starts" -> "worker:/tmp/sample/starts" [arrowsize="0.53", color="#0c9884", fontcolor="#0c9884", fontsize="10.00", label="28.62%", labeldistance="1.14", penwidth="1.14"];
+	"worker:/tmp/sample/starts" [color="#22bb09", fontcolor="#ffffff", fontsize="10.00", label="starts\nworker\n53.45%\n(0.00%)"];
+	"worker:/tmp/sample/starts" -> "step:/tmp/sample/starts" [arrowsize="0.73", color="#22bb09", fontcolor="#22bb09", fontsize="10.00", label="53.45%", labeldistance="2.14", penwidth="2.14"];
+}

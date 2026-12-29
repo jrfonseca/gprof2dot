@@ -1,0 +1,2833 @@
+starts 1696336 201547.303666:    1002004 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696336 201547.303899:    1002004 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696336 201547.304134:    1002004 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696336 201547.304682:    2393191 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696336 201547.305770:    4637117 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.307214:    1002004 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.307439:     975085 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.307663:     975085 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.308110:    1936805 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.309130:    4455672 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.310694:    6689465 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.312447:    7653285 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.314337:    8085060 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.316241:    8333268 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696337 201547.318247:    8462414 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696337 201547.320191:    8497461 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.322735:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.324501:    6773424 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.326162:    6993342 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.327856:    7405427 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.329661:    7741808 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.331512:    8078040 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696338 201547.333485:    8324773 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.336969:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.338822:    7278578 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.340760:    7587338 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.342497:    7578924 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.344331:    7861982 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696339 201547.346248:    8156362 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696339 201547.348234:    8359112 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.351380:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.352995:    7071623 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.354705:    7282444 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.356485:    7749070 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.358403:    8112478 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696340 201547.360347:    8297979 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696340 201547.362302:    8442652 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.365557:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.367385:    6951180 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.369064:    7122781 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.370757:    7314866 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.372564:    7758000 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.374452:    8095294 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696341 201547.376444:    8332186 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.379946:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.381872:    7311103 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.383686:    7558463 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.385432:    7616411 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.387299:    7957705 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696342 201547.389234:    8213855 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696342 201547.391159:    8363952 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.394221:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.395890:    7226393 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.397626:    7417288 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.399476:    7822594 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.401386:    8111022 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696343 201547.403339:    8258541 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696343 201547.405264:    8390550 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.408303:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.409935:    7143544 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.411667:    7345250 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.413453:    7785493 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.415335:    8123715 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696344 201547.417285:    8345243 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696344 201547.419250:    8495630 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.422380:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.424156:    7073092 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.425950:    7333005 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.427692:    7477075 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.429501:    7807998 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.431488:    8120213 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696345 201547.433441:    8263619 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.436739:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.438281:    6725731 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.439940:    7204632 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.441682:    7616146 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.443634:    8036813 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.445554:    8284308 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696346 201547.447496:    8320135 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.450818:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.452531:    7451729 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.454338:    7753584 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.456216:    8077532 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.458124:    8320760 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696347 201547.460132:    8450232 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696347 201547.462103:    8477837 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.464813:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.466699:    7455841 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.468724:    7722261 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.470467:    7604692 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.472301:    7870530 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696348 201547.474315:    8161278 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696348 201547.476268:    8259841 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.479401:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.481014:    7054633 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.482695:    7266426 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.484483:    7765218 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.486390:    8131291 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696349 201547.488358:    8327866 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696349 201547.490299:    8469180 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.493363:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.495001:    7091444 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.496725:    7299783 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.498499:    7745314 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.500362:    8085221 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696350 201547.502335:    8331971 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696350 201547.504278:    8484793 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.507354:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.509164:    7106506 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.511196:    7342865 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.512960:    7352217 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.514783:    7451340 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.516548:    7706129 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696351 201547.518500:    8020207 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.522080:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.523764:    7363703 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.525524:    7538718 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.527344:    7925394 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.529231:    8225966 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696352 201547.531453:    8423827 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696352 201547.533639:    8290746 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.536675:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.538242:    6788995 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.539986:    7244548 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.541733:    7636121 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.543585:    7934945 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.545461:    8201232 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696353 201547.547573:    8397133 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.550886:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.552890:    7397328 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.554629:    7519338 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.556384:    7654375 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.558261:    8020804 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696354 201547.560198:    8264057 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696354 201547.562115:    8388909 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.565189:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.566848:    7264462 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.568603:    7446652 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.570425:    7851927 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.572323:    8144461 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696355 201547.574280:    8332726 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696355 201547.576224:    8434163 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.579266:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.580907:    7187047 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.582642:    7383471 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.584427:    7815772 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.586355:    8155568 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696356 201547.588332:    8346986 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696356 201547.590258:    8427594 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.593331:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.595774:    7123779 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.597858:    6903904 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.599383:    6650481 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.601047:    7052076 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.602762:    7462358 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696357 201547.604690:    7891958 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696357 201547.606541:    8094041 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.608699:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.610260:    6768082 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.611945:    7230958 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.613696:    7603636 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.615541:    8000441 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.617432:    8277619 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696358 201547.619433:    8459034 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.622712:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.624263:    6756914 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.625944:    7229521 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.627690:    7624036 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.629575:    8021991 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696359 201547.631509:    8258124 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696359 201547.633441:    8410650 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.636734:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.638498:    6751703 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.640109:    7003007 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.641825:    7471690 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.643650:    7820927 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.645529:    8125449 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696360 201547.647485:    8330964 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.650969:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.652667:    7286271 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.654432:    7610518 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.656267:    7981049 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.658173:    8267507 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696361 201547.660190:    8434453 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696361 201547.662137:    8455187 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.664989:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.666656:    7267447 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.668428:    7611996 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.670264:    7999761 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.672167:    8279017 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696362 201547.674141:    8449433 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696362 201547.676108:    8520863 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.678895:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.681130:    7385189 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.682971:    7268153 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.684632:    7245043 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.686424:    7657179 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.688346:    8026356 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696363 201547.690281:    8197165 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.693734:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.695281:    6737201 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.696963:    7212548 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.698717:    7594264 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.700616:    7990603 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.702538:    8208051 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696364 201547.704511:    8338549 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.707769:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.709316:    6703239 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.710990:    7186823 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.712729:    7575565 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.714598:    7985728 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.716489:    8240128 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696365 201547.718467:    8411227 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.721861:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.723712:    7422649 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.725506:    7631476 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.727306:    7845731 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.729183:    8145232 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696366 201547.731236:    8362716 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696366 201547.733156:    8371541 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.736071:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.737718:    7199077 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.739481:    7547184 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.741303:    7958811 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.743225:    8246423 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696367 201547.745176:    8410973 cpu_core/cycles/u: 
+	    587778f923a8 spin+0x28 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696367 201547.747120:    8497466 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.750020:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.751675:    7234226 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.753437:    7593396 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.755273:    7995592 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.757209:    8278958 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696368 201547.759229:    8419392 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696368 201547.761192:    8428414 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.764049:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.765983:    7202282 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.767760:    7451741 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.769518:    7540551 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.771367:    7916415 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696369 201547.773296:    8155728 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696369 201547.775207:    8359311 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.778503:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.780109:    6970275 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.781821:    7383301 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.783588:    7717635 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.785450:    8089166 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696370 201547.787440:    8337921 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696370 201547.789384:    8473695 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.792514:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.794109:    6955061 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.795811:    7379632 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.797712:    7736488 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.799572:    7968676 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696371 201547.801488:    8165964 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696371 201547.803412:    8358514 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.806595:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.808456:    6875810 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.810466:    7100899 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.812115:    7062778 cpu_core/cycles/u: 
+	    587778f923a3 spin+0x23 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.813900:    7425245 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.815693:    7713977 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696372 201547.817564:    8008515 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696372 201547.819444:    8209526 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.821444:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.823049:    7021751 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.824751:    7235583 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.826553:    7716564 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.828398:    8052030 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696373 201547.830355:    8307611 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696373 201547.832296:    8479450 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.835446:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.837050:    7023819 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.838747:    7236688 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.840514:    7723126 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.842394:    8101095 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696374 201547.844322:    8337053 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696374 201547.846265:    8489001 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.849358:    7346306 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.851434:    7119166 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.853313:    7132572 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.855028:    7188370 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.856769:    7387158 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.858557:    7758722 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696375 201547.860479:    8064617 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696375 201547.862373:    8247287 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    7a0c50aa3ed9 start_thread+0x2f9 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50b3770b __GI___clone3+0x2b (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.864165:    7346306 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.865832:    7293397 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92419 worker+0x19 (/tmp/sample/starts)
+	    587778f924d1 turn+0x61 (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+
+starts 1696335 201547.867645:    7475326 cpu_core/cycles/u: 
+	    587778f923ac spin+0x2c (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.869443:    7863322 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    7a0c50a62e9f [unknown] (/usr/lib/x86_64-linux-gnu/libc.so.6)
+
+starts 1696335 201547.871329:    8109948 cpu_core/cycles/u: 
+	    587778f923b2 spin+0x32 (/tmp/sample/starts)
+	    587778f923fc step+0x2c (/tmp/sample/starts)
+	    587778f923df step+0xf (/tmp/sample/starts)
+	    587778f92459 fiber+0x19 (/tmp/sample/starts)
+	    587778f9253e turn+0xce (/tmp/sample/starts)
+	    587778f9222c main+0xac (/tmp/sample/starts)
+	    7a0c50a2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    7a0c50a2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    587778f922a4 _start+0x24 (/tmp/sample/starts)
+

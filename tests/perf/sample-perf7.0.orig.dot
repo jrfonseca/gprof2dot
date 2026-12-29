@@ -1,0 +1,41 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n99.02%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/sample" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.02%", labeldistance="3.96", penwidth="3.96"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n99.02%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.02%", labeldistance="3.96", penwidth="3.96"];
+	"_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start\n0.98%\n(0.00%)"];
+	"_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "_dl_start_final:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.98%", labeldistance="0.50", penwidth="0.50"];
+	"_dl_start_final:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start_final\n0.98%\n(0.00%)"];
+	"_dl_start_final:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.98%", labeldistance="0.50", penwidth="0.50"];
+	"_dl_start_user:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start_user\n0.98%\n(0.00%)"];
+	"_dl_start_user:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "_dl_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.98%", labeldistance="0.50", penwidth="0.50"];
+	"_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_sysdep_start\n0.98%\n(0.00%)"];
+	"_dl_sysdep_start:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" -> "dl_main:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="0.98%", labeldistance="0.50", penwidth="0.50"];
+	"_start:/tmp/sample/sample" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="sample\n_start\n99.02%\n(0.00%)"];
+	"_start:/tmp/sample/sample" -> "__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.02%", labeldistance="3.96", penwidth="3.96"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\ncall_init\n99.02%\n(0.00%)"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.02%", labeldistance="3.96", penwidth="3.96"];
+	"digest:/tmp/sample/sample" [color="#0d1375", fontcolor="#ffffff", fontsize="10.00", label="sample\ndigest\n1.46%\n(1.46%)"];
+	"dl_main:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\ndl_main\n0.98%\n(0.00%)"];
+	"main:/tmp/sample/sample" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n99.02%\n(0.00%)"];
+	"main:/tmp/sample/sample" -> "printf:/tmp/sample/sample" [arrowsize="1.00", color="#fe0a00", fontcolor="#fe0a00", fontsize="10.00", label="99.02%", labeldistance="3.96", penwidth="3.96"];
+	"mix:/tmp/sample/libsample.so" [color="#acd306", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n70.24%\n(70.24%)"];
+	"ping:/tmp/sample/sample" [color="#0c9492", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n25.37%\n(16.59%)"];
+	"ping:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.38", color="#0c5386", fontcolor="#0c5386", fontsize="10.00", label="14.63%", labeldistance="0.59", penwidth="0.59"];
+	"ping:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.47", color="#0c8290", fontcolor="#0c8290", fontsize="10.00", label="22.44%", labeldistance="0.90", penwidth="0.90"];
+	"pong:/tmp/sample/sample" [color="#0c8c92", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n23.90%\n(10.24%)"];
+	"pong:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.45", color="#0c768d", fontcolor="#0c768d", fontsize="10.00", label="20.49%", labeldistance="0.82", penwidth="0.82"];
+	"pong:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d347e", fontcolor="#0d347e", fontsize="10.00", label="8.78%", labeldistance="0.50", penwidth="0.50"];
+	"printf:/tmp/sample/sample" [color="#fe0a00", fontcolor="#ffffff", fontsize="10.00", label="sample\nprintf\n99.02%\n(0.00%)"];
+	"printf:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.35", color="#0d1575", fontcolor="#0d1575", fontsize="10.00", label="1.95%", labeldistance="0.50", penwidth="0.50"];
+	"printf:/tmp/sample/sample" -> "run:/tmp/sample/sample" [arrowsize="0.99", color="#fb1e01", fontcolor="#fb1e01", fontsize="10.00", label="97.07%", labeldistance="3.88", penwidth="3.88"];
+	"run:/tmp/sample/sample" [color="#fb1e01", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n97.07%\n(0.00%)"];
+	"run:/tmp/sample/sample" -> "digest:/tmp/sample/sample" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.46%", labeldistance="0.50", penwidth="0.50"];
+	"run:/tmp/sample/sample" -> "mix:/tmp/sample/libsample.so" [arrowsize="0.84", color="#acd306", fontcolor="#acd306", fontsize="10.00", label="70.24%", labeldistance="2.81", penwidth="2.81"];
+	"run:/tmp/sample/sample" -> "ping:/tmp/sample/sample" [arrowsize="0.48", color="#0c8991", fontcolor="#0c8991", fontsize="10.00", label="23.41%", labeldistance="0.94", penwidth="0.94"];
+	"run:/tmp/sample/sample" -> "pong:/tmp/sample/sample" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.46%", labeldistance="0.50", penwidth="0.50"];
+}

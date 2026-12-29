@@ -1,0 +1,2972 @@
+alloca 1696271 201545.390196:    1002004 cpu_atom/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.390500:     988125 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.390802:     988125 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.391318:    1676339 cpu_atom/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.392327:    3303820 cpu_atom/cycles/u: 
+	    63de93c7728d spin+0x2d (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.393776:    4753094 cpu_atom/cycles/u: 
+	    63de93c77282 spin+0x22 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.395578:    1002004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.395868:    1002004 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.396162:    1002004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.396778:    2146810 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.397820:    3706262 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.399161:    5028955 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.400667:    6029998 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.402215:    6582044 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.403890:    7237127 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.405664:    7635267 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.407542:    7992698 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.409552:    8243723 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.411491:    8292028 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.413477:    8336045 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.415430:    8420161 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.417371:    8435112 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.419631:    8534753 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.421574:    8339268 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.423488:    8344202 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.425422:    8460586 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.427380:    8571615 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.429385:    8646709 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.431399:    8664848 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.433376:    8651349 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.435372:    8679004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.437389:    8703548 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.439377:    8691500 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.441408:    8706519 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.443409:    8706864 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.445394:    8687869 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.447381:    8706623 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.449534:    8730755 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.451518:    8602211 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.453519:    8614160 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.455525:    8611032 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.457505:    8606800 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.459479:    8640531 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.461700:    8671193 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.463823:    8572653 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.465746:    8361574 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.467688:    8421308 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.469634:    8519599 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.471601:    8605469 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.473678:    8670098 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.475666:    8707727 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.477637:    8631025 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.479620:    8672018 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.481607:    8707117 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.483600:    8733024 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.485608:    8751381 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.487624:    8763194 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.489683:    8754595 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.491697:    8734687 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.493683:    8694471 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.495670:    8698249 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.497686:    8723805 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.499716:    8741770 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.501718:    8689973 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.503800:    8691400 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.506093:    8668545 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.508205:    8355258 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.510097:    8248714 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.512033:    8365963 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.513973:    8481863 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.515929:    8549865 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.517913:    8621003 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.519890:    8660456 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.521879:    8696306 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.523871:    8723824 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.525882:    8743437 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.527885:    8756315 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.530161:    8747255 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.532104:    8493943 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.534063:    8524635 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.536042:    8606237 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.538063:    8641022 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.540038:    8634279 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.542090:    8665449 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.544062:    8629419 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.546393:    8663806 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.548705:    8417299 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.550928:    8119228 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.553088:    7940484 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.554903:    7754010 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.556714:    7817776 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.558566:    8106094 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.560508:    8332954 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.562569:    8465200 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.564661:    8445617 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.566653:    8365858 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.568620:    8388102 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.570567:    8391807 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.572601:    8494988 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.574545:    8499789 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.576516:    8522394 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.578482:    8580353 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.580475:    8633760 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.582453:    8661089 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.584445:    8691787 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.586435:    8715412 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.588489:    1002004 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.588822:    1002004 cpu_atom/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.589608:    8734729 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.592030:    8714820 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.594408:    8186289 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.596563:    7878659 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.598728:    7742476 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.600800:    7602520 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.602864:    7545257 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.604903:    7499936 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.606929:    7460548 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.608950:    7441230 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.610971:    7426897 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.612991:    7414855 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.615011:    7399735 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.617027:    7390272 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.619032:    7377446 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.621040:    7376472 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.622895:    7375949 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.624579:    7372485 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.626486:    7741766 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.628396:    8039917 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.630305:    8133388 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.632804:    8251293 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.635084:    7988918 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.637157:    7626532 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.639219:    7568073 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.641268:    7519237 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.643311:    7480121 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.645335:    7451093 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.647140:    7427040 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.648935:    7590495 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.650757:    7818639 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.652631:    8038403 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.654572:    8248304 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.656483:    8360100 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.658551:    8482035 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.660633:    8456045 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.662622:    8470168 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.664634:    8429086 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.666633:    8429425 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.668553:    8404679 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.670495:    8492274 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.672458:    8594977 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.674799:    8661267 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.675288:    1002004 cpu_atom/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.676032:    2076282 cpu_atom/cycles/u: 
+	    63de93c77282 spin+0x22 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.678526:    8490239 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.680414:    7696930 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.682191:    7771716 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.684093:    8047429 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.686030:    8258791 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.687959:    8359578 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.689899:    8428346 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.691903:    8532179 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.693880:    8554916 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.695896:    8573092 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.698235:    8630316 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.700356:    8271731 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.702516:    8201086 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.704421:    7989875 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.706459:    8104262 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.708373:    8115114 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.710298:    8213915 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.712380:    8298829 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.714423:    8275182 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.716488:    1002004 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.716883:    1002004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.717307:    1002004 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.718153:    1905680 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.719363:    3025008 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.720376:    3708017 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.721602:    4325622 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.723006:    5167267 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.724573:    5756745 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.726094:    6369789 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.727681:    6955011 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.729437:    7423746 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.731347:    7908012 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.733202:    8083771 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.735096:    8271799 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.737072:    8452961 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.739034:    8534505 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.741149:    8583475 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.743340:    8522742 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.745291:    8323656 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.747236:    8362323 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.749200:    8445398 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.751145:    8504590 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.753106:    8582537 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.755275:    8651138 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.757267:    8502090 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.759486:    8501933 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.762377:    8424361 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.764768:    7570798 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.766679:    7404734 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.768328:    7194694 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.770300:    7585499 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.772111:    7783768 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.773933:    7973614 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.775807:    8165409 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.777773:    8383666 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.779764:    8516948 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.781704:    8498799 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.783660:    8569318 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.785897:    8646033 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.787881:    8573380 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.789819:    8455378 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.791777:    8530611 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.793752:    8605008 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.796250:    8655012 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.798548:    8228190 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.800377:    7859430 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.802428:    8024256 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.804751:    8111005 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.806764:    7834927 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.808606:    7718244 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.810419:    7868787 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.812332:    8128938 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.814253:    8307911 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.816211:    8430147 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.818155:    8515593 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.820139:    8595590 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.822211:    8640099 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.824176:    8575522 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.826154:    8615364 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.828189:    8658801 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.830490:    8663745 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.832404:    8367353 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.834354:    8423371 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.836319:    8515223 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.838277:    8577834 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.840325:    8640671 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.842317:    8626190 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.844462:    8632690 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.846753:    8604649 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.848681:    8228160 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.850596:    8320669 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.852550:    8410242 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.854491:    8488377 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.856449:    8574328 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.858452:    8648089 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.860446:    8682926 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.862490:    8679115 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.864480:    8687060 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.866465:    8658904 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.868474:    8683494 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.870462:    8685304 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.872523:    8706784 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.875016:    8648196 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.877069:    8355688 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.878935:    8168742 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.880817:    8240088 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.882746:    8423775 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.884706:    8557960 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.886726:    8631910 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.889216:    8669820 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.891212:    8288055 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.893090:    8182307 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.895002:    8314146 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.896982:    8431542 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.899352:    8482519 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.901229:    8171185 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.903121:    8275986 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.905139:    8440112 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.907096:    8567837 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.909096:    8527872 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.911049:    8551322 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.913012:    8606248 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.915070:    8651969 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.917087:    8627680 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.919076:    8615659 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.921081:    8645320 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.923072:    8642944 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.925138:    8648077 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.927199:    8685091 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.929149:    8538101 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.929495:    1002004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.929772:    1002004 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.930101:    1002004 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.930759:    2272146 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.931724:    3717055 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.932849:    4893780 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.934208:    5916913 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.935810:    7017894 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.937549:    7601107 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.939389:    8057605 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.941296:    8341968 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.943249:    8513541 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.945215:    8609912 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.947209:    8668060 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.949229:    8709862 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.951224:    8713184 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.953209:    8697618 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.955201:    8717149 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.957490:    8739498 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.959452:    8492067 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.961394:    8495276 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.963357:    8575831 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.965344:    8649109 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.967327:    8679408 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.969315:    8708093 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.971313:    8733465 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.973819:    8274341 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.975851:    8053016 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.977744:    7875249 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.979571:    7948143 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.981442:    8147678 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.983353:    8356521 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.985312:    8507396 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.987290:    8609010 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.989310:    8646042 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.991455:    8639043 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.993453:    8486882 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.995410:    8497995 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201545.997475:    8537674 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201545.999480:    8522363 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.001468:    8492529 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.003461:    8543576 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.005408:    8526041 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.007466:    8588230 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.009567:    8550894 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.011588:    8487219 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.013591:    8462995 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.015740:    8432482 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.017970:    8363837 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.019839:    8079335 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.021836:    8176215 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.023827:    8234298 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.025827:    8264744 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.027739:    8311724 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.029745:    8363788 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.031735:    8454643 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.033687:    8442164 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.035666:    8491243 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.037641:    8532025 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.039621:    8581039 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.041749:    8614744 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.043801:    8607961 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.045797:    8457813 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.047761:    8457495 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.049759:    8495335 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.051788:    8543997 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.053800:    8520776 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.055798:    8513572 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.058029:    8509290 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.061045:    8519255 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.063394:    7400735 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.065193:    7118632 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.066919:    7298353 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.068713:    7518296 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.070591:    7843837 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.072504:    8066749 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.074546:    8208012 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.076510:    8206283 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.078491:    8237718 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.080463:    8284626 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.082455:    8327317 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.084492:    8364224 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.086466:    8316553 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.088457:    8361334 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.090432:    8403145 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.092379:    8412803 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.094360:    8453727 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.096448:    8524055 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.098436:    8438710 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.100511:    8466308 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.102801:    8472355 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.104750:    8165380 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.106675:    8177982 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.108588:    8268025 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.110582:    8364194 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.112557:    8438482 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.114605:    8470354 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.116561:    8457487 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.118524:    8460845 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.120510:    8545293 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.122512:    8572270 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.124540:    8588194 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.126548:    8585505 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.128531:    8563436 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.130541:    8561148 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.132523:    8561203 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.134572:    8607575 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.136546:    8578800 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.138600:    8580768 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.141720:    8639515 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.143356:    1002004 cpu_atom/cycles/u: 
+	    63de93c7728d spin+0x2d (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.143867:    1102662 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.144427:    1102662 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.145198:    1700519 cpu_atom/cycles/u: 
+	    63de93c77280 spin+0x20 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.146207:    2507197 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.147315:    3210961 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.148715:    3898577 cpu_atom/cycles/u: 
+	    63de93c77280 spin+0x20 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.150100:    4426297 cpu_atom/cycles/u: 
+	    63de93c7728d spin+0x2d (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.151645:    5032913 cpu_atom/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.152998:    8748764 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.155006:    8744178 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.157085:    9052371 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.159130:    8951107 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.161165:    8909663 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.163199:    8877207 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.165221:    8852069 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.167240:    8828243 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.169358:    8814444 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.171434:    8768714 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.173408:    8634386 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.175385:    8658696 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.177442:    8698556 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.179448:    8654395 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.181476:    8673193 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.183448:    8624172 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.185730:    8657768 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.188763:    8569988 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.190508:    7513914 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.192260:    7671533 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.194097:    8038464 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.196031:    8321228 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.197981:    8459867 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.199930:    8528359 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.201894:    8590874 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.203891:    8656197 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.205884:    8701332 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.207872:    8697299 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.209934:    8716044 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.211935:    8736560 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.213957:    8675887 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.215935:    8650688 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.217917:    8679547 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.220062:    8710593 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+	    63de93c773ef small+0xf (/tmp/sample/alloca)
+	    63de93c7711d main+0x7d (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.222065:    8575326 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.224049:    8579662 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.226107:    8600833 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.228146:    8553825 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.230551:    8523829 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.232576:    8200396 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.234422:    8079667 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.236343:    8229733 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.238284:    8381996 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.240223:    8482957 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.242195:    8576552 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.244168:    8637625 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.246150:    8682579 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c773ba skew+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.248141:    8717566 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770fc main+0x5c (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.250204:    8741048 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.252194:    8683927 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.254354:    8699059 cpu_core/cycles/u: 
+	    63de93c77285 spin+0x25 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77348 even_b+0x8 (/tmp/sample/alloca)
+	    63de93c77116 main+0x76 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.256490:    8579958 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.258413:    8411778 cpu_core/cycles/u: 
+	    63de93c7728a spin+0x2a (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.260503:    8493451 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+
+alloca 1696271 201546.262437:    8443345 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c77109 main+0x69 (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+
+alloca 1696271 201546.264384:    8513000 cpu_core/cycles/u: 
+	    63de93c77287 spin+0x27 (/tmp/sample/alloca)
+	    63de93c7730a even+0x6a (/tmp/sample/alloca)
+	    63de93c77338 even_a+0x8 (/tmp/sample/alloca)
+	    63de93c770ef main+0x4f (/tmp/sample/alloca)
+	    788cbce2a600 __libc_start_call_main+0x80 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    788cbce2a717 __libc_start_main@@GLIBC_2.34+0x87 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	    63de93c77194 _start+0x24 (/tmp/sample/alloca)
+

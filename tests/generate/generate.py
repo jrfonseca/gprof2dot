@@ -19,9 +19,19 @@
 
 Builds sample.c (plus the libsample.so shared library) and profiles it, and
 profiles its Python counterpart sample.py, writing the results into
-tests/<format>/sample-<tool><version>.<format>.  Tools that are not
-installed are skipped.  bpftrace needs root, so it only runs when asked for
-by name, through `sudo -n`, which needs a sudoers rule such as
+tests/<format>/sample-<tool><version>.<format>.  perf and bpftrace also
+profile, writing into <program>-<tool><version>.<format>:
+
+- dispatcher.c, writing the same samples twice: with whole call stacks, and with
+  only the innermost frames (-cut);
+- alloca.c, which has large stack frames, that cut the call stacks when perf
+  unwinds with DWARF (-dwarf);
+- starts.c, which starts a thread and a fiber with functions that it also calls.
+
+Tools that are not installed are skipped.  perf needs
+`sysctl kernel.perf_event_paranoid` to be 2 or less (some distributions default
+to more).  bpftrace needs root, so it only runs when asked for by name, through
+`sudo -n`, which needs a sudoers rule such as
 
     echo "$USER ALL=(root) NOPASSWD: $(command -v bpftrace)" > bpftrace.sudoers
     visudo -cf bpftrace.sudoers && sudo install -m 0440 bpftrace.sudoers /etc/sudoers.d/bpftrace
@@ -73,6 +83,18 @@ SCALE_SAMPLING = 200
 # it exits, because the stacks are symbolized when bpftrace prints them.
 SCALE_BPFTRACE = 100000
 BPFTRACE_SECONDS = 1
+SCALE_DISPATCHER_PERF = 20000
+SCALE_DISPATCHER_BPFTRACE = 1000000
+# Frames kept in the cut call stacks of the dispatcher program.  Low enough to
+# lose callers in most samples, but not in the ones with the fewest frames.
+DISPATCHER_FRAMES = 8
+SCALE_ALLOCA_PERF = 10000
+SCALE_ALLOCA_BPFTRACE = 1000000
+# Bytes of stack that perf copies for the alloca program: much more than its
+# small frames need, and much less than its large ones.
+ALLOCA_STACK_SIZE = 4096
+SCALE_STARTS_PERF = 40
+SCALE_STARTS_BPFTRACE = 20000
 
 
 def log(msg):
@@ -117,8 +139,8 @@ class Generator:
             )
         return text
 
-    def write(self, fmt, tool, text):
-        path = TESTS_DIR / fmt / ('sample-%s.%s' % (tool, fmt))
+    def write(self, fmt, tool, text, program='sample'):
+        path = TESTS_DIR / fmt / ('%s-%s.%s' % (program, tool, fmt))
         path.write_text(self.scrub(text))
         log('wrote %s (%u bytes)' % (path.relative_to(REPO_DIR), path.stat().st_size))
 
@@ -147,16 +169,48 @@ class Generator:
         run(['cc', *CFLAGS, *extra_flags, '-o', exe, *sources, *libs])
         return exe
 
+    def build_single(self, name):
+        """Build a program made of a single source file."""
+        exe = self.build_dir / name
+        run(['cc', *CFLAGS, '-o', exe, GENERATE_DIR / (name + '.c')])
+        return exe
+
     def perf(self):
         version = first_version(output(['perf', '--version']))
-        exe = self.build('sample')
+        text = self.run_perf(self.build('sample'), SCALE_PERF, '-g', '-F', '997')
+        self.write('perf', 'perf' + version, text)
+
+        user = ['-e', 'cycles:u', '-F', '499']
+        exe = self.build_single('dispatcher')
+        text = self.run_perf(exe, SCALE_DISPATCHER_PERF, '-g', *user)
+        self.write('perf', 'perf' + version, text, 'dispatcher')
+        # Print the same samples again.
+        text = output(
+            ['perf', 'script', '-i', self.build_dir / 'perf.data']
+            + ['--max-stack=%u' % DISPATCHER_FRAMES]
+        )
+        self.write('perf', 'perf' + version + '-cut', text, 'dispatcher')
+
+        exe = self.build_single('alloca')
+        text = self.run_perf(exe, SCALE_ALLOCA_PERF, '-g', *user)
+        self.write('perf', 'perf' + version, text, 'alloca')
+        dwarf = ['--call-graph', 'dwarf,%u' % ALLOCA_STACK_SIZE]
+        text = self.run_perf(exe, SCALE_ALLOCA_PERF, *dwarf, *user)
+        self.write('perf', 'perf' + version + '-dwarf', text, 'alloca')
+
+        exe = self.build_single('starts')
+        text = self.run_perf(exe, SCALE_STARTS_PERF, '-g', *user)
+        self.write('perf', 'perf' + version, text, 'starts')
+        text = self.run_perf(exe, SCALE_STARTS_PERF, '--call-graph', 'dwarf', *user)
+        self.write('perf', 'perf' + version + '-dwarf', text, 'starts')
+
+    def run_perf(self, exe, scale, *args):
         data = self.build_dir / 'perf.data'
         run(
-            ['perf', 'record', '-q', '-g', '-F', '997', '-o', data, exe, SCALE_PERF],
+            ['perf', 'record', '-q', *args, '-o', data, exe, scale],
             stdout=subprocess.DEVNULL,
         )
-        text = output(['perf', 'script', '-i', data])
-        self.write('perf', 'perf' + version, text)
+        return output(['perf', 'script', '-i', data])
 
     def callgrind(self):
         version = first_version(output(['valgrind', '--version']))
@@ -189,16 +243,44 @@ class Generator:
         exe = self.build('sample')
         # Joining the kernel and user stacks exercises keys with several
         # stacks (the kernel one is empty for this CPU-bound program).
-        for suffix, key in [('', 'ustack'), ('-perf', 'kstack, ustack(perf)')]:
+        for suffix, key in [
+            ('', 'tid, ustack'),
+            ('-perf', 'tid, kstack, ustack(perf)'),
+        ]:
             self.write(
                 'bpftrace',
                 'bpftrace' + version + suffix,
-                self.run_bpftrace(exe, '@[%s] = count();' % key),
+                self.run_bpftrace(exe, SCALE_BPFTRACE, '@[%s] = count();' % key),
             )
 
-    def run_bpftrace(self, exe, action):
+        text = self.run_bpftrace(
+            self.build_single('dispatcher'),
+            SCALE_DISPATCHER_BPFTRACE,
+            '@whole[tid, ustack] = count(); @cut[tid, ustack(%u)] = count();'
+            % DISPATCHER_FRAMES,
+        )
+        for suffix, name in [('', '@whole'), ('-cut', '@cut')]:
+            stacks = re.findall(
+                r'^%s(\[\d+, *\n.*?^\]: \d+\n)' % name, text, re.DOTALL | re.MULTILINE
+            )
+            self.write(
+                'bpftrace',
+                'bpftrace' + version + suffix,
+                ''.join('@' + stack for stack in stacks),
+                'dispatcher',
+            )
+
+        for program, scale in [
+            ('alloca', SCALE_ALLOCA_BPFTRACE),
+            ('starts', SCALE_STARTS_BPFTRACE),
+        ]:
+            exe = self.build_single(program)
+            text = self.run_bpftrace(exe, scale, '@[tid, ustack] = count();')
+            self.write('bpftrace', 'bpftrace' + version, text, program)
+
+    def run_bpftrace(self, exe, scale, action):
         proc = subprocess.Popen(
-            [exe, str(SCALE_BPFTRACE)], cwd=self.build_dir, stdout=subprocess.DEVNULL
+            [exe, str(scale)], cwd=self.build_dir, stdout=subprocess.DEVNULL
         )
         try:
             script = 'profile:hz:997 /pid == %u/ { %s } interval:s:%u { exit(); }' % (
@@ -206,7 +288,8 @@ class Generator:
                 action,
                 BPFTRACE_SECONDS,
             )
-            args = ['sudo', '-n', 'bpftrace', '-p', str(proc.pid), '-e', script]
+            # Don't pass -p, as it leaves out all threads but the main one.
+            args = ['sudo', '-n', 'bpftrace', '-e', script]
             log('+ ' + ' '.join(args))
             text = subprocess.run(
                 args, check=True, capture_output=True, text=True
