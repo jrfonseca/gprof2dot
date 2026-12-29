@@ -177,6 +177,7 @@ OPTION_CASES = sorted(
         ('json', 'dispatcher-reentrant', 'root-depth', ['-z', 'caller_a', '--depth=2']),
         ('json', 'dispatcher-reentrant', 'leaf', ['-l', 'dispatch']),
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
+        ('json', 'memtrail.leaked', 'path-callees', ['-p', 'sample', '--path-callees']),
         ('perf', 'dispatcher-perf7.0', 'root', ['-z', 'caller_b']),
         ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
         ('perf', 'glxgears', 'path', ['-p', 'libgl']),
@@ -196,6 +197,7 @@ OPTION_CASES = sorted(
         ('pstats', 'memtrail', 'full-path', ['--full-path']),
         ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
         ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
+        ('pstats', 'memtrail', 'path-callees', ['-p', 'memtrail', '--path-callees']),
         ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
         # The same directory with a different case.
         ('pstats', 'windows-paths', 'path', ['-p', r'C:\Project']),
@@ -581,6 +583,24 @@ def test_dupnames(name, args, tmp_path, force_refs):
     actual = tmp_path / (name + '.txt')
     run_gprof2dot('-f', 'collapse', '-e0', '-n0', '-o', actual, *args)
     check_reference(actual, DUPNAMES_DIR / (name + '.orig.txt'), force_refs)
+
+
+@pytest.mark.parametrize(
+    'args,message',
+    [
+        (['--path-callees'], '--path-callees requires --path'),
+        (
+            ['--path-callees', '-p', 'memtrail', '--compare'],
+            '--path-callees does not apply to --compare',
+        ),
+    ],
+    ids=['no-path', 'compare'],
+)
+def test_path_callees_errors(args, message, capsys):
+    profile = TESTS_DIR / 'pstats' / 'memtrail.pstats'
+    with pytest.raises(SystemExit):
+        gprof2dot.main(['-f', 'pstats', *args, str(profile)])
+    assert message in capsys.readouterr().err
 
 
 JSON_PROFILES = sorted((TESTS_DIR / 'json').glob('*.json'))

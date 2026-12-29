@@ -51,6 +51,10 @@ EXIT_UNSUPPORTED = 77
 
 
 MULTIPLICATION_SIGN = chr(0xD7)
+
+# opacity of the callees kept outside --path by --path-callees
+OUTSIDE_PATHS_ALPHA = 0.25
+
 DEFAULT_TIME_FORMAT = "%.7g"
 timeFormat = DEFAULT_TIME_FORMAT
 fullPath = False
@@ -240,6 +244,7 @@ class Function(Object):
         self.called = None
         self.weight = None
         self.filename = None
+        self.outside_paths = False
 
     def add_call(self, call):
         if call.callee_id in self.calls:  # pragma: no cover
@@ -1066,8 +1071,20 @@ class Profile(Object):
                     call[outevent] = ratio(call[inevent], self[inevent])
         self[outevent] = 1.0
 
-    def prune(self, node_thres, edge_thres, paths, color_nodes_by_selftime):
-        """Prune the profile"""
+    def prune(
+        self,
+        node_thres,
+        edge_thres,
+        paths,
+        color_nodes_by_selftime,
+        keep_path_callees=False,
+    ):
+        """Prune the profile
+
+        With paths, keep_path_callees keeps the direct callees of the
+        functions kept, marked as outside the paths, instead of dropping
+        them; one level only: the callees of these callees are not kept.
+        """
 
         # compute the prune ratios
         for function in self.functions.values():
@@ -1094,6 +1111,7 @@ class Profile(Object):
         # prune file paths, ignoring the case, as a profile from Windows can have both
         # C:\ and c:\
         paths = [path.lower() for path in paths or ()]
+        outside = []
         for function_id in list(self.functions.keys()):
             function = self.functions[function_id]
             if paths and (
@@ -1108,7 +1126,28 @@ class Profile(Object):
                     and not any(path in function.module.lower() for path in paths)
                 )
             ):
-                del self.functions[function_id]
+                outside.append(function_id)
+        if keep_path_callees:
+            # keep the direct callees of the functions kept, through calls
+            # above the edge threshold, and mark them
+            dropped = set(outside)
+            kept_callees = set()
+            for function_id, function in self.functions.items():
+                if function_id not in dropped:
+                    for callee_id, call in function.calls.items():
+                        if callee_id in dropped and (
+                            call.weight is None or call.weight >= edge_thres
+                        ):
+                            kept_callees.add(callee_id)
+            for function_id in kept_callees:
+                self.functions[function_id].outside_paths = True
+            outside = [
+                function_id
+                for function_id in outside
+                if function_id not in kept_callees
+            ]
+        for function_id in outside:
+            del self.functions[function_id]
 
         # prune the edges
         for function in self.functions.values():
@@ -2978,12 +3017,21 @@ class DotWriter:
             else:
                 weight = 0.0
 
+            # a callee kept outside the paths is translucent, with its label
+            # in the opaque node color so that it stays readable
+            if function.outside_paths:
+                alpha = OUTSIDE_PATHS_ALPHA
+                fontcolor = theme.node_bgcolor(weight)
+            else:
+                alpha = 1.0
+                fontcolor = theme.node_fgcolor(weight)
+
             label = '\n'.join(labels)
             self.node(
                 function.id,
                 label=label,
-                color=self.color(theme.node_bgcolor(weight)),
-                fontcolor=self.color(theme.node_fgcolor(weight)),
+                color=self.color(theme.node_bgcolor(weight), alpha),
+                fontcolor=self.color(fontcolor),
                 fontsize="%.2f" % theme.node_fontsize(weight),
                 tooltip=function.filename,
             )
@@ -3006,11 +3054,16 @@ class DotWriter:
 
                 label = '\n'.join(labels)
 
+                if function.outside_paths or callee.outside_paths:
+                    alpha = OUTSIDE_PATHS_ALPHA
+                else:
+                    alpha = 1.0
+
                 self.edge(
                     function.id,
                     call.callee_id,
                     label=label,
-                    color=self.color(theme.edge_color(weight)),
+                    color=self.color(theme.edge_color(weight), alpha),
                     fontcolor=self.color(theme.edge_color(weight)),
                     fontsize="%.2f" % theme.edge_fontsize(weight),
                     penwidth="%.2f" % theme.edge_penwidth(weight),
@@ -3100,7 +3153,7 @@ class DotWriter:
             raise TypeError
         self.write(s)
 
-    def color(self, rgb):
+    def color(self, rgb, alpha=1.0):
         r, g, b = rgb
 
         def float2int(f):
@@ -3110,7 +3163,8 @@ class DotWriter:
                 return 255
             return int(255.0 * f + 0.5)
 
-        return "#" + "".join(["%02x" % float2int(c) for c in (r, g, b)])
+        components = (r, g, b) if alpha >= 1.0 else (r, g, b, alpha)
+        return "#" + "".join(["%02x" % float2int(c) for c in components])
 
     def escape(self, s):
         s = s.replace('\\', r'\\')
@@ -3339,6 +3393,13 @@ with '%%', a dump of all available information is performed for selected entries
         help="filter all modules not in a specified path (ignoring case)",
     )
     argparser.add_argument(
+        '--path-callees',
+        action="store_true",
+        dest="path_callees",
+        default=False,
+        help="keep the direct callees of the functions kept by --path, translucent, instead of dropping them; not with --compare",
+    )
+    argparser.add_argument(
         '--compare',
         action="store_true",
         dest="compare",
@@ -3384,6 +3445,11 @@ with '%%', a dump of all available information is performed for selected entries
         len(args) > 1 and options.format != 'pstats' and not options.compare
     ):  # pragma: no cover
         argparser.error('incorrect number of arguments')
+
+    if options.compare and options.path_callees:
+        argparser.error('--path-callees does not apply to --compare')
+    if options.path_callees and not options.filter_paths:
+        argparser.error('--path-callees requires --path')
 
     try:
         theme = themes[options.theme]
@@ -3493,6 +3559,7 @@ with '%%', a dump of all available information is performed for selected entries
             options.edge_thres / 100.0,
             options.filter_paths,
             options.color_nodes_by_selftime,
+            options.path_callees,
         )
         if options.root:
             rootIds = profile.getFunctionIds(options.root)
