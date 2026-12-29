@@ -269,7 +269,11 @@ def test_sampled_profiles(fmt, program):
 ALL_SAMPLED = ('perf', 'bpftrace', 'collapse')
 
 
-@pytest.mark.parametrize('fmt,profile', sampled_cases('dispatcher-*[0-9]', ALL_SAMPLED))
+@pytest.mark.parametrize(
+    'fmt,profile',
+    # callgrind doesn't sample, but its costs are enough to tell the callers apart.
+    sampled_cases('dispatcher-*[0-9]', (*ALL_SAMPLED, 'callgrind')),
+)
 def test_dispatcher(fmt, profile, tmp_path):
     """The dispatcher doesn't mix up the time of its callers."""
     totals = get_totals(fmt, profile, tmp_path)
@@ -386,6 +390,33 @@ STACK_CASES = [
     'fmt,stem,totals', STACK_CASES, ids=['%s-%s' % c[:2] for c in STACK_CASES]
 )
 def test_extended_stacks(fmt, stem, totals, tmp_path):
+    profile = TESTS_DIR / fmt / (stem + '.' + fmt)
+    actual = get_totals(fmt, profile, tmp_path)
+    assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)
+
+
+# Profiles without call stacks, and the actual figures of some functions in cycles.
+CYCLE_CASES = [
+    # In every program, the (below main) from ld.so calls __libc_start_main, which
+    # calls the one from libc.so.
+    ('callgrind', 'sample-callgrind3.22', {'main': 99, '(below main)': 99}),
+    # a and b call each other a thousand times: only the figures of the cycle as a
+    # whole matter.
+    ('callgrind', 'deep-recursion', {'main': 100, 'a': 100, 'b': 100, 'leaf': 33}),
+    # The same, called by three functions.  Getting out of a deep recursion must leave
+    # each with its share.
+    (
+        'callgrind',
+        'deep-recursion-callers',
+        {'main': 100, 'x': 60, 'y': 30, 'z': 10, 'a': 100, 'b': 100, 'leaf': 33},
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,stem,totals', CYCLE_CASES, ids=['%s-%s' % c[:2] for c in CYCLE_CASES]
+)
+def test_cycles(fmt, stem, totals, tmp_path):
     profile = TESTS_DIR / fmt / (stem + '.' + fmt)
     actual = get_totals(fmt, profile, tmp_path)
     assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)

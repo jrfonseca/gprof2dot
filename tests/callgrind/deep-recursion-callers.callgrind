@@ -1,0 +1,49 @@
+events: Ir
+
+fn=main
+1 0
+cfn=x
+calls=1 1
+1 1800
+cfn=y
+calls=1 1
+1 900
+cfn=z
+calls=1 1
+1 300
+
+fn=x
+1 0
+cfn=a
+calls=1 1
+1 1800
+
+fn=y
+1 0
+cfn=a
+calls=1 1
+1 900
+
+fn=z
+1 0
+cfn=a
+calls=1 1
+1 300
+
+fn=a
+1 1000
+cfn=b
+calls=1000 1
+1 1500500
+
+fn=b
+1 1000
+cfn=a
+calls=999 1
+1 1498500
+cfn=leaf
+calls=1000 1
+1 1000
+
+fn=leaf
+1 1000

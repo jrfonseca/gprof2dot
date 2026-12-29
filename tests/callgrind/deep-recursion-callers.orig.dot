@@ -1,0 +1,22 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	a [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="a\n100.00%\n(33.33%)\n1002×"];
+	a -> b [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%\n1000×", labeldistance="4.00", penwidth="4.00"];
+	b [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="b\n100.00%\n(33.33%)\n1000×"];
+	b -> a [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%\n999×", labeldistance="4.00", penwidth="4.00"];
+	b -> leaf [arrowsize="0.58", color="#0b9f6e", fontcolor="#0b9f6e", fontsize="10.00", label="33.33%\n1000×", labeldistance="1.33", penwidth="1.33"];
+	leaf [color="#0b9f6e", fontcolor="#ffffff", fontsize="10.00", label="leaf\n33.33%\n(33.33%)\n1000×"];
+	main [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)\n0×"];
+	main -> x [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%\n1×", labeldistance="2.40", penwidth="2.40"];
+	main -> y [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%\n1×", labeldistance="1.20", penwidth="1.20"];
+	main -> z [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%\n1×", labeldistance="0.50", penwidth="0.50"];
+	x [color="#53c408", fontcolor="#ffffff", fontsize="10.00", label="x\n60.00%\n(0.00%)\n1×"];
+	x -> a [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%\n1×", labeldistance="2.40", penwidth="2.40"];
+	y [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.00", label="y\n30.00%\n(0.00%)\n1×"];
+	y -> a [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%\n1×", labeldistance="1.20", penwidth="1.20"];
+	z [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="z\n10.00%\n(0.00%)\n1×"];
+	z -> a [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%\n1×", labeldistance="0.50", penwidth="0.50"];
+}

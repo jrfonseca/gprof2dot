@@ -381,8 +381,8 @@ class Profile(Object):
     _MAX_CONTEXT = 4
     # Fewer frames are matched when less than this share of the samples does.
     _MIN_CONTEXT_SHARE = 0.005
-    # Incomplete backtraces are split between callers in parts of this share of
-    # the samples, at most.
+    # Backtraces are split between callers in parts of this share of the samples, at
+    # most.
     _MAX_PART_SHARE = 0.001
     # Callers added to a backtrace before heading straight to the outermost
     # function.
@@ -627,6 +627,214 @@ class Profile(Object):
                 call = self._get_call(caller_id, callee_id, TOTAL_SAMPLES)
                 call[TOTAL_SAMPLES] += weight
         self.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
+
+    # Weights below this share of the total are round-off errors.
+    _FLOW_TOLERANCE = 1e-9
+    # Callers in a backtrace before heading straight out of a recursion.
+    _MAX_FLOW_STACK = 512
+
+    def derive_from_flows(self, inevent, outevent, flows):
+        """Compute the total times from how much time goes through each call.
+
+        flows has the weight of every caller for each function: how much of the
+        time was spent with that call on the stack, counting it as many times as
+        it repeats in the stack.
+
+        Without recursion the total times are just the sums of the flows.  In a
+        recursion, find backtraces that have the same flows, and count each of
+        these once.  There are many such sets of backtraces, so don't keep them:
+        they are good for the figures of a function, or of a call, but don't tell
+        which callers lead to which callees.
+        """
+
+        self[outevent] = self[inevent]
+        tolerance = self._FLOW_TOLERANCE * self[inevent]
+
+        # Whatever comes into a function, and what doesn't go to its callers, which
+        # is because threads start there.
+        through = {id: function[inevent] for id, function in self.functions.items()}
+        started = dict(through)
+        for callee_id, callers in flows.items():
+            for caller_id, weight in callers.items():
+                if caller_id != callee_id:
+                    through[caller_id] += weight
+                    started[caller_id] += weight
+                    started[callee_id] -= weight
+                    call = self.functions[caller_id].calls[callee_id]
+                    call[outevent] = min(weight, self[inevent])
+        for function in self.functions.values():
+            # The figures of the profiler don't always add up.
+            function[outevent] = min(through[function.id], self[inevent])
+
+        for members in self._find_recursions():
+            # What comes from outside the recursion, or is spent in its functions,
+            # and where it can go.  None stands for anywhere outside.
+            entered = {id: self.functions[id][inevent] for id in members}
+            remaining = {id: collections.Counter() for id in members}
+            for callee_id, callers in flows.items():
+                for caller_id, weight in callers.items():
+                    if caller_id == callee_id or weight <= tolerance:
+                        continue
+                    if callee_id not in members:
+                        if caller_id in members:
+                            entered[caller_id] += weight
+                    elif caller_id in members:
+                        remaining[callee_id][caller_id] = weight
+                    else:
+                        remaining[callee_id][None] += weight
+            for function_id in members:
+                if started[function_id] > tolerance:
+                    remaining[function_id][None] += started[function_id]
+
+            for function_id in members:
+                function = self.functions[function_id]
+                function[outevent] = outevent.null()
+                for call in function.calls.values():
+                    if call.callee_id in members and call.callee_id != function_id:
+                        call[outevent] = outevent.null()
+            for stack, weight in self._split_flows(
+                entered, remaining, tolerance, self._MAX_PART_SHARE * self[inevent]
+            ):
+                for function_id in set(stack):
+                    self.functions[function_id][outevent] += weight
+                for callee_id, caller_id in set(itertools.pairwise(stack)):
+                    self.functions[caller_id].calls[callee_id][outevent] += weight
+
+        self.ratio(TOTAL_TIME_RATIO, outevent)
+
+    def _find_recursions(self):
+        """Find the sets of functions that call each other, directly or not.
+
+        That's Kosaraju's strongly connected components algorithm.
+        """
+
+        callers = collections.defaultdict(list)
+        for function in self.functions.values():
+            for callee_id in function.calls:
+                callers[callee_id].append(function.id)
+        recursions = []
+        visited = set()
+        for function_id in reversed(self._callees_first()):
+            if function_id in visited:
+                continue
+            visited.add(function_id)
+            members = {function_id: True}
+            queue = collections.deque(members)
+            while queue:
+                for caller_id in callers[queue.popleft()]:
+                    if caller_id not in visited:
+                        visited.add(caller_id)
+                        members[caller_id] = True
+                        queue.append(caller_id)
+            if len(members) > 1:
+                recursions.append(members)
+        return recursions
+
+    def _callees_first(self):
+        """List the functions, each after those it calls, except for recursion."""
+        order = []
+        visited = set()
+        for root_id in self.functions:
+            if root_id in visited:
+                continue
+            visited.add(root_id)
+            stack = [(root_id, iter(self.functions[root_id].calls))]
+            while stack:
+                function_id, callee_ids = stack[-1]
+                for callee_id in callee_ids:
+                    if callee_id not in visited:
+                        visited.add(callee_id)
+                        stack.append((callee_id, iter(self.functions[callee_id].calls)))
+                        break
+                else:
+                    stack.pop()
+                    order.append(function_id)
+        return order
+
+    def _split_flows(self, entered, remaining, tolerance, max_part):
+        """Split the flows of a recursion in backtraces.
+
+        entered has the weight that comes into each function, and remaining the
+        weight that each of its callers takes, which is used up.  No backtrace gets
+        more weight than max_part, as otherwise it could all go to the few callers
+        that can take it, and leave the others out.
+        """
+
+        def find_ways_out():
+            """Find the next caller in the shortest way out, and its length."""
+            callees = collections.defaultdict(list)
+            for callee_id, callers in remaining.items():
+                for caller_id in callers:
+                    callees[caller_id].append(callee_id)
+            next_caller = {}
+            distance = {None: 0}
+            queue = collections.deque([None])
+            while queue:
+                caller_id = queue.popleft()
+                for callee_id in callees[caller_id]:
+                    if callee_id not in next_caller:
+                        next_caller[callee_id] = caller_id
+                        distance[callee_id] = distance[caller_id] + 1
+                        queue.append(callee_id)
+            return next_caller, distance
+
+        initial_next_caller, distance = find_ways_out()
+        next_caller = initial_next_caller
+
+        def choose_caller(callee_id, weight, used):
+            """Choose the next caller of a backtrace, given its weight, and how
+            many times it already went through each call."""
+            best = None
+            for caller_id, flow in remaining[callee_id].items():
+                count = used[callee_id, caller_id]
+                # Prefer the callers that can take all the weight.  Of these, don't
+                # repeat any without need, and go through recursive calls before
+                # leaving them, or nothing would be left to take them later.
+                key = (
+                    min(weight, flow / (count + 1)),
+                    -count,
+                    distance.get(caller_id, 0),
+                )
+                if best is None or key > best[0]:
+                    best = key, caller_id
+            return best[1]
+
+        for function_id in sorted(entered, key=lambda id: -entered[id]):
+            unassigned = entered[function_id]
+            while unassigned > tolerance:
+                stack = [function_id]
+                used = collections.Counter()
+                weight = min(unassigned, max_part)
+                while True:
+                    callee_id = stack[-1]
+                    callers = remaining[callee_id]
+                    if callers and len(stack) < self._MAX_FLOW_STACK:
+                        caller_id = choose_caller(callee_id, weight, used)
+                    else:
+                        # Recursions may be very deep, so leave.
+                        if callers and next_caller.get(callee_id) not in callers:
+                            # Something in the way was used up.
+                            next_caller, _ = find_ways_out()
+                        # The figures don't always add up, so there may be none.
+                        caller_id = next_caller.get(
+                            callee_id, initial_next_caller.get(callee_id)
+                        )
+                    used[callee_id, caller_id] += 1
+                    if caller_id in callers:
+                        weight = min(
+                            weight, callers[caller_id] / used[callee_id, caller_id]
+                        )
+                    if caller_id is None:
+                        break
+                    stack.append(caller_id)
+                for (callee_id, caller_id), count in used.items():
+                    callers = remaining[callee_id]
+                    if caller_id in callers:
+                        callers[caller_id] -= count * weight
+                        if callers[caller_id] <= tolerance:
+                            del callers[caller_id]
+                yield stack, weight
+                unassigned -= weight
 
     def _total_from_call_ratios(self):
         """Reduce the backtraces to calls between two functions, and estimate
@@ -1893,10 +2101,14 @@ class CallgrindParser(LineParser):
 
         # compute derived data
         self.profile.validate()
-        self.profile.find_cycles()
         self.profile.ratio(TIME_RATIO, SAMPLES)
-        self.profile.call_ratios(SAMPLES2)
-        self.profile.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
+        # The cost of a call includes everything below it.  When a call repeats in
+        # the stack that cost counts once for every time.
+        flows = collections.defaultdict(dict)
+        for function in self.profile.functions.values():
+            for call in function.calls.values():
+                flows[call.callee_id][function.id] = call[SAMPLES2]
+        self.profile.derive_from_flows(SAMPLES, TOTAL_SAMPLES, flows)
 
         return self.profile
 

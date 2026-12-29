@@ -1,0 +1,40 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"(below main)" [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="sample\n(below main)\n99.23%\n(0.00%)\n2×"];
+	"(below main)" -> "__libc_start_main@@GLIBC_2.34" [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.20%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"(below main)" -> main [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.22%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"0x00000000000232c0" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n0x00000000000232c0\n100.00%\n(0.00%)\n0×"];
+	"0x00000000000232c0" -> "(below main)" [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.23%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"0x00000000000232c0" -> "_dl_start" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.77%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"0x0000000004001070" [color="#92cf07", fontcolor="#ffffff", fontsize="10.00", label="???\n0x0000000004001070\n67.45%\n(2.08%)\n204800×"];
+	"0x0000000004001070" -> mix [arrowsize="0.81", color="#80cc07", fontcolor="#80cc07", fontsize="10.00", label="65.37%\n204800×", labeldistance="2.61", penwidth="2.61"];
+	"__libc_start_main@@GLIBC_2.34" [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n99.20%\n(0.00%)\n1×"];
+	"__libc_start_main@@GLIBC_2.34" -> "(below main)" [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.20%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"_dl_start" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start\n0.77%\n(0.00%)\n1×"];
+	"_dl_start" -> "_dl_sysdep_start" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.76%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"_dl_sysdep_start" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_sysdep_start\n0.76%\n(0.00%)\n1×"];
+	"_dl_sysdep_start" -> "dl_main" [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.61%\n1×", labeldistance="0.50", penwidth="0.50"];
+	digest [color="#0aae30", fontcolor="#ffffff", fontsize="10.00", label="sample\ndigest\n44.20%\n(3.74%)\n10×"];
+	digest -> "0x0000000004001070" [arrowsize="0.64", color="#0ba847", fontcolor="#0ba847", fontsize="10.00", label="40.47%\n122880×", labeldistance="1.62", penwidth="1.62"];
+	"dl_main" [color="#0d0f74", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\ndl_main\n0.61%\n(0.01%)\n1×"];
+	fill [color="#0c9b7c", fontcolor="#ffffff", fontsize="10.00", label="sample\nfill\n30.30%\n(3.32%)\n10×"];
+	fill -> "0x0000000004001070" [arrowsize="0.52", color="#0c968b", fontcolor="#0c968b", fontsize="10.00", label="26.98%\n81920×", labeldistance="1.08", penwidth="1.08"];
+	main [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n99.22%\n(0.00%)\n1×"];
+	main -> run [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.21%\n1×", labeldistance="3.97", penwidth="3.97"];
+	mix [color="#80cc07", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n65.37%\n(65.37%)\n204800×"];
+	ping [color="#0c9193", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n24.71%\n(1.45%)\n10×"];
+	ping -> pong [arrowsize="0.48", color="#0c8891", fontcolor="#0c8891", fontsize="10.00", label="23.25%\n10×", labeldistance="0.93", penwidth="0.93"];
+	"ping'2" [color="#0c7e8f", fontcolor="#ffffff", fontsize="10.00", label="sample\nping'2\n21.80%\n(11.63%)\n80×"];
+	"ping'2" -> "pong'2" [arrowsize="0.47", color="#0c7e8f", fontcolor="#0c7e8f", fontsize="10.00", label="21.80%\n70×", labeldistance="0.87", penwidth="0.87"];
+	pong [color="#0c8891", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n23.25%\n(1.45%)\n10×"];
+	pong -> "ping'2" [arrowsize="0.47", color="#0c7e8f", fontcolor="#0c7e8f", fontsize="10.00", label="21.80%\n10×", labeldistance="0.87", penwidth="0.87"];
+	"pong'2" [color="#0c7e8f", fontcolor="#ffffff", fontsize="10.00", label="sample\npong'2\n21.80%\n(10.17%)\n70×"];
+	"pong'2" -> "ping'2" [arrowsize="0.47", color="#0c7e8f", fontcolor="#0c7e8f", fontsize="10.00", label="21.80%\n70×", labeldistance="0.87", penwidth="0.87"];
+	run [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n99.21%\n(0.00%)\n1×"];
+	run -> digest [arrowsize="0.66", color="#0aae30", fontcolor="#0aae30", fontsize="10.00", label="44.20%\n10×", labeldistance="1.77", penwidth="1.77"];
+	run -> fill [arrowsize="0.55", color="#0c9b7c", fontcolor="#0c9b7c", fontsize="10.00", label="30.30%\n10×", labeldistance="1.21", penwidth="1.21"];
+	run -> ping [arrowsize="0.50", color="#0c9193", fontcolor="#0c9193", fontsize="10.00", label="24.71%\n10×", labeldistance="0.99", penwidth="0.99"];
+}
