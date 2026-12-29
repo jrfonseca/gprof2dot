@@ -563,6 +563,50 @@ class Profile(Object):
             return [part + 1] * remainder + [part] * (count - remainder)
         return [weight / count] * count
 
+    def select_stacks(self, roots, leafs):
+        """Keep only the backtraces with one of the root functions, and/or with
+        one of the leaf functions below, without the callers of the root nor the
+        callees of the leaf.
+
+        The ratios are still relative to all the samples.
+        """
+
+        stacks = collections.Counter()
+        samples = collections.Counter()
+        for stack, weight in self.stacks.items():
+            if roots:
+                matches = [pos for pos, id in enumerate(stack) if id in roots]
+                if not matches:
+                    continue
+                stack = stack[: matches[-1] + 1]
+            self_id = stack[0]
+            if leafs:
+                matches = [pos for pos, id in enumerate(stack) if id in leafs]
+                if not matches:
+                    continue
+                stack = stack[matches[0] :]
+            stacks[stack] += weight
+            # The function that was running may be among the dropped callees.  Count
+            # it if it's still shown, i.e., when it's also one of the callers of the
+            # leaf, as self time is all the time spent in a function.
+            if self_id in stack:
+                samples[self_id] += weight
+        self.stacks = stacks
+
+        # Start over, but for the total number of samples.
+        selected = set(itertools.chain.from_iterable(stacks))
+        self.functions = {
+            function_id: function
+            for function_id, function in self.functions.items()
+            if function_id in selected
+        }
+        for function in self.functions.values():
+            function.events = {SAMPLES: samples[function.id]}
+            function.calls = {}
+        self.events = {SAMPLES: self[SAMPLES]}
+        self.ratio(TIME_RATIO, SAMPLES)
+        self._total_from_stacks()
+
     def _total_from_stacks(self):
         """Count the backtraces where each function, and each call, appears.
 
@@ -1094,10 +1138,13 @@ class Profile(Object):
                     del function.calls[callee_id]
 
         if color_nodes_by_selftime:
-            # TIME_RATIO is positive somewhere, unless there are no functions.
-            max_ratio = max(
-                (function[TIME_RATIO] for function in self.functions.values()),
-                default=1.0,
+            # There may be no functions, or, with --leaf, none with self time.
+            max_ratio = (
+                max(
+                    (function[TIME_RATIO] for function in self.functions.values()),
+                    default=0.0,
+                )
+                or 1.0
             )
 
             # apply rescaled weights for coloring
@@ -3318,6 +3365,21 @@ def openInput(path):
     return io.TextIOWrapper(fp, encoding=encoding)
 
 
+def selectStacks(profile, root, leaf=""):
+    """Select the backtraces with the given root and/or leaf functions, for the
+    profiles that have backtraces.  Return whether there is anything left."""
+
+    if not profile.stacks or totalMethod != "callstacks":
+        return True
+    roots = set(profile.getFunctionIds(root)) if root else set()
+    leafs = set(profile.getFunctionIds(leaf)) if leaf else set()
+    if bool(root) != bool(roots) or bool(leaf) != bool(leafs) or not (root or leaf):
+        # Nothing to select, or names not found, which are reported later.
+        return True
+    profile.select_stacks(roots, leafs)
+    return bool(profile.stacks)
+
+
 def main(argv=sys.argv[1:]):
     """Main program."""
 
@@ -3465,14 +3527,14 @@ with '%%', a dump of all available information is performed for selected entries
         '--root',
         dest="root",
         default="",
-        help="prune call graph to show only descendants of specified root function",
+        help="prune call graph to show only descendants of specified root function; with sampled call stacks, count only the samples where it is on the stack",
     )
     argparser.add_argument(
         '-l',
         '--leaf',
         dest="leaf",
         default="",
-        help="prune call graph to show only ancestors of specified leaf function",
+        help="prune call graph to show only ancestors of specified leaf function; with sampled call stacks, count only the samples where it is on the stack",
     )
     argparser.add_argument(
         '--depth',
@@ -3620,6 +3682,9 @@ with '%%', a dump of all available information is performed for selected entries
         dot.show_function_events.append(SAMPLES)
 
     if options.compare:
+        if options.root:
+            for profile in (profile1, profile2):
+                selectStacks(profile, options.root)
         profile1.prune(
             options.node_thres / 100.0,
             options.edge_thres / 100.0,
@@ -3637,6 +3702,14 @@ with '%%', a dump of all available information is performed for selected entries
             profile1.prune_root(profile1.getFunctionIds(options.root), options.depth)
             profile2.prune_root(profile2.getFunctionIds(options.root), options.depth)
     else:
+        if not selectStacks(profile, options.root, options.leaf):
+            sys.stderr.write(
+                'no samples with leaf node %s below root node %s\n'
+                % (options.leaf, options.root)
+                if options.root and options.leaf
+                else 'no samples with node %s\n' % (options.root or options.leaf)
+            )
+            sys.exit(1)
         profile.prune(
             options.node_thres / 100.0,
             options.edge_thres / 100.0,

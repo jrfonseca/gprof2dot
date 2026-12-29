@@ -175,6 +175,18 @@ OPTION_CASES = sorted(
         ('json', 'cycle', 'callratios', ['--total=callratios']),
         ('json', 'cycle-shortcut', 'callratios', ['--total=callratios']),
         ('json', 'cycle-zero-calls', 'callratios', ['--total=callratios']),
+        ('json', 'dispatcher', 'root', ['-z', 'caller_a']),
+        (
+            'json',
+            'dispatcher',
+            'root-callratios',
+            ['-z', 'caller_a', '--total=callratios'],
+        ),
+        ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selftime']),
+        ('json', 'dispatcher', 'root-leaf', ['-z', 'dispatch', '-l', 'callee_b']),
+        ('json', 'dispatcher-reentrant', 'root', ['-z', 'callee_a']),
+        ('json', 'dispatcher-reentrant', 'root-depth', ['-z', 'caller_a', '--depth=2']),
+        ('json', 'dispatcher-reentrant', 'leaf', ['-l', 'dispatch']),
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
         ('perf', 'glxgears', 'callratios', ['--total=callratios']),
         ('perf', 'xwax', 'callratios', ['--total=callratios']),
@@ -331,6 +343,18 @@ def test_perf_without_callchains(capfd, tmp_path):
     err = capfd.readouterr().err
     assert 'error: unexpected perf script line' in err
     assert 'perf record -g' in err
+
+
+def test_root_leaf_without_samples(capfd, tmp_path):
+    # caller_a leads to dispatch, and dispatch to callee_b, but never in the
+    # same sample.
+    profile = TESTS_DIR / 'json' / 'dispatcher.json'
+    args = ['-f', 'json', '-o', str(tmp_path / 'out.dot')]
+    capfd.readouterr()
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main([*args, '-z', 'caller_a', '-l', 'callee_b', str(profile)])
+    assert excinfo.value.code == 1
+    assert 'leaf node callee_b below root node caller_a' in capfd.readouterr().err
 
 
 def test_stdin(monkeypatch, tmp_path):
