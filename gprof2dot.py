@@ -172,8 +172,6 @@ SAMPLES2 = Event("Samples", 0, add, times)
 # stackoverflow.com/questions/1777556/alternatives-to-gprof, item 4 (the myth
 # "that recursion is a tricky confusing issue"), last edited 2012-08-30: it's
 # just the ratio of TOTAL_SAMPLES over the number of samples in the profile.
-#
-# Used only when totalMethod == callstacks
 TOTAL_SAMPLES = Event("Samples", 0, add, times)
 
 TIME = Event("Time", 0.0, add, lambda x: '(' + fmttime(x) + ')')
@@ -188,9 +186,6 @@ labels = {
     'total-time-percentage': TOTAL_TIME_RATIO,
 }
 defaultLabelNames = ['total-time-percentage', 'self-time-percentage']
-
-DEFAULT_TOTAL_METHOD = 'callstacks'
-totalMethod = DEFAULT_TOTAL_METHOD
 
 # Whether to leave incomplete backtraces as they are.
 rawStacks = False
@@ -361,14 +356,9 @@ class Profile(Object):
             self.functions[stack[0]][SAMPLES] += weight
         self.ratio(TIME_RATIO, SAMPLES)
 
-        if totalMethod == "callstacks":
-            if not rawStacks and not complete:
-                self._extend_stacks()
-            self._total_from_stacks()
-        elif totalMethod == "callratios":
-            self._total_from_call_ratios()
-        else:  # pragma: no cover
-            assert False
+        if not rawStacks and not complete:
+            self._extend_stacks()
+        self._total_from_stacks()
 
     # A function that starts a thread may be called as well, but not more often than
     # this.  It matters when nothing tells the threads apart.
@@ -952,18 +942,6 @@ class Profile(Object):
                 yield stack, weight
                 unassigned -= weight
 
-    def _total_from_call_ratios(self):
-        """Reduce the backtraces to calls between two functions, and estimate
-        the total times from these, as for the formats without backtraces."""
-
-        for stack, weight in self.stacks.items():
-            for callee_id, caller_id in itertools.pairwise(stack):
-                call = self._get_call(caller_id, callee_id, SAMPLES2)
-                call[SAMPLES2] += weight
-        self.find_cycles()
-        self.call_ratios(SAMPLES2)
-        self.integrate(TOTAL_TIME_RATIO, TIME_RATIO)
-
     def _get_call(self, caller_id, callee_id, event):
         """Get the call between two functions, adding it when missing."""
         caller = self.functions[caller_id]
@@ -987,26 +965,6 @@ class Profile(Object):
                         % (str(callee_id), function.name)
                     )
                     del function.calls[callee_id]
-
-    def find_cycles(self):
-        """Find cycles using Tarjan's strongly connected components algorithm."""
-
-        # Apply the Tarjan's algorithm successively until all functions are visited
-        stack = []
-        data = {}
-        order = 0
-        for function in self.functions.values():
-            order = self._tarjan(function, order, stack, data)
-        cycles = []
-        for function in self.functions.values():
-            if function.cycle is not None and function.cycle not in cycles:
-                cycles.append(function.cycle)
-        self.cycles = cycles
-        if 0:
-            for cycle in cycles:
-                sys.stderr.write("Cycle:\n")
-                for member in cycle.functions:
-                    sys.stderr.write("\tFunction %s\n" % member.name)
 
     def prune_root(self, roots, depth=-1):
         visited = set()
@@ -1102,54 +1060,9 @@ class Profile(Object):
         file.write(v + "\n")
         file.flush()
 
-    class _TarjanData:
-        def __init__(self, order):
-            self.order = order
-            self.lowlink = order
-            self.onstack = False
-
-    def _tarjan(self, function, order, stack, data):
-        """Tarjan's strongly connected components algorithm.
-
-        See also:
-        - http://en.wikipedia.org/wiki/Tarjan's_strongly_connected_components_algorithm
-        """
-
-        try:
-            func_data = data[function.id]
-            return order
-        except KeyError:
-            func_data = self._TarjanData(order)
-            data[function.id] = func_data
-        order += 1
-        pos = len(stack)
-        stack.append(function)
-        func_data.onstack = True
-        for call in function.calls.values():
-            try:
-                callee_data = data[call.callee_id]
-                if callee_data.onstack:
-                    func_data.lowlink = min(func_data.lowlink, callee_data.order)
-            except KeyError:
-                callee = self.functions[call.callee_id]
-                order = self._tarjan(callee, order, stack, data)
-                callee_data = data[call.callee_id]
-                func_data.lowlink = min(func_data.lowlink, callee_data.lowlink)
-        if func_data.lowlink == func_data.order:
-            # Strongly connected component found
-            members = stack[pos:]
-            del stack[pos:]
-            if len(members) > 1:
-                cycle = Cycle()
-                for member in members:
-                    cycle.add_function(member)
-                    data[member.id].onstack = False
-            else:
-                for member in members:
-                    data[member.id].onstack = False
-        return order
-
     def call_ratios(self, event):
+        """Compute the share of each call among all the calls to the same function."""
+
         # Aggregate for incoming calls
         cycle_totals = {}
         for cycle in self.cycles:
@@ -1201,204 +1114,6 @@ class Profile(Object):
                     else:  # pragma: no cover
                         # Warnings here would only repeat those issued above.
                         call.ratio = 0.0
-
-    def integrate(self, outevent, inevent):
-        """Propagate function time ratio along the function calls.
-
-        Must be called after finding the cycles.
-
-        See also:
-        - http://citeseer.ist.psu.edu/graham82gprof.html
-        """
-
-        # Sanity checking
-        assert outevent not in self
-        for function in self.functions.values():
-            assert outevent not in function
-            assert inevent in function
-            for call in function.calls.values():
-                assert outevent not in call
-                if call.callee_id != function.id:
-                    assert call.ratio is not None
-
-        # Aggregate the input for each cycle
-        for cycle in self.cycles:
-            total = inevent.null()
-            for function in self.functions.values():
-                total = inevent.aggregate(total, function[inevent])
-            self[inevent] = total
-
-        # Integrate along the edges
-        total = inevent.null()
-        for function in self.functions.values():
-            total = inevent.aggregate(total, function[inevent])
-            self._integrate_function(function, outevent, inevent)
-        self[outevent] = total
-
-    def _integrate_function(self, function, outevent, inevent):
-        if function.cycle is not None:
-            return self._integrate_cycle(function.cycle, outevent, inevent)
-        else:
-            if outevent not in function:
-                total = function[inevent]
-                for call in function.calls.values():
-                    if call.callee_id != function.id:
-                        total += self._integrate_call(call, outevent, inevent)
-                function[outevent] = total
-            return function[outevent]
-
-    def _integrate_call(self, call, outevent, inevent):
-        assert outevent not in call
-        assert call.ratio is not None
-        callee = self.functions[call.callee_id]
-        subtotal = call.ratio * self._integrate_function(callee, outevent, inevent)
-        call[outevent] = subtotal
-        return subtotal
-
-    def _integrate_cycle(self, cycle, outevent, inevent):
-        if outevent not in cycle:
-            # Compute the outevent for the whole cycle
-            total = inevent.null()
-            for member in cycle.functions:
-                subtotal = member[inevent]
-                for call in member.calls.values():
-                    callee = self.functions[call.callee_id]
-                    if callee.cycle is not cycle:
-                        subtotal += self._integrate_call(call, outevent, inevent)
-                total += subtotal
-            cycle[outevent] = total
-
-            # Compute the time propagated to callers of this cycle
-            callees = {}
-            for function in self.functions.values():
-                if function.cycle is not cycle:
-                    for call in function.calls.values():
-                        callee = self.functions[call.callee_id]
-                        if callee.cycle is cycle:
-                            try:
-                                callees[callee] += call.ratio
-                            except KeyError:
-                                callees[callee] = call.ratio
-
-            for member in cycle.functions:
-                member[outevent] = outevent.null()
-
-            for callee, call_ratio in callees.items():
-                ranks = {}
-                call_ratios = {}
-                call_counts = {}
-                partials = {}
-                self._rank_cycle_function(cycle, callee, ranks)
-                self._call_ratios_cycle(
-                    cycle, callee, ranks, call_ratios, call_counts, set()
-                )
-                partial = self._integrate_cycle_function(
-                    cycle,
-                    callee,
-                    call_ratio,
-                    partials,
-                    ranks,
-                    call_ratios,
-                    call_counts,
-                    outevent,
-                    inevent,
-                )
-
-                # Ensure `partial == max(partials.values())`, but with round-off tolerance
-                max_partial = max(partials.values())
-                assert abs(partial - max_partial) <= 1e-7 * max_partial
-
-                assert abs(call_ratio * total - partial) <= 0.001 * call_ratio * total
-
-        return cycle[outevent]
-
-    def _rank_cycle_function(self, cycle, function, ranks):
-        """Rank each member of the cycle by its distance in calls from function.
-
-        Every call is one step, so a breadth-first search finds the shortest
-        distances.
-        """
-
-        ranks[function] = 0
-        queue = collections.deque([function])
-        while queue:
-            member = queue.popleft()
-            for call in member.calls.values():
-                callee = self.functions[call.callee_id]
-                if callee.cycle is cycle and callee not in ranks:
-                    ranks[callee] = ranks[member] + 1
-                    queue.append(callee)
-
-    def _call_ratios_cycle(
-        self, cycle, function, ranks, call_ratios, call_counts, visited
-    ):
-        """Sum the ratios, and count the calls, into each member of the cycle
-        from the members ranked closer to the cycle's entry."""
-        if function not in visited:
-            visited.add(function)
-            for call in function.calls.values():
-                if call.callee_id != function.id:
-                    callee = self.functions[call.callee_id]
-                    if callee.cycle is cycle and ranks[callee] > ranks[function]:
-                        call_ratios[callee] = call_ratios.get(callee, 0.0) + call.ratio
-                        call_counts[callee] = call_counts.get(callee, 0) + 1
-                        self._call_ratios_cycle(
-                            cycle, callee, ranks, call_ratios, call_counts, visited
-                        )
-
-    def _integrate_cycle_function(
-        self,
-        cycle,
-        function,
-        partial_ratio,
-        partials,
-        ranks,
-        call_ratios,
-        call_counts,
-        outevent,
-        inevent,
-    ):
-        if function not in partials:
-            partial = partial_ratio * function[inevent]
-            for call in function.calls.values():
-                if call.callee_id != function.id:
-                    callee = self.functions[call.callee_id]
-                    if callee.cycle is not cycle:
-                        assert outevent in call
-                        partial += partial_ratio * call[outevent]
-                    else:
-                        if ranks[callee] > ranks[function]:
-                            callee_partial = self._integrate_cycle_function(
-                                cycle,
-                                callee,
-                                partial_ratio,
-                                partials,
-                                ranks,
-                                call_ratios,
-                                call_counts,
-                                outevent,
-                                inevent,
-                            )
-                            # Split the callee's time between these calls in
-                            # proportion to their ratios, or evenly when they
-                            # are all zero, so it is counted once in total
-                            # (issue #33).
-                            if call_ratios[callee] > 0.0:
-                                call_ratio = ratio(call.ratio, call_ratios[callee])
-                            else:
-                                call_ratio = 1.0 / call_counts[callee]
-                            call_partial = call_ratio * callee_partial
-                            try:
-                                call[outevent] += call_partial
-                            except UndefinedEvent:
-                                call[outevent] = call_partial
-                            partial += call_partial
-            partials[function] = partial
-            try:
-                function[outevent] += partial
-            except UndefinedEvent:
-                function[outevent] = partial
-        return partials[function]
 
     def ratio(self, outevent, inevent):
         assert outevent not in self
@@ -3704,7 +3419,7 @@ def selectStacks(profile, root, leaf=""):
     """Select the backtraces with the given root and/or leaf functions, for the
     profiles that have backtraces.  Return whether there is anything left."""
 
-    if not profile.stacks or totalMethod != "callstacks":
+    if not profile.stacks:
         return True
     roots = set(profile.getFunctionIds(root)) if root else set()
     leafs = set(profile.getFunctionIds(leaf)) if leaf else set()
@@ -3718,7 +3433,7 @@ def selectStacks(profile, root, leaf=""):
 def main(argv=sys.argv[1:]):
     """Main program."""
 
-    global totalMethod, rawStacks, timeFormat, fullPath
+    global rawStacks, timeFormat, fullPath
 
     formatNames = list(formats.keys())
     formatNames.sort()
@@ -3763,19 +3478,14 @@ def main(argv=sys.argv[1:]):
         default="prof",
         help="profile format: %s [default: %%(default)s]" % naturalJoin(formatNames),
     )
-    argparser.add_argument(
-        '--total',
-        choices=('callratios', 'callstacks'),
-        dest="totalMethod",
-        default=DEFAULT_TOTAL_METHOD,
-        help="method of calculating total time: callstacks counts the samples where a function is on the stack, callratios estimates it from the calls between pairs of functions (affects only the formats with sampled call stacks: perf, bpftrace, dtrace, collapse, json and sleepy) [default: %(default)s]",
-    )
+    # The only method left, accepted for compatibility.
+    argparser.add_argument('--total', choices=('callstacks',), help=argparse.SUPPRESS)
     argparser.add_argument(
         '--raw-stacks',
         action="store_true",
         dest="raw_stacks",
         default=False,
-        help="leave incomplete call stacks as they are, instead of adding the missing callers according to the other call stacks (affects only --total=callstacks)",
+        help="leave incomplete call stacks as they are, instead of adding the missing callers according to the other call stacks (affects only the formats with sampled call stacks: perf, bpftrace, dtrace, collapse, json and sleepy)",
     )
     argparser.add_argument(
         '-c',
@@ -3951,7 +3661,6 @@ with '%%', a dump of all available information is performed for selected entries
         argparser.error('skew must be non-negative')
     theme.skew = options.theme_skew
 
-    totalMethod = options.totalMethod
     rawStacks = options.raw_stacks
     timeFormat = options.time_format
     fullPath = options.full_path

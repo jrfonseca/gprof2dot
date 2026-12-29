@@ -94,15 +94,11 @@ Options:
                         profile format: axe, bpftrace, callgrind, collapse,
                         dtrace, json, perf, prof, pstats or sleepy [default:
                         prof]
-  --total=TOTALMETHOD   method of calculating total time: callstacks counts
-                        the samples where a function is on the stack,
-                        callratios estimates it from the calls between pairs
-                        of functions (affects only the formats with sampled
-                        call stacks: perf, bpftrace, dtrace, collapse, json
-                        and sleepy) [default: callstacks]
   --raw-stacks          leave incomplete call stacks as they are, instead of
                         adding the missing callers according to the other call
-                        stacks (affects only --total=callstacks)
+                        stacks (affects only the formats with sampled call
+                        stacks: perf, bpftrace, dtrace, collapse, json and
+                        sleepy)
   -c THEME, --colormap=THEME
                         color map: bw, color, gray, pink or print [default:
                         color]
@@ -324,7 +320,7 @@ Where:
   * _total time %_ is the percentage of the running time transferred from the children to this parent (if available);
   * _calls_ is the number of calls the parent function called the children.
 
-For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions. `--total=callratios` uses the method for other profilers instead.
+For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions.
 
 Profilers don't always record whole call stacks: they may stop after some number of frames, or fail to find a caller. All call stacks of a thread should start at the same function, so when the outermost function of a call stack is called by another one in other samples of the same thread, _gprof2dot_ deems the call stack incomplete, and adds the missing callers in the same proportion as in the samples with the same last few frames. It prints how many samples were affected. This is only an estimate, so prefer recording deeper call stacks when there are many. `--raw-stacks` shows the call stacks as recorded instead. A caller missing from the middle of a call stack can't be detected.
 
