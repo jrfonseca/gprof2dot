@@ -188,6 +188,8 @@ OPTION_CASES = sorted(
         ('json', 'dispatcher-reentrant', 'root-depth', ['-z', 'caller_a', '--depth=2']),
         ('json', 'dispatcher-reentrant', 'leaf', ['-l', 'dispatch']),
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
+        ('perf', 'dispatcher-perf7.0', 'root', ['-z', 'caller_b']),
+        ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
         ('perf', 'glxgears', 'callratios', ['--total=callratios']),
         ('perf', 'xwax', 'callratios', ['--total=callratios']),
         ('perf', 'glxgears', 'path', ['-p', 'libGL']),
@@ -233,11 +235,84 @@ def read_totals(dot):
     }
 
 
+# Linux perf and bpftrace profile the same programs, whose actual figures are
+# known (see tests/generate/), and must pass the same tests.
+def sampled_cases(pattern, formats=('perf', 'bpftrace')):
+    return [
+        pytest.param(fmt, profile, id='%s-%s' % (fmt, profile.stem))
+        for fmt in formats
+        for profile in sorted((TESTS_DIR / fmt).glob('%s.%s' % (pattern, fmt)))
+    ]
+
+
 def get_totals(fmt, profile, tmp_path, *args):
     """Get the total time percentage of every function in a profile."""
     dot = tmp_path / 'totals.dot'
     run_gprof2dot('-f', fmt, '-n0', '-e0', '-o', dot, *args, profile)
     return read_totals(dot)
+
+
+@pytest.mark.parametrize('fmt', ['perf', 'bpftrace'])
+@pytest.mark.parametrize('program', ['sample', 'dispatcher', 'alloca', 'starts'])
+def test_sampled_profiles(fmt, program):
+    """No tool is left out."""
+    assert sampled_cases(program + '-*', [fmt])
+
+
+@pytest.mark.parametrize('fmt,cut', sampled_cases('dispatcher-*-cut'))
+def test_incomplete_stacks(fmt, cut, tmp_path):
+    """The figures from incomplete call stacks are close to those from the same
+    samples with whole call stacks."""
+    whole_profile = cut.with_name(cut.name.replace('-cut.', '.'))
+    whole = get_totals(fmt, whole_profile, tmp_path)
+    assert {'main', 'caller_a', 'dispatch', 'callee_a', 'visit'} <= whole.keys()
+    assert get_totals(fmt, cut, tmp_path) == pytest.approx(whole, abs=2)
+    # Otherwise there was nothing to fix.
+    assert get_totals(fmt, cut, tmp_path, '--raw-stacks')['main'] < 60
+
+
+@pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
+@pytest.mark.parametrize('fmt,profile', sampled_cases('alloca-*[0-9]'))
+def test_large_frames(fmt, profile, args, tmp_path):
+    """Large stack frames don't matter when unwinding with frame pointers."""
+    totals = get_totals(fmt, profile, tmp_path, *args)
+    assert totals['main'] == pytest.approx(100, abs=2)
+    assert totals['even_a'] == pytest.approx(100 * 3 / 6, abs=8)
+    for name in ('even_b', 'small', 'large'):
+        assert totals[name] == pytest.approx(100 * 1 / 6, abs=8)
+
+
+# bpftrace can't unwind with DWARF.
+@pytest.mark.parametrize('fmt,profile', sampled_cases('alloca-*-dwarf', ['perf']))
+def test_large_frames_dwarf(fmt, profile, tmp_path):
+    """Large stack frames hide the callers in some of the samples."""
+    totals = get_totals(fmt, profile, tmp_path)
+    assert totals['main'] == pytest.approx(100, abs=2)
+    assert totals['even_a'] == pytest.approx(100 * 3 / 6, abs=8)
+    assert totals['even_b'] == pytest.approx(100 * 1 / 6, abs=8)
+    # large never shows, so small wrongly gets its time.  Nothing in the profile
+    # tells otherwise.
+    assert 'large' not in totals
+    assert totals['small'] == pytest.approx(100 * 2 / 6, abs=8)
+
+    raw = get_totals(fmt, profile, tmp_path, '--raw-stacks')
+    assert raw['main'] < 60
+    assert raw['even_a'] < 40
+
+
+@pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
+@pytest.mark.parametrize('fmt,profile', sampled_cases('starts-*'))
+def test_starting_points(fmt, profile, args, tmp_path):
+    """Functions that start a thread or a fiber, and are also called by main.
+
+    The call stacks show what started the thread or the fiber, so they aren't
+    taken for incomplete ones, and main doesn't get their time.
+    """
+    totals = get_totals(fmt, profile, tmp_path, *args)
+    assert totals['worker'] == pytest.approx(50, abs=8)
+    assert totals['fiber'] == pytest.approx(50, abs=8)
+    main = 50 if profile.stem.endswith('-dwarf') else 75
+    assert totals['main'] == pytest.approx(main, abs=8)
 
 
 # Hand-written profiles, and their actual figures.

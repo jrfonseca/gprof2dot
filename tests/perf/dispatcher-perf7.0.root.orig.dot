@@ -1,0 +1,11 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"callee_b:/tmp/sample/dispatcher" [color="#0d327d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncallee_b\n8.31%\n(8.31%)"];
+	"caller_b:/tmp/sample/dispatcher" [color="#0d327d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncaller_b\n8.31%\n(0.00%)"];
+	"caller_b:/tmp/sample/dispatcher" -> "dispatch:/tmp/sample/dispatcher" [arrowsize="0.35", color="#0d327d", fontcolor="#0d327d", fontsize="10.00", label="8.31%", labeldistance="0.50", penwidth="0.50"];
+	"dispatch:/tmp/sample/dispatcher" [color="#0d327d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ndispatch\n8.31%\n(0.00%)"];
+	"dispatch:/tmp/sample/dispatcher" -> "callee_b:/tmp/sample/dispatcher" [arrowsize="0.35", color="#0d327d", fontcolor="#0d327d", fontsize="10.00", label="8.31%", labeldistance="0.50", penwidth="0.50"];
+}

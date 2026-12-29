@@ -1,0 +1,953 @@
+
+
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 1
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 1
+@[
+, 
+	7f7c9c63d120 mix+32 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 1
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 1
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 2
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 2
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 2
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 3
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 4
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 5
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 5
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 5
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 5
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 6
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	7f7c9c63d115 mix+21 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f205 pong+37 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 7
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	5a381d72f209 pong+41 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	5a381d72f24a ping+26 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	5a381d72f247 ping+23 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	5a381d72f070 0x5a381d72f070 ([unknown])
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 8
+@[
+, 
+	7f7c9c63d124 mix+36 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 9
+@[
+, 
+	5a381d72f207 pong+39 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 10
+@[
+, 
+	5a381d72f245 ping+21 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f227 pong+71 (/tmp/sample/sample)
+	5a381d72f268 ping+56 (/tmp/sample/sample)
+	5a381d72f388 run+72 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 11
+@[
+, 
+	5a381d72f070 0x5a381d72f070 ([unknown])
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 11
+@[
+, 
+	7f7c9c63d110 mix+16 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 12
+@[
+, 
+	5a381d72f2b2 fill+66 (/tmp/sample/sample)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 16
+@[
+, 
+	7f7c9c63d122 mix+34 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 17
+@[
+, 
+	7f7c9c63d12f mix+47 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 21
+@[
+, 
+	7f7c9c63d127 mix+39 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 23
+@[
+, 
+	7f7c9c63d127 mix+39 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 25
+@[
+, 
+	7f7c9c63d12d mix+45 (/tmp/sample/libsample.so)
+	5a381d72f36c run+44 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 31
+@[
+, 
+	7f7c9c63d12f mix+47 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 118
+@[
+, 
+	7f7c9c63d124 mix+36 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 132
+@[
+, 
+	7f7c9c63d12d mix+45 (/tmp/sample/libsample.so)
+	5a381d72f376 run+54 (/tmp/sample/sample)
+	5a381d72f0b7 main+23 (/tmp/sample/sample)
+	7f7c9c22a601 __libc_start_call_main+129 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	7f7c9c22a718 __libc_start_main@@GLIBC_2.34+136 (/usr/lib/x86_64-linux-gnu/libc.so.6)
+	5a381d72f115 _start+37 (/tmp/sample/sample)
+]: 303

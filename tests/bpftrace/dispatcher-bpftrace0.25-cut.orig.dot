@@ -1,0 +1,37 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:" -> "main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main@@GLIBC_2.34:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:" -> "__libc_start_call_main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="_start\n100.00%\n(0.00%)"];
+	"_start:" -> "__libc_start_main@@GLIBC_2.34:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"callee_a:" [color="#e3ac04", fontcolor="#ffffff", fontsize="10.00", label="callee_a\n81.14%\n(42.93%)"];
+	"callee_a:" -> "visit:" [arrowsize="0.84", color="#add306", fontcolor="#add306", fontsize="10.00", label="70.41%", labeldistance="2.82", penwidth="2.82"];
+	"callee_b:" [color="#0c9981", fontcolor="#ffffff", fontsize="10.00", label="callee_b\n29.29%\n(29.29%)"];
+	"callee_c:" [color="#0d2f7d", fontcolor="#ffffff", fontsize="10.00", label="callee_c\n7.72%\n(7.72%)"];
+	"callee_d:" [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="callee_d\n20.06%\n(20.06%)"];
+	"caller_a:" [color="#e3ac04", fontcolor="#ffffff", fontsize="10.00", label="caller_a\n81.14%\n(0.00%)"];
+	"caller_a:" -> "dispatch:" [arrowsize="0.90", color="#e3ac04", fontcolor="#e3ac04", fontsize="10.00", label="81.14%", labeldistance="3.25", penwidth="3.25"];
+	"caller_b:" [color="#0d297b", fontcolor="#ffffff", fontsize="10.00", label="caller_b\n6.52%\n(0.00%)"];
+	"caller_b:" -> "dispatch:" [arrowsize="0.35", color="#0d297b", fontcolor="#0d297b", fontsize="10.00", label="6.52%", labeldistance="0.50", penwidth="0.50"];
+	"caller_c:" [color="#0d2f7d", fontcolor="#ffffff", fontsize="10.00", label="caller_c\n7.72%\n(0.00%)"];
+	"caller_c:" -> "dispatch:" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.72%", labeldistance="0.50", penwidth="0.50"];
+	"caller_d:" [color="#0d2179", fontcolor="#ffffff", fontsize="10.00", label="caller_d\n4.61%\n(0.00%)"];
+	"caller_d:" -> "dispatch:" [arrowsize="0.35", color="#0d2179", fontcolor="#0d2179", fontsize="10.00", label="4.61%", labeldistance="0.50", penwidth="0.50"];
+	"dispatch:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatch\n100.00%\n(0.00%)"];
+	"dispatch:" -> "callee_a:" [arrowsize="0.90", color="#e3ac04", fontcolor="#e3ac04", fontsize="10.00", label="81.14%", labeldistance="3.25", penwidth="3.25"];
+	"dispatch:" -> "callee_b:" [arrowsize="0.54", color="#0c9981", fontcolor="#0c9981", fontsize="10.00", label="29.29%", labeldistance="1.17", penwidth="1.17"];
+	"dispatch:" -> "callee_c:" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.72%", labeldistance="0.50", penwidth="0.50"];
+	"dispatch:" -> "callee_d:" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.06%", labeldistance="0.80", penwidth="0.80"];
+	"main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	"main:" -> "caller_a:" [arrowsize="0.90", color="#e3ac04", fontcolor="#e3ac04", fontsize="10.00", label="81.14%", labeldistance="3.25", penwidth="3.25"];
+	"main:" -> "caller_b:" [arrowsize="0.35", color="#0d297b", fontcolor="#0d297b", fontsize="10.00", label="6.52%", labeldistance="0.50", penwidth="0.50"];
+	"main:" -> "caller_c:" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.72%", labeldistance="0.50", penwidth="0.50"];
+	"main:" -> "caller_d:" [arrowsize="0.35", color="#0d2179", fontcolor="#0d2179", fontsize="10.00", label="4.61%", labeldistance="0.50", penwidth="0.50"];
+	"visit:" [color="#add306", fontcolor="#ffffff", fontsize="10.00", label="visit\n70.41%\n(0.00%)"];
+	"visit:" -> "dispatch:" [arrowsize="0.84", color="#add306", fontcolor="#add306", fontsize="10.00", label="70.41%", labeldistance="2.82", penwidth="2.82"];
+}

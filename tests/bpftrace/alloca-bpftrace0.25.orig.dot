@@ -1,0 +1,26 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:" -> "main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main@@GLIBC_2.34:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:" -> "__libc_start_call_main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="_start\n100.00%\n(0.00%)"];
+	"_start:" -> "__libc_start_main@@GLIBC_2.34:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"even_a:" [color="#16b809", fontcolor="#ffffff", fontsize="10.00", label="even_a\n51.76%\n(0.00%)"];
+	"even_a:" -> "spin:" [arrowsize="0.72", color="#16b809", fontcolor="#16b809", fontsize="10.00", label="51.76%", labeldistance="2.07", penwidth="2.07"];
+	"even_b:" [color="#0c5486", fontcolor="#ffffff", fontsize="10.00", label="even_b\n14.70%\n(0.00%)"];
+	"even_b:" -> "spin:" [arrowsize="0.38", color="#0c5486", fontcolor="#0c5486", fontsize="10.00", label="14.70%", labeldistance="0.59", penwidth="0.59"];
+	"large:" [color="#0c5f88", fontcolor="#ffffff", fontsize="10.00", label="large\n16.62%\n(0.00%)"];
+	"large:" -> "spin:" [arrowsize="0.41", color="#0c5f88", fontcolor="#0c5f88", fontsize="10.00", label="16.62%", labeldistance="0.66", penwidth="0.66"];
+	"main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	"main:" -> "even_a:" [arrowsize="0.72", color="#16b809", fontcolor="#16b809", fontsize="10.00", label="51.76%", labeldistance="2.07", penwidth="2.07"];
+	"main:" -> "even_b:" [arrowsize="0.38", color="#0c5486", fontcolor="#0c5486", fontsize="10.00", label="14.70%", labeldistance="0.59", penwidth="0.59"];
+	"main:" -> "large:" [arrowsize="0.41", color="#0c5f88", fontcolor="#0c5f88", fontsize="10.00", label="16.62%", labeldistance="0.66", penwidth="0.66"];
+	"main:" -> "small:" [arrowsize="0.41", color="#0c6189", fontcolor="#0c6189", fontsize="10.00", label="16.92%", labeldistance="0.68", penwidth="0.68"];
+	"small:" [color="#0c6189", fontcolor="#ffffff", fontsize="10.00", label="small\n16.92%\n(0.00%)"];
+	"small:" -> "spin:" [arrowsize="0.41", color="#0c6189", fontcolor="#0c6189", fontsize="10.00", label="16.92%", labeldistance="0.68", penwidth="0.68"];
+	"spin:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="spin\n100.00%\n(100.00%)"];
+}

@@ -1,0 +1,162 @@
+
+
+@[
+        spin+34
+        even_a+9
+        main+106
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 1
+@[
+        spin+45
+        even_a+9
+        main+80
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 1
+@[
+        spin+39
+        even_b+9
+        main+119
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 44
+@[
+        spin+37
+        even_a+9
+        main+106
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 46
+@[
+        spin+39
+        even_a+9
+        main+93
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 46
+@[
+        spin+37
+        small+16
+        main+126
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 46
+@[
+        spin+42
+        even_b+9
+        main+119
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 47
+@[
+        spin+42
+        large+16
+        main+133
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 47
+@[
+        spin+42
+        small+16
+        main+126
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 49
+@[
+        spin+37
+        even_a+9
+        main+80
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 52
+@[
+        spin+39
+        even_a+9
+        main+80
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 54
+@[
+        spin+37
+        even_b+9
+        main+119
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 55
+@[
+        spin+42
+        even_a+9
+        main+80
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 56
+@[
+        spin+37
+        large+16
+        main+133
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 58
+@[
+        spin+39
+        large+16
+        main+133
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 60
+@[
+        spin+42
+        even_a+9
+        main+93
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 62
+@[
+        spin+42
+        even_a+9
+        main+106
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 65
+@[
+        spin+37
+        even_a+9
+        main+93
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 65
+@[
+        spin+39
+        even_a+9
+        main+106
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 66
+@[
+        spin+39
+        small+16
+        main+126
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 73

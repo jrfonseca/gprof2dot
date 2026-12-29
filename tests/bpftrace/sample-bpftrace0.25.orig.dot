@@ -1,0 +1,30 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"0x5e1bc2da5070:" [color="#0d1375", fontcolor="#ffffff", fontsize="10.00", label="0x5e1bc2da5070\n1.60%\n(1.60%)"];
+	"__libc_start_call_main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:" -> "main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main@@GLIBC_2.34:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:" -> "__libc_start_call_main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="_start\n100.00%\n(0.00%)"];
+	"_start:" -> "__libc_start_main@@GLIBC_2.34:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"fill:" [color="#0d1375", fontcolor="#ffffff", fontsize="10.00", label="fill\n1.50%\n(1.50%)"];
+	"main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	"main:" -> "ping:" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.50%", labeldistance="0.50", penwidth="0.50"];
+	"main:" -> "run:" [arrowsize="0.99", color="#fd1000", fontcolor="#fd1000", fontsize="10.00", label="98.50%", labeldistance="3.94", penwidth="3.94"];
+	"mix:" [color="#b6d406", fontcolor="#ffffff", fontsize="10.00", label="mix\n71.31%\n(71.31%)"];
+	"ping:" [color="#0c8f93", fontcolor="#ffffff", fontsize="10.00", label="ping\n24.37%\n(12.94%)"];
+	"ping:" -> "ping:" [arrowsize="0.35", color="#0d4281", fontcolor="#0d4281", fontsize="10.00", label="11.43%", labeldistance="0.50", penwidth="0.50"];
+	"ping:" -> "pong:" [arrowsize="0.46", color="#0c7d8f", fontcolor="#0c7d8f", fontsize="10.00", label="21.56%", labeldistance="0.86", penwidth="0.86"];
+	"pong:" [color="#0c8590", fontcolor="#ffffff", fontsize="10.00", label="pong\n22.77%\n(12.64%)"];
+	"pong:" -> "ping:" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="19.96%", labeldistance="0.80", penwidth="0.80"];
+	"pong:" -> "pong:" [arrowsize="0.35", color="#0d4281", fontcolor="#0d4281", fontsize="10.00", label="11.43%", labeldistance="0.50", penwidth="0.50"];
+	"run:" [color="#fd1000", fontcolor="#ffffff", fontsize="10.00", label="run\n98.50%\n(0.00%)"];
+	"run:" -> "0x5e1bc2da5070:" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.60%", labeldistance="0.50", penwidth="0.50"];
+	"run:" -> "fill:" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.50%", labeldistance="0.50", penwidth="0.50"];
+	"run:" -> "mix:" [arrowsize="0.84", color="#b6d406", fontcolor="#b6d406", fontsize="10.00", label="71.31%", labeldistance="2.85", penwidth="2.85"];
+	"run:" -> "ping:" [arrowsize="0.48", color="#0c8591", fontcolor="#0c8591", fontsize="10.00", label="22.87%", labeldistance="0.91", penwidth="0.91"];
+	"run:" -> "pong:" [arrowsize="0.35", color="#0d1274", fontcolor="#0d1274", fontsize="10.00", label="1.20%", labeldistance="0.50", penwidth="0.50"];
+}
