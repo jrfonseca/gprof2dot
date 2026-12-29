@@ -1,0 +1,29 @@
+Function Stack,CPU Time:Total,CPU Time:Effective Time:Total,CPU Time:Spin Time:Total,CPU Time:Overhead Time:Total,CPU Time:Self,CPU Time:Effective Time:Self,CPU Time:Spin Time:Self,CPU Time:Overhead Time:Self,Module,Function (Full),Source File,Start Address
+Total,100.000000,100.000000,,,0.0,0.0,0.0,0.0,[Unknown],[Unknown],[Unknown],[Unknown]
+ _start,100.000000,100.000000,,,0.0,0.0,0.0,0.0,sample,_start,[Unknown],0x10f0
+  __libc_start_main_impl,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_main_impl,libc-start.c,0x2a690
+   __libc_start_call_main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_call_main,libc_start_call_main.h,0x2a580
+    main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,sample,main,sample.c,0x10a0
+     run,100.000000,100.000000,,,0.0,0.0,0.0,0.0,sample,run,sample.c,0x1340
+      digest,62.134128,62.134128,,,0.020000,0.020000,0.0,0.0,sample,digest,sample.c,0x12e0
+       mix,61.648691,61.648691,,,2.539926,2.539926,0.0,0.0,libsample.so,mix,libsample.c,0x1100
+      ping,22.815661,22.815661,,,0.040001,0.040001,0.0,0.0,sample,ping,sample.c,0x1230
+       pong,21.844763,21.844763,,,0.049997,0.049997,0.0,0.0,sample,pong,sample.c,0x11e0
+        ping,20.631245,20.631245,,,0.089997,0.089997,0.0,0.0,sample,ping,sample.c,0x1230
+         pong,18.446847,18.446847,,,0.020000,0.020000,0.0,0.0,sample,pong,sample.c,0x11e0
+          ping,17.961410,17.961410,,,0.039999,0.039999,0.0,0.0,sample,ping,sample.c,0x1230
+           pong,16.990563,16.990563,,,0.049953,0.049953,0.0,0.0,sample,pong,sample.c,0x11e0
+            ping,15.778110,15.778110,,,0.079982,0.079982,0.0,0.0,sample,ping,sample.c,0x1230
+             pong,13.836795,13.836795,,,0.060000,0.060000,0.0,0.0,sample,pong,sample.c,0x11e0
+              ping,12.380480,12.380480,,,0.060009,0.060009,0.0,0.0,sample,ping,sample.c,0x1230
+               pong,10.923941,10.923941,,,0.050019,0.050019,0.0,0.0,sample,pong,sample.c,0x11e0
+                ping,9.709887,9.709887,,,0.059999,0.059999,0.0,0.0,sample,ping,sample.c,0x1230
+                 pong,8.253605,8.253605,,,0.070006,0.070006,0.0,0.0,sample,pong,sample.c,0x11e0
+                  ping,6.554439,6.554439,,,0.040046,0.040046,0.0,0.0,sample,ping,sample.c,0x1230
+                   pong,5.582452,5.582452,,,0.049998,0.049998,0.0,0.0,sample,pong,sample.c,0x11e0
+                    ping,4.368909,4.368909,,,0.079996,0.079996,0.0,0.0,sample,ping,sample.c,0x1230
+                     pong,2.427255,2.427255,,,0.060002,0.060002,0.0,0.0,sample,pong,sample.c,0x11e0
+                      ping,0.970895,0.970895,,,0.040001,0.040001,0.0,0.0,sample,ping,sample.c,0x1230
+      fill,13.107999,13.107999,,,0.099999,0.099999,0.0,0.0,sample,fill,sample.c,0x1270
+       mix,10.680846,10.680846,,,0.440051,0.440051,0.0,0.0,libsample.so,mix,libsample.c,0x1100
+      func@0x1070,1.942213,1.942213,,,0.080019,0.080019,0.0,0.0,sample,func@0x1070,[Unknown],0x1070

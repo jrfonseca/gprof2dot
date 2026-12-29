@@ -242,7 +242,12 @@ def get_totals(fmt, profile, tmp_path, *args):
 # Python's sampling profiler has its own versions of the programs.
 SAMPLED_PROGRAMS = [
     (fmt, program)
-    for fmt, large in [('perf', 'alloca'), ('bpftrace', 'alloca'), ('collapse', 'deep')]
+    for fmt, large in [
+        ('perf', 'alloca'),
+        ('bpftrace', 'alloca'),
+        ('axe', 'alloca'),
+        ('collapse', 'deep'),
+    ]
     for program in ('sample', 'dispatcher', large, 'starts')
 ]
 
@@ -253,7 +258,7 @@ def test_sampled_profiles(fmt, program):
     assert sampled_cases(program + '-*[0-9]', [fmt])
 
 
-ALL_SAMPLED = ('perf', 'bpftrace', 'collapse')
+ALL_SAMPLED = ('perf', 'bpftrace', 'axe', 'collapse')
 
 
 @pytest.mark.parametrize(
@@ -286,7 +291,8 @@ def test_incomplete_stacks(fmt, cut, tmp_path):
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
 @pytest.mark.parametrize(
     'fmt,profile',
-    sampled_cases('alloca-*[0-9]') + sampled_cases('deep-*', ['collapse']),
+    sampled_cases('alloca-*[0-9]', ('perf', 'bpftrace', 'axe'))
+    + sampled_cases('deep-*', ['collapse']),
 )
 def test_large_frames(fmt, profile, args, tmp_path):
     """Large stack frames don't matter when unwinding with frame pointers, nor do
@@ -319,7 +325,7 @@ def test_large_frames_dwarf(fmt, profile, tmp_path):
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
 @pytest.mark.parametrize(
     'fmt,profile',
-    sampled_cases('starts-*') + sampled_cases('starts-*[0-9]', ['collapse']),
+    sampled_cases('starts-*') + sampled_cases('starts-*[0-9]', ['axe', 'collapse']),
 )
 def test_starting_points(fmt, profile, args, tmp_path):
     """Functions that start a thread or a fiber, and are also called by main.
@@ -330,7 +336,8 @@ def test_starting_points(fmt, profile, args, tmp_path):
     totals = get_totals(fmt, profile, tmp_path, *args)
     assert totals['worker'] == pytest.approx(50, abs=8)
     assert totals['fiber'] == pytest.approx(50, abs=8)
-    main = 50 if profile.stem.endswith('-dwarf') else 75
+    # Frame pointers lead from the fiber to what started it.
+    main = 50 if fmt == 'axe' or profile.stem.endswith('-dwarf') else 75
     assert totals['main'] == pytest.approx(main, abs=8)
 
 
@@ -359,6 +366,9 @@ STACK_CASES = [
         'threads-short',
         {'main': 58, 'clone3': 75, 'worker': 42, 'helper': 42},
     ),
+    # VTune tells which call stacks are incomplete, so clone3 isn't one, even though
+    # it's called more often than in the example above.
+    ('axe', 'top-down', {'main': 70, '__clone3': 35, 'worker': 30, 'compare': 20}),
     # <GC> alone is from when the interpreter exits, not an incomplete stack.
     ('collapse', 'python-gc', {'work': 80, '_run_module_as_main': 80, '<GC>': 80}),
     ('collapse', 'python-tasks', {'Task': 90, 'Future': 20, 'load page: 1': 30}),

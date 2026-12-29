@@ -20,7 +20,7 @@
 Builds sample.c (plus the libsample.so shared library) and profiles it, and
 profiles its Python counterpart sample.py, writing the results into
 tests/<format>/sample-<tool><version>.<format>.  callgrind also profiles
-dispatcher.c.  perf and bpftrace also profile, writing into <program>-<tool><version>.<format>:
+dispatcher.c.  perf, bpftrace and VTune also profile, writing into <program>-<tool><version>.<format>:
 
 - dispatcher.c, writing the same samples twice: with whole call stacks, and with
   only the innermost frames (-cut);
@@ -34,7 +34,8 @@ following the asyncio tasks (-async).
 
 Tools that are not installed are skipped.  perf needs
 `sysctl kernel.perf_event_paranoid` to be 2 or less (some distributions default
-to more).  bpftrace needs root, so it only runs when asked for by name, through
+to more).  VTune needs that too, and `sysctl kernel.yama.ptrace_scope` to be 0.
+bpftrace needs root, so it only runs when asked for by name, through
 `sudo -n`, which needs a sudoers rule such as
 
     echo "$USER ALL=(root) NOPASSWD: $(command -v bpftrace)" > bpftrace.sudoers
@@ -103,6 +104,11 @@ SCALE_ALLOCA_BPFTRACE = 1000000
 ALLOCA_STACK_SIZE = 4096
 SCALE_STARTS_PERF = 40
 SCALE_STARTS_BPFTRACE = 20000
+# VTune samples every 10 ms, or every 1 ms in the hardware mode used for starts.
+SCALE_VTUNE = 20000
+SCALE_DISPATCHER_VTUNE = 80000
+SCALE_ALLOCA_VTUNE = 40000
+SCALE_STARTS_VTUNE = 100
 
 
 def log(msg):
@@ -243,6 +249,31 @@ class Generator:
                 stdout=subprocess.DEVNULL,
             )
             self.write('callgrind', 'callgrind' + version, out.read_text(), program)
+
+    def vtune(self):
+        version = first_version(output(['vtune', '--version']))
+        # The threads of starts are too short for the default mode.
+        hardware = ['-knob', 'sampling-mode=hw']
+        hardware += ['-knob', 'enable-stack-collection=true']
+        for program, scale, args in [
+            ('sample', SCALE_VTUNE, []),
+            ('dispatcher', SCALE_DISPATCHER_VTUNE, []),
+            ('alloca', SCALE_ALLOCA_VTUNE, []),
+            ('starts', SCALE_STARTS_VTUNE, hardware),
+        ]:
+            exe = self.build('sample') if program == 'sample' else None
+            exe = exe or self.build_single(program)
+            result = self.build_dir / ('vtune-' + program)
+            run(
+                ['vtune', '-collect', 'hotspots', '-quiet', *args]
+                + ['-result-dir', result, '--', exe, scale],
+                stdout=subprocess.DEVNULL,
+            )
+            text = output(
+                ['vtune', '-report', 'top-down', '-quiet', '-call-stack-mode', 'all']
+                + ['-format', 'csv', '-csv-delimiter', 'comma', '-result-dir', result]
+            )
+            self.write('axe', 'vtune' + version, text, program)
 
     def gprof(self):
         version = first_version(output(['gprof', '--version']))
@@ -415,6 +446,7 @@ TOOLS = {
     'perf': 'perf',
     'callgrind': 'valgrind',
     'gprof': 'gprof',
+    'vtune': 'vtune',
     'python': None,
     'bpftrace': 'bpftrace',
 }

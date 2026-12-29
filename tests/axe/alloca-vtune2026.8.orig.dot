@@ -1,0 +1,30 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:alloca" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:alloca" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="alloca\n_start\n100.00%\n(0.00%)"];
+	"_start:alloca" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"even:alloca" [color="#b4d406", fontcolor="#ffffff", fontsize="10.00", label="alloca\neven\n71.13%\n(0.00%)"];
+	"even:alloca" -> "spin:alloca" [arrowsize="0.84", color="#b4d406", fontcolor="#b4d406", fontsize="10.00", label="71.13%", labeldistance="2.85", penwidth="2.85"];
+	"even_a:alloca" [color="#22bb09", fontcolor="#ffffff", fontsize="10.00", label="alloca\neven_a\n53.57%\n(0.00%)"];
+	"even_a:alloca" -> "even:alloca" [arrowsize="0.73", color="#22bb09", fontcolor="#22bb09", fontsize="10.00", label="53.57%", labeldistance="2.14", penwidth="2.14"];
+	"even_b:alloca" [color="#0c648a", fontcolor="#ffffff", fontsize="10.00", label="alloca\neven_b\n17.56%\n(0.00%)"];
+	"even_b:alloca" -> "even:alloca" [arrowsize="0.42", color="#0c648a", fontcolor="#0c648a", fontsize="10.00", label="17.56%", labeldistance="0.70", penwidth="0.70"];
+	"large:alloca" [color="#0c5686", fontcolor="#ffffff", fontsize="10.00", label="alloca\nlarge\n15.18%\n(0.00%)"];
+	"large:alloca" -> "skew:alloca" [arrowsize="0.39", color="#0c5686", fontcolor="#0c5686", fontsize="10.00", label="15.18%", labeldistance="0.61", penwidth="0.61"];
+	"main:alloca" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="alloca\nmain\n100.00%\n(0.00%)"];
+	"main:alloca" -> "even_a:alloca" [arrowsize="0.73", color="#22bb09", fontcolor="#22bb09", fontsize="10.00", label="53.57%", labeldistance="2.14", penwidth="2.14"];
+	"main:alloca" -> "even_b:alloca" [arrowsize="0.42", color="#0c648a", fontcolor="#0c648a", fontsize="10.00", label="17.56%", labeldistance="0.70", penwidth="0.70"];
+	"main:alloca" -> "large:alloca" [arrowsize="0.39", color="#0c5686", fontcolor="#0c5686", fontsize="10.00", label="15.18%", labeldistance="0.61", penwidth="0.61"];
+	"main:alloca" -> "small:alloca" [arrowsize="0.37", color="#0d4e84", fontcolor="#0d4e84", fontsize="10.00", label="13.69%", labeldistance="0.55", penwidth="0.55"];
+	"skew:alloca" [color="#0c9983", fontcolor="#ffffff", fontsize="10.00", label="alloca\nskew\n28.87%\n(0.00%)"];
+	"skew:alloca" -> "spin:alloca" [arrowsize="0.54", color="#0c9983", fontcolor="#0c9983", fontsize="10.00", label="28.87%", labeldistance="1.15", penwidth="1.15"];
+	"small:alloca" [color="#0d4e84", fontcolor="#ffffff", fontsize="10.00", label="alloca\nsmall\n13.69%\n(0.00%)"];
+	"small:alloca" -> "skew:alloca" [arrowsize="0.37", color="#0d4e84", fontcolor="#0d4e84", fontsize="10.00", label="13.69%", labeldistance="0.55", penwidth="0.55"];
+	"spin:alloca" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="alloca\nspin\n100.00%\n(100.00%)"];
+}

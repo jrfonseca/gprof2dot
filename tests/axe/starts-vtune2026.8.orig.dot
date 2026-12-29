@@ -1,0 +1,34 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"[Outside any known module]:" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="[Outside any known module]\n0.97%\n(0.90%)"];
+	"[Outside any known module]:" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0f73", fontcolor="#0d0f73", fontsize="10.00", label="0.49%", labeldistance="0.50", penwidth="0.50"];
+	"__clone3:libc.so.6" [color="#0c9789", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__clone3\n27.40%\n(0.00%)"];
+	"__clone3:libc.so.6" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0e73", fontcolor="#0d0e73", fontsize="10.00", label="0.21%", labeldistance="0.50", penwidth="0.50"];
+	"__clone3:libc.so.6" -> "start_thread:libc.so.6" [arrowsize="0.52", color="#0c968a", fontcolor="#0c968a", fontsize="10.00", label="27.19%", labeldistance="1.09", penwidth="1.09"];
+	"__libc_start_call_main:libc.so.6" [color="#0aae2d", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n44.65%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:starts" [arrowsize="0.67", color="#0aae2d", fontcolor="#0aae2d", fontsize="10.00", label="44.65%", labeldistance="1.79", penwidth="1.79"];
+	"__libc_start_main_impl:libc.so.6" [color="#0aae2d", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n44.65%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="0.67", color="#0aae2d", fontcolor="#0aae2d", fontsize="10.00", label="44.65%", labeldistance="1.79", penwidth="1.79"];
+	"_start:starts" [color="#0aae2d", fontcolor="#ffffff", fontsize="10.00", label="starts\n_start\n44.65%\n(0.00%)"];
+	"_start:starts" -> "__libc_start_main_impl:libc.so.6" [arrowsize="0.67", color="#0aae2d", fontcolor="#0aae2d", fontsize="10.00", label="44.65%", labeldistance="1.79", penwidth="1.79"];
+	"fiber:starts" [color="#0fb709", fontcolor="#ffffff", fontsize="10.00", label="starts\nfiber\n50.83%\n(0.00%)"];
+	"fiber:starts" -> "step:starts" [arrowsize="0.71", color="#0fb709", fontcolor="#0fb709", fontsize="10.00", label="50.83%", labeldistance="2.03", penwidth="2.03"];
+	"main:starts" [color="#0aae2d", fontcolor="#ffffff", fontsize="10.00", label="starts\nmain\n44.65%\n(0.00%)"];
+	"main:starts" -> "turn:starts" [arrowsize="0.67", color="#0aae2d", fontcolor="#0aae2d", fontsize="10.00", label="44.65%", labeldistance="1.79", penwidth="1.79"];
+	"spin:starts" [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="starts\nspin\n99.24%\n(98.96%)"];
+	"spin:starts" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0e73", fontcolor="#0d0e73", fontsize="10.00", label="0.28%", labeldistance="0.50", penwidth="0.50"];
+	"start_thread:libc.so.6" [color="#0c968a", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\nstart_thread\n27.19%\n(0.00%)"];
+	"start_thread:libc.so.6" -> "worker:starts" [arrowsize="0.52", color="#0c968a", fontcolor="#0c968a", fontsize="10.00", label="27.19%", labeldistance="1.09", penwidth="1.09"];
+	"step:starts" [color="#ff0300", fontcolor="#ffffff", fontsize="10.00", label="starts\nstep\n99.72%\n(0.14%)"];
+	"step:starts" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0e73", fontcolor="#0d0e73", fontsize="10.00", label="0.42%", labeldistance="0.50", penwidth="0.50"];
+	"step:starts" -> "spin:starts" [arrowsize="1.00", color="#fe0900", fontcolor="#fe0900", fontsize="10.00", label="99.17%", labeldistance="3.97", penwidth="3.97"];
+	"step:starts" -> "step:starts" [arrowsize="1.00", color="#ff0300", fontcolor="#ff0300", fontsize="10.00", label="99.72%", labeldistance="3.99", penwidth="3.99"];
+	"turn:starts" [color="#0aae2d", fontcolor="#ffffff", fontsize="10.00", label="starts\nturn\n44.65%\n(0.00%)"];
+	"turn:starts" -> "fiber:starts" [arrowsize="0.48", color="#0c8490", fontcolor="#0c8490", fontsize="10.00", label="22.74%", labeldistance="0.91", penwidth="0.91"];
+	"turn:starts" -> "worker:starts" [arrowsize="0.47", color="#0c7e8f", fontcolor="#0c7e8f", fontsize="10.00", label="21.70%", labeldistance="0.87", penwidth="0.87"];
+	"worker:starts" [color="#0ab411", fontcolor="#ffffff", fontsize="10.00", label="starts\nworker\n48.89%\n(0.00%)"];
+	"worker:starts" -> "step:starts" [arrowsize="0.70", color="#0ab411", fontcolor="#0ab411", fontsize="10.00", label="48.89%", labeldistance="1.96", penwidth="1.96"];
+}

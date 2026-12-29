@@ -1,0 +1,29 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:sample" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:sample" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\n_start\n100.00%\n(0.00%)"];
+	"_start:sample" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"digest:sample" [color="#65c708", fontcolor="#ffffff", fontsize="10.00", label="sample\ndigest\n62.13%\n(0.49%)"];
+	"digest:sample" -> "mix:libsample.so" [arrowsize="0.79", color="#61c608", fontcolor="#61c608", fontsize="10.00", label="61.65%", labeldistance="2.47", penwidth="2.47"];
+	"fill:sample" [color="#0d4b84", fontcolor="#ffffff", fontsize="10.00", label="sample\nfill\n13.11%\n(2.43%)"];
+	"fill:sample" -> "mix:libsample.so" [arrowsize="0.35", color="#0d3e81", fontcolor="#0d3e81", fontsize="10.00", label="10.68%", labeldistance="0.50", penwidth="0.50"];
+	"func@0x1070:sample" [color="#0d1575", fontcolor="#ffffff", fontsize="10.00", label="sample\nfunc@0x1070\n1.94%\n(1.94%)"];
+	"main:sample" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\nmain\n100.00%\n(0.00%)"];
+	"main:sample" -> "run:sample" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"mix:libsample.so" [color="#bfd606", fontcolor="#ffffff", fontsize="10.00", label="libsample.so\nmix\n72.33%\n(72.33%)"];
+	"ping:sample" [color="#0c8591", fontcolor="#ffffff", fontsize="10.00", label="sample\nping\n22.82%\n(12.86%)"];
+	"ping:sample" -> "pong:sample" [arrowsize="0.47", color="#0c7f8f", fontcolor="#0c7f8f", fontsize="10.00", label="21.84%", labeldistance="0.87", penwidth="0.87"];
+	"pong:sample" [color="#0c7f8f", fontcolor="#ffffff", fontsize="10.00", label="sample\npong\n21.84%\n(9.95%)"];
+	"pong:sample" -> "ping:sample" [arrowsize="0.45", color="#0c778e", fontcolor="#0c778e", fontsize="10.00", label="20.63%", labeldistance="0.83", penwidth="0.83"];
+	"run:sample" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample\nrun\n100.00%\n(0.00%)"];
+	"run:sample" -> "digest:sample" [arrowsize="0.79", color="#65c708", fontcolor="#65c708", fontsize="10.00", label="62.13%", labeldistance="2.49", penwidth="2.49"];
+	"run:sample" -> "fill:sample" [arrowsize="0.36", color="#0d4b84", fontcolor="#0d4b84", fontsize="10.00", label="13.11%", labeldistance="0.52", penwidth="0.52"];
+	"run:sample" -> "func@0x1070:sample" [arrowsize="0.35", color="#0d1575", fontcolor="#0d1575", fontsize="10.00", label="1.94%", labeldistance="0.50", penwidth="0.50"];
+	"run:sample" -> "ping:sample" [arrowsize="0.48", color="#0c8591", fontcolor="#0c8591", fontsize="10.00", label="22.82%", labeldistance="0.91", penwidth="0.91"];
+}
