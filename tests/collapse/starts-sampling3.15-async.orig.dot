@@ -1,0 +1,24 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"<task>:Future" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="<task>\nFuture\n100.00%\n(0.00%)"];
+	"<task>:Future" -> "<task>:Task" [arrowsize="0.71", color="#0eb709", fontcolor="#0eb709", fontsize="10.00", label="50.62%", labeldistance="2.02", penwidth="2.02"];
+	"<task>:Future" -> "<task>:parent task" [arrowsize="0.70", color="#0ab50e", fontcolor="#0ab50e", fontsize="10.00", label="49.38%", labeldistance="1.98", penwidth="1.98"];
+	"<task>:Task" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="<task>\nTask\n100.00%\n(0.00%)"];
+	"<task>:Task" -> "starts.py:both" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"<task>:Task" -> "starts.py:fiber" [arrowsize="0.71", color="#0eb709", fontcolor="#0eb709", fontsize="10.00", label="50.62%", labeldistance="2.02", penwidth="2.02"];
+	"<task>:parent task" [color="#0ab50e", fontcolor="#ffffff", fontsize="10.00", label="<task>\nparent task\n49.38%\n(0.00%)"];
+	"<task>:parent task" -> "starts.py:parent" [arrowsize="0.70", color="#0ab50e", fontcolor="#0ab50e", fontsize="10.00", label="49.38%", labeldistance="1.98", penwidth="1.98"];
+	"starts.py:both" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts.py\nboth\n100.00%\n(0.00%)"];
+	"starts.py:both" -> "<task>:Future" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"starts.py:fiber" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts.py\nfiber\n100.00%\n(0.00%)"];
+	"starts.py:fiber" -> "starts.py:step" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"starts.py:parent" [color="#0ab50e", fontcolor="#ffffff", fontsize="10.00", label="starts.py\nparent\n49.38%\n(0.00%)"];
+	"starts.py:parent" -> "starts.py:fiber" [arrowsize="0.70", color="#0ab50e", fontcolor="#0ab50e", fontsize="10.00", label="49.38%", labeldistance="1.98", penwidth="1.98"];
+	"starts.py:spin" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts.py\nspin\n100.00%\n(100.00%)"];
+	"starts.py:step" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="starts.py\nstep\n100.00%\n(0.00%)"];
+	"starts.py:step" -> "starts.py:spin" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"starts.py:step" -> "starts.py:step" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+}

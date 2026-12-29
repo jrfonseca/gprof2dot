@@ -24,6 +24,4 @@ digraph {
 	"sample.py:run" -> "sample.py:digest" [arrowsize="0.61", color="#0ba45a", fontcolor="#0ba45a", fontsize="10.00", label="37.06%", labeldistance="1.48", penwidth="1.48"];
 	"sample.py:run" -> "sample.py:fill" [arrowsize="0.71", color="#0fb709", fontcolor="#0fb709", fontsize="10.00", label="50.76%", labeldistance="2.03", penwidth="2.03"];
 	"sample.py:run" -> "sample.py:ping" [arrowsize="0.35", color="#0d4682", fontcolor="#0d4682", fontsize="10.00", label="12.18%", labeldistance="0.50", penwidth="0.50"];
-	"tid:2007125" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="tid:2007125\n100.00%\n(0.00%)"];
-	"tid:2007125" -> "<frozen runpy>:_run_module_as_main" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
 }

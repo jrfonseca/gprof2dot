@@ -1,0 +1,32 @@
+tid:33;<task>:Task-21:0;starts.py:both:43;<task>:Future-0x7a868da777d0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 54
+tid:33;<task>:Task-1:0;starts.py:both:43;<task>:Future-0x7a868d8ae570:0;<task>:Task-2:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 53
+tid:33;<task>:Task-13:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:Task-14:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-13:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-1:0;starts.py:both:43;<task>:Future-0x7a868d8ae570:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-21:0;starts.py:both:43;<task>:Future-0x7a868da777d0:0;<task>:Task-22:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-29:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:Task-30:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-5:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:Task-6:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-5:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-9:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:Task-10:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 50
+tid:33;<task>:Task-17:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:Task-18:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 49
+tid:33;<task>:Task-25:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:Task-26:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 49
+tid:33;<task>:Task-9:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 49
+tid:33;<task>:Task-29:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 47
+tid:33;<task>:Task-25:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 46
+tid:33;<task>:Task-17:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:20 45
+tid:33;<task>:Task-17:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 9
+tid:33;<task>:Task-25:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 8
+tid:33;<task>:Task-13:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:Task-14:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 7
+tid:33;<task>:Task-5:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:Task-6:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 7
+tid:33;<task>:Task-13:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 6
+tid:33;<task>:Task-17:0;starts.py:both:43;<task>:Future-0x7a868cf7fd40:0;<task>:Task-18:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 6
+tid:33;<task>:Task-21:0;starts.py:both:43;<task>:Future-0x7a868da777d0:0;<task>:Task-22:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 6
+tid:33;<task>:Task-29:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 6
+tid:33;<task>:Task-1:0;starts.py:both:43;<task>:Future-0x7a868d8ae570:0;<task>:Task-2:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-1:0;starts.py:both:43;<task>:Future-0x7a868d8ae570:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-25:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:Task-26:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-29:0;starts.py:both:43;<task>:Future-0x7a868d0301c0:0;<task>:Task-30:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-9:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:Task-10:0;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-9:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 5
+tid:33;<task>:Task-21:0;starts.py:both:43;<task>:Future-0x7a868da777d0:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 3
+tid:33;<task>:Task-5:0;starts.py:both:43;<task>:Future-0x7a868da63e10:0;<task>:parent task:0;starts.py:parent:39;starts.py:fiber:35;starts.py:step:25;starts.py:step:25;starts.py:spin:19 3

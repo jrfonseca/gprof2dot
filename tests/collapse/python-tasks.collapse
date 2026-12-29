@@ -1,0 +1,4 @@
+tid:7;<task>:Task-1:0;app.py:main:5;<task>:Task-2:0;app.py:fetch:3 4
+tid:7;<task>:Task-1:0;app.py:main:5;<task>:Task-13 (2 parents):0;app.py:fetch:3 3
+tid:7;<task>:Task-1:0;app.py:main:5;<task>:Future-0x7f0123456789:0;<task>:load page: 1 (2 parents):0;app.py:fetch:3 2
+tid:7;<task>:load page: 1:0;app.py:fetch:4 1

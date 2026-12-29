@@ -1,0 +1,17 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"<task>:Future" [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="<task>\nFuture\n20.00%\n(0.00%)"];
+	"<task>:Future" -> "<task>:load page: 1" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	"<task>:Task" [color="#f06102", fontcolor="#ffffff", fontsize="10.00", label="<task>\nTask\n90.00%\n(0.00%)"];
+	"<task>:Task" -> "app.py:fetch" [arrowsize="0.84", color="#a9d207", fontcolor="#a9d207", fontsize="10.00", label="70.00%", labeldistance="2.80", penwidth="2.80"];
+	"<task>:Task" -> "app.py:main" [arrowsize="0.95", color="#f06102", fontcolor="#f06102", fontsize="10.00", label="90.00%", labeldistance="3.60", penwidth="3.60"];
+	"<task>:load page: 1" [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.00", label="<task>\nload page: 1\n30.00%\n(0.00%)"];
+	"<task>:load page: 1" -> "app.py:fetch" [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%", labeldistance="1.20", penwidth="1.20"];
+	"app.py:fetch" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="app.py\nfetch\n100.00%\n(100.00%)"];
+	"app.py:main" [color="#f06102", fontcolor="#ffffff", fontsize="10.00", label="app.py\nmain\n90.00%\n(0.00%)"];
+	"app.py:main" -> "<task>:Future" [arrowsize="0.45", color="#0c738d", fontcolor="#0c738d", fontsize="10.00", label="20.00%", labeldistance="0.80", penwidth="0.80"];
+	"app.py:main" -> "<task>:Task" [arrowsize="0.84", color="#a9d207", fontcolor="#a9d207", fontsize="10.00", label="70.00%", labeldistance="2.80", penwidth="2.80"];
+}
