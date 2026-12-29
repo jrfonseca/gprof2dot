@@ -1,0 +1,20 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#0ab60a", fontcolor="#ffffff", fontsize="10.00", label="main\n50.00%\n(0.00%)\n0×"];
+	0 -> 1 [arrowsize="0.70", color="#0ab411", fontcolor="#0ab411", fontsize="10.00", label="49.00%", labeldistance="1.96", penwidth="1.96"];
+	0 -> 3 [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="1.00%", labeldistance="0.50", penwidth="0.50"];
+	1 [color="#fd0a00", fontcolor="#ffffff", fontsize="10.00", label="worker\n99.00%\n(0.00%)\n0×"];
+	1 -> 2 [arrowsize="0.99", color="#fd0a00", fontcolor="#fd0a00", fontsize="10.00", label="99.00%", labeldistance="3.96", penwidth="3.96"];
+	2 [color="#fd0a00", fontcolor="#ffffff", fontsize="10.00", label="compute\n99.00%\n(49.00%)\n1×"];
+	2 -> 6 [arrowsize="0.71", color="#0ab60a", fontcolor="#0ab60a", fontsize="10.00", label="50.00%", labeldistance="2.00", penwidth="2.00"];
+	3 [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="pthread_create\n1.00%\n(0.00%)\n0×"];
+	3 -> 4 [arrowsize="0.35", color="#0d1174", fontcolor="#0d1174", fontsize="10.00", label="1.00%", labeldistance="0.50", penwidth="0.50"];
+	4 [color="#10b709", fontcolor="#ffffff", fontsize="10.00", label="clone3\n51.00%\n(1.00%)\n1×"];
+	4 -> 5 [arrowsize="0.71", color="#0ab60a", fontcolor="#0ab60a", fontsize="10.00", label="50.00%", labeldistance="2.00", penwidth="2.00"];
+	5 [color="#0ab60a", fontcolor="#ffffff", fontsize="10.00", label="start_thread\n50.00%\n(0.00%)\n0×"];
+	5 -> 1 [arrowsize="0.71", color="#0ab60a", fontcolor="#0ab60a", fontsize="10.00", label="50.00%", labeldistance="2.00", penwidth="2.00"];
+	6 [color="#0ab60a", fontcolor="#ffffff", fontsize="10.00", label="read\n50.00%\n(50.00%)\n2×"];
+}

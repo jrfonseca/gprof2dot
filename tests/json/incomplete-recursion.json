@@ -1,0 +1,26 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Nearly all call stacks are cut within a recursion, and none shows how it is entered after several frames of it, but main must be reached all the same."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "walk"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 1, 1, 0 ],
+      "cost": [ 0.5 ]
+    },
+    {
+      "callchain": [ 1, 1, 1, 1 ],
+      "cost": [ 1.5 ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "clone3 starts a thread, so its call stacks are whole, even though main also calls it to create the thread. The last one is cut, and must reach clone3 but not main."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "worker"
+    },
+    {
+      "name": "compute"
+    },
+    {
+      "name": "pthread_create"
+    },
+    {
+      "name": "clone3"
+    },
+    {
+      "name": "start_thread"
+    },
+    {
+      "name": "read"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 2, 1, 0 ],
+      "cost": [ 49 ]
+    },
+    {
+      "callchain": [ 4, 3, 0 ],
+      "cost": [ 1 ]
+    },
+    {
+      "callchain": [ 6, 2, 1, 5, 4 ],
+      "cost": [ 30 ]
+    },
+    {
+      "callchain": [ 6, 2, 1 ],
+      "cost": [ 20 ]
+    }
+  ]
+}

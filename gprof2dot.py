@@ -26,6 +26,7 @@ import codecs
 import collections
 import contextlib
 import fnmatch
+import functools
 import hashlib
 import io
 import itertools
@@ -191,6 +192,9 @@ defaultLabelNames = ['total-time-percentage', 'self-time-percentage']
 DEFAULT_TOTAL_METHOD = 'callstacks'
 totalMethod = DEFAULT_TOTAL_METHOD
 
+# Whether to leave incomplete backtraces as they are.
+rawStacks = False
+
 
 class Object:
     """Base class for all objects in profile which can store events."""
@@ -320,6 +324,7 @@ class Profile(Object):
         # Sampled backtraces: tuple of function ids, innermost first -> weight.
         # Empty for the formats that only have figures per function and call.
         self.stacks = {}
+        self.thread_stacks = {}
 
     def add_function(self, function):
         if function.id in self.functions:  # pragma: no cover
@@ -332,10 +337,15 @@ class Profile(Object):
     def add_cycle(self, cycle):
         self.cycles.append(cycle)
 
-    def add_stack(self, functions, weight):
-        """Add a sampled backtrace, given its functions, innermost first."""
+    def add_stack(self, functions, weight, thread=None):
+        """Add a sampled backtrace, given its functions, innermost first.
+
+        The thread is anything that identifies it, or None when unknown.
+        """
         stack = tuple(function.id for function in functions)
         self.stacks[stack] = self.stacks.get(stack, 0) + weight
+        stacks = self.thread_stacks.setdefault(thread, {})
+        stacks[stack] = stacks.get(stack, 0) + weight
 
     def derive_from_stacks(self):
         """Compute the calls, and all the figures, from the backtraces."""
@@ -349,11 +359,209 @@ class Profile(Object):
         self.ratio(TIME_RATIO, SAMPLES)
 
         if totalMethod == "callstacks":
+            if not rawStacks:
+                self._extend_stacks()
             self._total_from_stacks()
         elif totalMethod == "callratios":
             self._total_from_call_ratios()
         else:  # pragma: no cover
             assert False
+
+    # A function that starts a thread may be called as well, but not more often than
+    # this.  It matters when nothing tells the threads apart.
+    _MAX_CALLED_SHARE = 0.05
+    # Share of the samples which a function may miss among its calls, when choosing
+    # where a thread starts.
+    _ROOT_MARGIN = 0.001
+    # How many frames must match to tell the caller of an incomplete backtrace, at
+    # most.
+    _MAX_CONTEXT = 4
+    # Fewer frames are matched when less than this share of the samples does.
+    _MIN_CONTEXT_SHARE = 0.005
+    # Incomplete backtraces are split between callers in parts of this share of
+    # the samples, at most.
+    _MAX_PART_SHARE = 0.001
+    # Callers added to a backtrace before heading straight to the outermost
+    # function.
+    _MAX_EXTENSION = 256
+
+    def _extend_stacks(self):
+        """Add the missing callers to the incomplete backtraces.
+
+        Profilers may record only so many frames, or fail to unwind the stack.
+        Either way the outermost callers are missing, and would get less time
+        than they should.
+
+        All the backtraces of a thread should have the same outermost function, so
+        one is deemed incomplete when other backtraces of its thread show a caller
+        for its outermost function.  What other threads show doesn't matter:
+        clone() starts every thread, but is also called by whoever creates them.
+
+        Callers are added one at a time, sharing the weight in the same proportion
+        as in the backtraces, of any thread, with the same last few frames.  Those
+        include incomplete ones: the complete ones alone are biased towards short
+        backtraces.
+        """
+
+        stacks = {stack: weight for stack, weight in self.stacks.items() if weight > 0}
+
+        called = collections.defaultdict(dict)
+        for stack in stacks:
+            for callee_id, caller_id in itertools.pairwise(stack):
+                called[caller_id][callee_id] = True
+
+        thread_roots = self._find_roots()
+        all_roots = tuple(dict.fromkeys(itertools.chain(*thread_roots.values())))
+
+        # Find the next caller in the shortest way to one of the roots.
+        # Functions that don't lead there, as when the outermost function is
+        # recursive, are left out.
+        @functools.cache
+        def find_next_callers(roots):
+            next_caller = {root_id: None for root_id in roots}
+            queue = collections.deque(roots)
+            while queue:
+                caller_id = queue.popleft()
+                for callee_id in called[caller_id]:
+                    if callee_id not in next_caller:
+                        next_caller[callee_id] = caller_id
+                        queue.append(callee_id)
+            return next_caller
+
+        # The incomplete backtraces, together with the next callers, and the others.
+        incomplete = []
+        extended = collections.Counter()
+        for thread, thread_stacks in self.thread_stacks.items():
+            next_caller = find_next_callers(thread_roots[thread] or all_roots)
+            for stack, weight in thread_stacks.items():
+                if weight > 0 and next_caller.get(stack[-1]) is not None:
+                    incomplete.append((stack, weight, next_caller))
+                else:
+                    extended[stack] += weight
+        if not incomplete:
+            return
+
+        total = sum(stacks.values())
+        sys.stderr.write(
+            'note: %s of the samples have incomplete call stacks, which were extended using the others (use --raw-stacks to leave them as they are)\n'
+            % percentage(sum(weight for _, weight, _ in incomplete) / total)
+        )
+
+        # Weight of each caller, for every sequence of up to _MAX_CONTEXT frames.
+        contexts = collections.defaultdict(collections.Counter)
+        for stack, weight in stacks.items():
+            for pos in range(1, len(stack)):
+                for start in range(max(pos - self._MAX_CONTEXT, 0), pos):
+                    contexts[stack[start:pos]][stack[pos]] += weight
+        # None stands for the end, where threads start.  It matters when the
+        # function where they start is recursive.
+        for thread, thread_stacks in self.thread_stacks.items():
+            for stack, weight in thread_stacks.items():
+                if weight > 0 and stack[-1] in thread_roots[thread]:
+                    for start in range(
+                        max(len(stack) - self._MAX_CONTEXT, 0), len(stack)
+                    ):
+                        contexts[stack[start:]][None] += weight
+        context_totals = {
+            context: sum(weights.values()) for context, weights in contexts.items()
+        }
+        # Weight handed out so far to each caller.
+        given = collections.defaultdict(collections.Counter)
+        given_totals = collections.Counter()
+
+        def choose_caller(stack, weight):
+            frames = tuple(stack[-self._MAX_CONTEXT :])
+            for start in range(len(frames)):
+                context = frames[start:]
+                context_total = context_totals.get(context, 0)
+                # Two frames are enough, no matter how few samples match them.
+                min_total = self._MIN_CONTEXT_SHARE * total if len(context) > 2 else 0
+                if context_total > min_total:
+                    break
+            # Choose the caller that lags its share the most.  This gives the
+            # right proportions without resorting to random numbers.
+            given_totals[context] += weight
+            scale = given_totals[context] / context_total
+            weights = contexts[context]
+            context_given = given[context]
+            caller_id = max(
+                weights, key=lambda id: weights[id] * scale - context_given[id]
+            )
+            context_given[caller_id] += weight
+            return caller_id
+
+        max_len = max(self._MAX_EXTENSION, 2 * max(map(len, stacks)))
+
+        for stack, weight, next_caller in incomplete:
+            for part in self._split_weight(weight, self._MAX_PART_SHARE * total):
+                part_stack = list(stack)
+                while True:
+                    caller_id = next_caller[part_stack[-1]]
+                    if len(part_stack) < len(stack) + max_len:
+                        chosen_id = choose_caller(part_stack, part)
+                        # Don't leave the way to the roots.
+                        if chosen_id in next_caller:
+                            caller_id = chosen_id
+                    if caller_id is None:
+                        break
+                    part_stack.append(caller_id)
+                extended[tuple(part_stack)] += part
+        self.stacks = extended
+
+    def _find_roots(self):
+        """Find the functions where the threads start."""
+        outermost = collections.Counter()
+        called = collections.Counter()
+        candidates = {}
+        for thread, stacks in self.thread_stacks.items():
+            thread_called = set()
+            for stack, weight in stacks.items():
+                outermost[stack[-1]] += weight
+                # Recursive calls don't count.
+                callees = set(stack) - {stack[-1]}
+                thread_called |= callees
+                for function_id in callees:
+                    called[function_id] += weight
+            candidates[thread] = {stack[-1]: True for stack in stacks}
+            if thread is not None:
+                for function_id in thread_called:
+                    candidates[thread].pop(function_id, None)
+
+        total = sum(outermost.values())
+
+        # Functions rarely seen may be called too.
+        margin = self._ROOT_MARGIN * total
+
+        roots = {}
+        for thread, function_ids in candidates.items():
+            function_ids = [id for id in function_ids if outermost[id] > 0]
+            if thread is None:
+                # There may be several threads.
+                max_share = self._MAX_CALLED_SHARE
+            else:
+                # The samples of a thread may be too few to show that a function
+                # is called, so look at all threads to choose the best ones.  Don't
+                # rule out all of them, though: creating threads may take more
+                # samples than what they do.
+                max_share = min(
+                    [(called[id] + margin) / outermost[id] for id in function_ids],
+                    default=0,
+                )
+            roots[thread] = tuple(
+                id for id in function_ids if called[id] <= max_share * outermost[id]
+            )
+        return roots
+
+    @staticmethod
+    def _split_weight(weight, max_part):
+        """Split in parts no larger than max_part, or than 1 for integers, so
+        that sample counts stay whole."""
+        count = math.ceil(weight / max_part)
+        if isinstance(weight, int):
+            count = min(count, weight)
+            part, remainder = divmod(weight, count)
+            return [part + 1] * remainder + [part] * (count - remainder)
+        return [weight / count] * count
 
     def _total_from_stacks(self):
         """Count the backtraces where each function, and each call, appears.
@@ -1935,10 +2143,17 @@ class PerfParser(LineParser):
     def parse_event(self):
         line = self.consume()
         assert line
+        mo = self.header_re.search(line)
+        thread = mo.group('tid') if mo else None
 
         callchain = self.parse_callchain()
         if callchain:
-            self.profile.add_stack(callchain, 1)
+            self.profile.add_stack(callchain, 1, thread)
+
+    # <comm> [<pid>/]<tid> [[<cpu>]] [<time>:] [<period>] <event>:
+    header_re = re.compile(
+        r'\s(?:\d+/)?(?P<tid>\d+)\s+(?:\[\d+\]\s+)?(?:\d+\.\d+:\s+)?(?:\d+\s+)?\S+:(?:\s|$)'
+    )
 
     def parse_callchain(self):
         frames = []
@@ -2286,18 +2501,19 @@ class BpftraceParser(DtraceParser):
     It expects the maps that bpftrace prints on exit, keyed by ustack and/or
     kstack, as generated with
 
-        sudo bpftrace -e 'profile:hz:997 /pid == 12345/ { @[ustack] = count(); }' -o out.stacks
+        sudo bpftrace -e 'profile:hz:997 /pid == 12345/ { @[tid, ustack] = count(); }' -o out.stacks
 
     which look like
 
-        @[
+        @[12346,
             mix+29
             fill+52
             main+43
         ]: 123
 
     or, with ustack(perf), lines like "<address> <symbol>+<offset> (<module>)".
-    Other keys besides the stacks (e.g. @[comm, ustack]) are ignored, a kernel
+    Numbers among the keys are taken for the thread id.  Other keys besides the
+    stacks (e.g. @[comm, ustack]) are ignored, a kernel
     and user stack in the same key (@[kstack, ustack]) are joined, and maps
     that hold no stacks are skipped.
 
@@ -2320,7 +2536,18 @@ class BpftraceParser(DtraceParser):
     def parse_event(self):
         line = self.consume()
         if self.start_re.match(line) and not self.end_re.search(line):
-            DtraceParser.parse_event(self)
+            self.thread = None
+            self.parse_numbers(line)
+            callchain, count = self.parse_callchain()
+            if callchain:
+                self.profile.add_stack(callchain, count, self.thread)
+
+    number_re = re.compile(r'(?:\[|, )(\d+)(?=, |\])')
+
+    def parse_numbers(self, line):
+        """Add the numbers among the keys to the thread id."""
+        for number in self.number_re.findall(line):
+            self.thread = (self.thread or ()) + (number,)
 
     def parse_callchain(self):
         callchain = []
@@ -2328,9 +2555,12 @@ class BpftraceParser(DtraceParser):
             line = self.consume()
             mo = self.end_re.search(line)
             if mo:
+                # Keys after the stack, as in ", 1234]: 1"
+                self.parse_numbers(line)
                 return callchain, int(mo.group('count'))
             if not line[:1].isspace():
                 # Separator between keys, or another key, as in "comm, "
+                self.parse_numbers(line)
                 continue
             mo = self.perf_re.match(line)
             if mo:
@@ -3091,7 +3321,7 @@ def openInput(path):
 def main(argv=sys.argv[1:]):
     """Main program."""
 
-    global totalMethod, timeFormat, fullPath
+    global totalMethod, rawStacks, timeFormat, fullPath
 
     formatNames = list(formats.keys())
     formatNames.sort()
@@ -3142,6 +3372,13 @@ def main(argv=sys.argv[1:]):
         dest="totalMethod",
         default=DEFAULT_TOTAL_METHOD,
         help="method of calculating total time: callstacks counts the samples where a function is on the stack, callratios estimates it from the calls between pairs of functions (affects only the formats with sampled call stacks: perf, bpftrace, dtrace, collapse, json and sleepy) [default: %(default)s]",
+    )
+    argparser.add_argument(
+        '--raw-stacks',
+        action="store_true",
+        dest="raw_stacks",
+        default=False,
+        help="leave incomplete call stacks as they are, instead of adding the missing callers according to the other call stacks (affects only --total=callstacks)",
     )
     argparser.add_argument(
         '-c',
@@ -3318,6 +3555,7 @@ with '%%', a dump of all available information is performed for selected entries
     theme.skew = options.theme_skew
 
     totalMethod = options.totalMethod
+    rawStacks = options.raw_stacks
     timeFormat = options.time_format
     fullPath = options.full_path
 

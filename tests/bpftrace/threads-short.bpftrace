@@ -1,0 +1,24 @@
+Attached 1 probe
+
+@[
+        step+16
+        main+16
+        _start+16
+, 1001]: 6
+@[
+        clone3+16
+        pthread_create+16
+        main+16
+        _start+16
+, 1001]: 8
+@[
+        read+16
+        helper+16
+        worker+16
+        start_thread+16
+        clone3+16
+, 1002]: 4
+@[
+        write+16
+        helper+16
+, 1002]: 6

@@ -1,0 +1,36 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Unwinding fails past poll in system calls, so nothing shows a caller for both, but poll is called often enough otherwise."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "poll"
+    },
+    {
+      "name": "syscall"
+    },
+    {
+      "name": "work"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 1, 0 ],
+      "cost": [ 60 ]
+    },
+    {
+      "callchain": [ 2, 1 ],
+      "cost": [ 30 ]
+    },
+    {
+      "callchain": [ 3, 0 ],
+      "cost": [ 10 ]
+    }
+  ]
+}

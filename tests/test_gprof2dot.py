@@ -170,10 +170,12 @@ OPTION_CASES = sorted(
     [
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
         ('collapse', 'synapse', 'callratios', ['--total=callratios']),
+        ('collapse', 'synapse', 'raw-stacks', ['--raw-stacks']),
         ('dtrace', 'rust', 'callratios', ['--total=callratios']),
         ('json', 'cycle', 'callratios', ['--total=callratios']),
         ('json', 'cycle-shortcut', 'callratios', ['--total=callratios']),
         ('json', 'cycle-zero-calls', 'callratios', ['--total=callratios']),
+        ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
         ('perf', 'glxgears', 'callratios', ['--total=callratios']),
         ('perf', 'xwax', 'callratios', ['--total=callratios']),
         ('perf', 'glxgears', 'path', ['-p', 'libGL']),
@@ -208,6 +210,56 @@ def test_options(fmt, stem, name, args, tmp_path, force_refs):
     dot = tmp_path / ('%s.%s.dot' % (stem, name))
     run_gprof2dot('-f', fmt, '-o', dot, *args, profile)
     check_graph(dot, profile.with_name('%s.%s.orig.dot' % (stem, name)), force_refs)
+
+
+def read_totals(dot):
+    """Read the total time percentage of each function from a graph."""
+    node_re = re.compile(r'label="(?:.*\\n)?(?P<name>.+?)\\n(?P<total>[0-9.]+)%\\n\(')
+    return {
+        mo.group('name'): float(mo.group('total'))
+        for mo in node_re.finditer(dot.read_text(encoding='UTF-8'))
+    }
+
+
+def get_totals(fmt, profile, tmp_path, *args):
+    """Get the total time percentage of every function in a profile."""
+    dot = tmp_path / 'totals.dot'
+    run_gprof2dot('-f', fmt, '-n0', '-e0', '-o', dot, *args, profile)
+    return read_totals(dot)
+
+
+# Hand-written profiles, and their actual figures.
+STACK_CASES = [
+    # clone3 is called by main nearly as often as it starts the other thread, and
+    # helper is mostly the outermost function, so just the thread ids help.
+    ('perf', 'threads', {'main': 50, 'clone3': 70, 'worker': 50, 'helper': 50}),
+    ('bpftrace', 'threads', {'main': 50, 'clone3': 70, 'worker': 50, 'helper': 50}),
+    # Even more often, more than the samples of the other thread.  For bpftrace the
+    # thread id comes after the stack.
+    ('perf', 'threads-short', {'main': 58, 'clone3': 75, 'worker': 42, 'helper': 42}),
+    (
+        'bpftrace',
+        'threads-short',
+        {'main': 58, 'clone3': 75, 'worker': 42, 'helper': 42},
+    ),
+    ('json', 'thread-start', {'main': 50, 'clone3': 51, 'start_thread': 50}),
+    ('json', 'incomplete-recursion', {'main': 100, 'walk': 100}),
+    ('json', 'incomplete-syscall', {'main': 100, 'poll': 90, 'syscall': 30}),
+    (
+        'json',
+        'incomplete-recursive-root',
+        {'main': 50, 'loop': 50, 'poll': 50, 'parse': 100},
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,stem,totals', STACK_CASES, ids=['%s-%s' % c[:2] for c in STACK_CASES]
+)
+def test_extended_stacks(fmt, stem, totals, tmp_path):
+    profile = TESTS_DIR / fmt / (stem + '.' + fmt)
+    actual = get_totals(fmt, profile, tmp_path)
+    assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)
 
 
 # --compare option variants, checked against <dir>1.<name>.orig.dot.
