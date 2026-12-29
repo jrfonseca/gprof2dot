@@ -1,0 +1,39 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "The last call stack is cut, and is called both from main and from a recursive function that nothing else calls."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "parse"
+    },
+    {
+      "name": "lex"
+    },
+    {
+      "name": "loop"
+    },
+    {
+      "name": "poll"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 2, 1, 0 ],
+      "cost": [ 30 ]
+    },
+    {
+      "callchain": [ 2, 1, 3, 4, 3 ],
+      "cost": [ 30 ]
+    },
+    {
+      "callchain": [ 2, 1 ],
+      "cost": [ 40 ]
+    }
+  ]
+}

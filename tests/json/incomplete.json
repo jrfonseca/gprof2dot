@@ -1,0 +1,77 @@
+{
+  "version": 0,
+  "costs": [
+    {
+      "description": "Call stacks cut to 4 frames. parse is always called from load, and draw from render, but only through dispatch, so the last two frames are needed to tell the caller. The last stack is cut within a recursion, whose outermost function must be reached all the same."
+    }
+  ],
+  "functions": [
+    {
+      "name": "main"
+    },
+    {
+      "name": "load"
+    },
+    {
+      "name": "dispatch"
+    },
+    {
+      "name": "parse"
+    },
+    {
+      "name": "lex"
+    },
+    {
+      "name": "read"
+    },
+    {
+      "name": "render"
+    },
+    {
+      "name": "draw"
+    },
+    {
+      "name": "fill"
+    },
+    {
+      "name": "blend"
+    },
+    {
+      "name": "walk"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [ 3, 2, 1, 0 ],
+      "cost": [ 30 ]
+    },
+    {
+      "callchain": [ 4, 3, 2, 1 ],
+      "cost": [ 20 ]
+    },
+    {
+      "callchain": [ 5, 4, 3, 2 ],
+      "cost": [ 10 ]
+    },
+    {
+      "callchain": [ 7, 2, 6, 0 ],
+      "cost": [ 10 ]
+    },
+    {
+      "callchain": [ 8, 7, 2, 6 ],
+      "cost": [ 15 ]
+    },
+    {
+      "callchain": [ 9, 8, 7, 2 ],
+      "cost": [ 5 ]
+    },
+    {
+      "callchain": [ 10, 10, 10, 0 ],
+      "cost": [ 4 ]
+    },
+    {
+      "callchain": [ 10, 10, 10, 10 ],
+      "cost": [ 6 ]
+    }
+  ]
+}

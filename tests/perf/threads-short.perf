@@ -1,0 +1,130 @@
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.000000:     100000 cycles: 
+	            1010 step+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1001 100.001026:     100000 cycles: 
+	            1310 clone3+0x10 (/tmp/demo)
+	            1410 pthread_create+0x10 (/tmp/demo)
+	            1110 main+0x10 (/tmp/demo)
+	            1210 _start+0x10 (/tmp/demo)
+
+demo  1000/1002 100.002810:     100000 cycles: 
+	            1510 read+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+	            1710 worker+0x10 (/tmp/demo)
+	            1810 start_thread+0x10 (/tmp/demo)
+	            1310 clone3+0x10 (/tmp/demo)
+
+demo  1000/1002 100.002810:     100000 cycles: 
+	            1510 read+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+	            1710 worker+0x10 (/tmp/demo)
+	            1810 start_thread+0x10 (/tmp/demo)
+	            1310 clone3+0x10 (/tmp/demo)
+
+demo  1000/1002 100.002810:     100000 cycles: 
+	            1510 read+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+	            1710 worker+0x10 (/tmp/demo)
+	            1810 start_thread+0x10 (/tmp/demo)
+	            1310 clone3+0x10 (/tmp/demo)
+
+demo  1000/1002 100.002810:     100000 cycles: 
+	            1510 read+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+	            1710 worker+0x10 (/tmp/demo)
+	            1810 start_thread+0x10 (/tmp/demo)
+	            1310 clone3+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+
+demo  1000/1002 100.003862:     100000 cycles: 
+	            1910 write+0x10 (/tmp/demo)
+	            1610 helper+0x10 (/tmp/demo)
+

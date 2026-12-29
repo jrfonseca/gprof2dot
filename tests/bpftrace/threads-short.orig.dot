@@ -1,0 +1,25 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"_start:" [color="#46c108", fontcolor="#ffffff", fontsize="10.00", label="_start\n58.33%\n(0.00%)"];
+	"_start:" -> "main:" [arrowsize="0.76", color="#46c108", fontcolor="#46c108", fontsize="10.00", label="58.33%", labeldistance="2.33", penwidth="2.33"];
+	"clone3:" [color="#dada06", fontcolor="#ffffff", fontsize="10.00", label="clone3\n75.00%\n(33.33%)"];
+	"clone3:" -> "start_thread:" [arrowsize="0.65", color="#0baa40", fontcolor="#0baa40", fontsize="10.00", label="41.67%", labeldistance="1.67", penwidth="1.67"];
+	"helper:" [color="#0baa40", fontcolor="#ffffff", fontsize="10.00", label="helper\n41.67%\n(0.00%)"];
+	"helper:" -> "read:" [arrowsize="0.41", color="#0c5f88", fontcolor="#0c5f88", fontsize="10.00", label="16.67%", labeldistance="0.67", penwidth="0.67"];
+	"helper:" -> "write:" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="25.00%", labeldistance="1.00", penwidth="1.00"];
+	"main:" [color="#46c108", fontcolor="#ffffff", fontsize="10.00", label="main\n58.33%\n(0.00%)"];
+	"main:" -> "pthread_create:" [arrowsize="0.58", color="#0b9f6e", fontcolor="#0b9f6e", fontsize="10.00", label="33.33%", labeldistance="1.33", penwidth="1.33"];
+	"main:" -> "step:" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="25.00%", labeldistance="1.00", penwidth="1.00"];
+	"pthread_create:" [color="#0b9f6e", fontcolor="#ffffff", fontsize="10.00", label="pthread_create\n33.33%\n(0.00%)"];
+	"pthread_create:" -> "clone3:" [arrowsize="0.58", color="#0b9f6e", fontcolor="#0b9f6e", fontsize="10.00", label="33.33%", labeldistance="1.33", penwidth="1.33"];
+	"read:" [color="#0c5f88", fontcolor="#ffffff", fontsize="10.00", label="read\n16.67%\n(16.67%)"];
+	"start_thread:" [color="#0baa40", fontcolor="#ffffff", fontsize="10.00", label="start_thread\n41.67%\n(0.00%)"];
+	"start_thread:" -> "worker:" [arrowsize="0.65", color="#0baa40", fontcolor="#0baa40", fontsize="10.00", label="41.67%", labeldistance="1.67", penwidth="1.67"];
+	"step:" [color="#0c9393", fontcolor="#ffffff", fontsize="10.00", label="step\n25.00%\n(25.00%)"];
+	"worker:" [color="#0baa40", fontcolor="#ffffff", fontsize="10.00", label="worker\n41.67%\n(0.00%)"];
+	"worker:" -> "helper:" [arrowsize="0.65", color="#0baa40", fontcolor="#0baa40", fontsize="10.00", label="41.67%", labeldistance="1.67", penwidth="1.67"];
+	"write:" [color="#0c9393", fontcolor="#ffffff", fontsize="10.00", label="write\n25.00%\n(25.00%)"];
+}
