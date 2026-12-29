@@ -1,0 +1,9 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	2 [color="#0c5586", fontcolor="#ffffff", fontsize="10.00", label="dispatch\n15.00%\n(0.00%)\n0×"];
+	2 -> 5 [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="15.00%", labeldistance="0.60", penwidth="0.60"];
+	5 [color="#0c5586", fontcolor="#ffffff", fontsize="10.00", label="callee_b\n15.00%\n(15.00%)\n1×"];
+}

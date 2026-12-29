@@ -127,9 +127,11 @@ Options:
                         information is performed for selected entries,  after
                         removal of leading '%'.
   -z ROOT, --root=ROOT  prune call graph to show only descendants of specified
-                        root function
+                        root function; with sampled call stacks, count only
+                        the samples where it is on the stack
   -l LEAF, --leaf=LEAF  prune call graph to show only ancestors of specified
-                        leaf function
+                        leaf function; with sampled call stacks, count only
+                        the samples where it is on the stack
   --depth=DEPTH         prune call graph to show only descendants or ancestors
                         until specified depth
   --skew=THEME_SKEW     skew the colorization curve.  Values < 1.0 give more
@@ -350,6 +352,14 @@ or `--root` (`-z`) flags.
 By default `gprof2dot.py` generates a _partial_ call graph, excluding nodes and edges with little or no impact in the total computation time. If you want the full call graph then set a zero threshold for nodes and edges via the `-n` / `--node-thres`  and `-e` / `--edge-thres` options, as:
 
     gprof2dot.py -n0 -e0
+
+### Many functions go through a common dispatcher. How can I tell which one calls what?
+
+Functions are shown only once, so the graph doesn't tell which callers of a dispatcher lead to which callees. For profilers that sample whole call stacks, use the `-z` / `--root` option to count only the samples that go through one of the callers:
+
+    gprof2dot.py -f perf -z caller_a
+
+Or `-l` / `--leaf` for the samples that lead to one of the callees. The percentages are still relative to the whole profile. For the other profilers these options only remove nodes and edges, because the profile doesn't hold this information.
 
 ### The node labels are too wide. How can I narrow them?
 
