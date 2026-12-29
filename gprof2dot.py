@@ -25,6 +25,7 @@ import argparse
 import codecs
 import collections
 import contextlib
+import csv
 import fnmatch
 import functools
 import hashlib
@@ -332,11 +333,20 @@ class Profile(Object):
     def add_cycle(self, cycle):
         self.cycles.append(cycle)
 
-    def add_stack(self, functions, weight, thread=None):
+    # Take the place of the thread when the profiler tells whether backtraces are
+    # complete.
+    _COMPLETE = object()
+    _INCOMPLETE = object()
+
+    def add_stack(self, functions, weight, thread=None, complete=None):
         """Add a sampled backtrace, given its functions, innermost first.
 
-        The thread is anything that identifies it, or None when unknown.
+        The thread is anything that identifies it, or None when unknown.  It only
+        helps to find the incomplete backtraces, so it doesn't matter when the
+        profiler tells which ones are, through complete.
         """
+        if complete is not None:
+            thread = self._COMPLETE if complete else self._INCOMPLETE
         stack = tuple(function.id for function in functions)
         self.stacks[stack] = self.stacks.get(stack, 0) + weight
         stacks = self.thread_stacks.setdefault(thread, {})
@@ -426,6 +436,8 @@ class Profile(Object):
         extended = collections.Counter()
         for thread, thread_stacks in self.thread_stacks.items():
             next_caller = find_next_callers(thread_roots[thread] or all_roots)
+            if thread is self._COMPLETE:
+                next_caller = {}
             for stack, weight in thread_stacks.items():
                 if weight > 0 and next_caller.get(stack[-1]) is not None:
                     incomplete.append((stack, weight, next_caller))
@@ -516,7 +528,7 @@ class Profile(Object):
                 for function_id in callees:
                     called[function_id] += weight
             candidates[thread] = {stack[-1]: True for stack in stacks}
-            if thread is not None:
+            if thread not in (None, self._COMPLETE):
                 for function_id in thread_called:
                     candidates[thread].pop(function_id, None)
 
@@ -528,7 +540,11 @@ class Profile(Object):
         roots = {}
         for thread, function_ids in candidates.items():
             function_ids = [id for id in function_ids if outermost[id] > 0]
-            if thread is None:
+            if thread is self._COMPLETE:
+                max_share = math.inf
+            elif thread is self._INCOMPLETE:
+                function_ids = []
+            elif thread is None:
                 # There may be several threads.
                 max_share = self._MAX_CALLED_SHARE
             else:
@@ -1602,7 +1618,11 @@ class GprofParser(Parser):
 #       -knob enable-call-counts=true (no call counts, ever), or
 #       -show-as=samples (results are quoted in seconds regardless).
 class AXEParser(Parser):
-    "Parser for Intel VTune gprof-cc report output (`vtune -report gprof-cc`)."
+    """Parser for Intel VTune reports.
+
+    That's either the call stacks (`vtune -report top-down -format csv`), or just
+    the time of each function and its callers (`vtune -report gprof-cc`).
+    """
 
     def __init__(self, fp):
         Parser.__init__(self)
@@ -1780,11 +1800,10 @@ class AXEParser(Parser):
         else:
             self.parse_function_entry(lines)
 
-    def parse_cg(self):
-        """Parse the call graph."""
+    def parse_cg(self, line):
+        """Parse the call graph, given its first line."""
 
         # skip call graph header
-        line = self.readline()
         while self._cg_header_re.match(line):
             line = self.readline()
 
@@ -1799,11 +1818,69 @@ class AXEParser(Parser):
                 entry_lines.append(line)
             line = self.readline()
 
+    # Stands for the outermost callers, when they are missing.
+    _skipped_frames = '[Skipped stack frame(s)]'
+
+    def parse_top_down(self, header):
+        """Parse a tree of calls, where each line is indented by one more space
+        than its caller."""
+
+        profile = Profile()
+        columns = next(csv.reader([header]))
+        try:
+            time_column = columns.index('CPU Time:Self')
+        except ValueError:
+            sys.stderr.write('error: no "CPU Time:Self" column\n')
+            sys.exit(1)
+        module_column = columns.index('Module') if 'Module' in columns else None
+
+        # Outermost first
+        callers = []
+        for line in self.fp:
+            name = line.lstrip(' ')
+            # The first level is the total
+            depth = len(line) - len(name) - 1
+            fields = next(csv.reader([name]), None)
+            if not fields or depth < 0:
+                continue
+            name = fields[0]
+            module = fields[module_column] if module_column is not None else ''
+            if module == '[Unknown]':
+                module = ''
+
+            function_id = name + ':' + module
+            function = profile.functions.get(function_id)
+            if function is None:
+                function = Function(function_id, name)
+                function.module = module or None
+                if name != self._skipped_frames:
+                    profile.add_function(function)
+
+            del callers[depth:]
+            callers.append(function)
+            time = float(fields[time_column] or 0)
+            if time > 0:
+                complete = callers[0].name != self._skipped_frames
+                stack = callers if complete else callers[1:]
+                if stack:
+                    profile.add_stack(stack[::-1], time, complete=complete)
+
+        if not profile.stacks:
+            sys.stderr.write('warning: the report has no CPU time\n')
+
+        profile.derive_from_stacks()
+        return profile
+
     def parse(self):
+        # Reports from Windows may start with a byte order mark
+        header = self.fp.readline().lstrip('\ufeff')
+        if header.startswith('Function Stack,'):
+            return self.parse_top_down(header)
+
         sys.stderr.write(
             'warning: for axe format, edge weights are unreliable estimates derived from function total times.\n'
         )
-        self.parse_cg()
+        self.parse_cg(header.rstrip('\r\n'))
 
         profile = Profile()
         profile[TIME] = 0.0
@@ -3485,7 +3562,7 @@ def main(argv=sys.argv[1:]):
         action="store_true",
         dest="raw_stacks",
         default=False,
-        help="leave incomplete call stacks as they are, instead of adding the missing callers according to the other call stacks (affects only the formats with sampled call stacks: perf, bpftrace, dtrace, collapse, json and sleepy)",
+        help="leave incomplete call stacks as they are, instead of adding the missing callers according to the other call stacks (affects only the formats with sampled call stacks: axe, perf, bpftrace, dtrace, collapse, json and sleepy)",
     )
     argparser.add_argument(
         '-c',

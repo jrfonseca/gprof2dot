@@ -1,0 +1,33 @@
+Function Stack,CPU Time:Total,CPU Time:Effective Time:Total,CPU Time:Spin Time:Total,CPU Time:Overhead Time:Total,CPU Time:Self,CPU Time:Effective Time:Self,CPU Time:Spin Time:Self,CPU Time:Overhead Time:Self,Module,Function (Full),Source File,Start Address
+Total,100.000000,100.000000,,,0.0,0.0,0.0,0.0,[Unknown],[Unknown],[Unknown],[Unknown]
+ _start,100.000000,100.000000,,,0.0,0.0,0.0,0.0,dispatcher,_start,[Unknown],0x1100
+  __libc_start_main_impl,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_main_impl,libc-start.c,0x2a690
+   __libc_start_call_main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_call_main,libc_start_call_main.h,0x2a580
+    main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,dispatcher,main,dispatcher.c,0x1080
+     caller_a,81.730261,81.730261,,,0.0,0.0,0.0,0.0,dispatcher,caller_a,dispatcher.c,0x1310
+      dispatch,81.730261,81.730261,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+       callee_a,81.730261,81.730261,,,0.489991,0.489991,0.0,0.0,dispatcher,callee_a,dispatcher.c,0x1370
+        visit,66.025418,66.025418,,,0.0,0.0,0.0,0.0,dispatcher,visit,dispatcher.c,0x1330
+         dispatch,66.025418,66.025418,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+          callee_a,50.640367,50.640367,,,0.279991,0.279991,0.0,0.0,dispatcher,callee_a,dispatcher.c,0x1370
+           visit,41.666286,41.666286,,,0.0,0.0,0.0,0.0,dispatcher,visit,dispatcher.c,0x1330
+            dispatch,41.666286,41.666286,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+             callee_a,30.127998,30.127998,,,0.280009,0.280009,0.0,0.0,dispatcher,callee_a,dispatcher.c,0x1370
+              visit,21.153357,21.153357,,,0.0,0.0,0.0,0.0,dispatcher,visit,dispatcher.c,0x1330
+               dispatch,21.153357,21.153357,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+                callee_a,8.974498,8.974498,,,0.280004,0.280004,0.0,0.0,dispatcher,callee_a,dispatcher.c,0x1370
+                callee_b,8.012130,8.012130,,,0.249978,0.249978,0.0,0.0,dispatcher,callee_b,dispatcher.c,0x1200
+                callee_d,4.166729,4.166729,,,0.130002,0.130002,0.0,0.0,dispatcher,callee_d,dispatcher.c,0x1280
+             callee_b,6.730833,6.730833,,,0.210002,0.210002,0.0,0.0,dispatcher,callee_b,dispatcher.c,0x1200
+             callee_d,4.807455,4.807455,,,0.149993,0.149993,0.0,0.0,dispatcher,callee_d,dispatcher.c,0x1280
+          callee_b,10.256408,10.256408,,,0.320000,0.320000,0.0,0.0,dispatcher,callee_b,dispatcher.c,0x1200
+          callee_d,5.128643,5.128643,,,0.160014,0.160014,0.0,0.0,dispatcher,callee_d,dispatcher.c,0x1280
+     caller_b,7.691492,7.691492,,,0.0,0.0,0.0,0.0,dispatcher,caller_b,dispatcher.c,0x13a0
+      dispatch,7.691492,7.691492,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+       callee_b,7.691492,7.691492,,,0.239975,0.239975,0.0,0.0,dispatcher,callee_b,dispatcher.c,0x1200
+     caller_d,5.770043,5.770043,,,0.0,0.0,0.0,0.0,dispatcher,caller_d,dispatcher.c,0x13e0
+      dispatch,5.770043,5.770043,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+       callee_d,5.770043,5.770043,,,0.180025,0.180025,0.0,0.0,dispatcher,callee_d,dispatcher.c,0x1280
+     caller_c,4.808204,4.808204,,,0.0,0.0,0.0,0.0,dispatcher,caller_c,dispatcher.c,0x13c0
+      dispatch,4.808204,4.808204,,,0.0,0.0,0.0,0.0,dispatcher,dispatch,dispatcher.c,0x12c0
+       callee_c,4.808204,4.808204,,,0.150016,0.150016,0.0,0.0,dispatcher,callee_c,dispatcher.c,0x1240

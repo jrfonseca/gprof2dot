@@ -97,8 +97,8 @@ Options:
   --raw-stacks          leave incomplete call stacks as they are, instead of
                         adding the missing callers according to the other call
                         stacks (affects only the formats with sampled call
-                        stacks: perf, bpftrace, dtrace, collapse, json and
-                        sleepy)
+                        stacks: axe, perf, bpftrace, dtrace, collapse, json
+                        and sleepy)
   -c THEME, --colormap=THEME
                         color map: bw, color, gray, pink or print [default:
                         color]
@@ -169,8 +169,17 @@ Options:
 
   * Visualize profile data as:
 
-        vtune -report gprof-cc -result-dir output -format text -report-output output.txt
-        gprof2dot.py -f axe output.txt | dot -Tpng -o output.png
+        vtune -report top-down -call-stack-mode all -format csv -csv-delimiter comma -result-dir output -report-output output.csv
+        gprof2dot.py -f axe output.csv | dot -Tpng -o output.png
+
+  The default collection mode misses the threads that run for less than 10 ms.  For
+  these, and for short programs, add `-knob sampling-mode=hw -knob enable-stack-collection=true`
+  to `vtune -collect hotspots`.
+
+  VTune leaves call stacks deeper than about 1000 functions out of this report.
+
+  Output of `vtune -report gprof-cc` is accepted too, but it has no call stacks,
+  so prefer the above.
 
   Older releases (VTune Amplifier XE) name the command `amplxe-cl` instead of `vtune`.
 
@@ -320,7 +329,7 @@ Where:
   * _total time %_ is the percentage of the running time transferred from the children to this parent (if available);
   * _calls_ is the number of calls the parent function called the children.
 
-For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions.
+For profilers that sample whole call stacks (perf, bpftrace, dtrace, collapse, json and sleepy formats, and axe with VTune's `top-down` report), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions.
 
 Profilers don't always record whole call stacks: they may stop after some number of frames, or fail to find a caller. All call stacks of a thread should start at the same function, so when the outermost function of a call stack is called by another one in other samples of the same thread, _gprof2dot_ deems the call stack incomplete, and adds the missing callers in the same proportion as in the samples with the same last few frames. It prints how many samples were affected. This is only an estimate, so prefer recording deeper call stacks when there are many. `--raw-stacks` shows the call stacks as recorded instead. A caller missing from the middle of a call stack can't be detected.
 
@@ -336,7 +345,7 @@ The other profilers only have figures for each function and each call. That's en
 
   * **callgrind** measures the cost of every call, so _gprof2dot_ looks for call stacks that add up to the same costs. The _total time %_ inside cycles is an estimate, but usually a close one.
   * **gprof** only counts the calls, so _gprof2dot_ assumes, like gprof itself, that every call to a function takes the same time. This can be far off, with or without cycles, when the time depends on the caller.
-  * **pstats** and **axe** report the _total time %_ of every function.
+  * **pstats**, and **axe** with VTune's `gprof-cc` report, have the _total time %_ of every function.
 
 The color of the nodes and edges varies according to the _total time %_ value. In the default _temperature-like_ color-map, functions where most time is spent (hot-spots) are marked as saturated red, and functions where little time is spent are marked as dark blue. Note that functions where negligible or no time is spent do not appear in the graph by default.
 

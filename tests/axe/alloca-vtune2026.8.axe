@@ -1,0 +1,18 @@
+Function Stack,CPU Time:Total,CPU Time:Effective Time:Total,CPU Time:Spin Time:Total,CPU Time:Overhead Time:Total,CPU Time:Self,CPU Time:Effective Time:Self,CPU Time:Spin Time:Self,CPU Time:Overhead Time:Self,Module,Function (Full),Source File,Start Address
+Total,100.000000,100.000000,,,0.0,0.0,0.0,0.0,[Unknown],[Unknown],[Unknown],[Unknown]
+ _start,100.000000,100.000000,,,0.0,0.0,0.0,0.0,alloca,_start,[Unknown],0x1170
+  __libc_start_main_impl,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_main_impl,libc-start.c,0x2a690
+   __libc_start_call_main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,libc.so.6,__libc_start_call_main,libc_start_call_main.h,0x2a580
+    main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,alloca,main,alloca.c,0x10a0
+     even_a,53.571907,53.571907,,,0.0,0.0,0.0,0.0,alloca,even_a,alloca.c,0x1330
+      even,53.571907,53.571907,,,0.0,0.0,0.0,0.0,alloca,even,alloca.c,0x12a0
+       spin,53.571907,53.571907,,,1.800016,1.800016,0.0,0.0,alloca,spin,alloca.c,0x1260
+     even_b,17.560033,17.560033,,,0.0,0.0,0.0,0.0,alloca,even_b,alloca.c,0x1340
+      even,17.560033,17.560033,,,0.0,0.0,0.0,0.0,alloca,even,alloca.c,0x12a0
+       spin,17.560033,17.560033,,,0.590017,0.590017,0.0,0.0,alloca,spin,alloca.c,0x1260
+     large,15.177074,15.177074,,,0.0,0.0,0.0,0.0,alloca,large,alloca.c,0x1400
+      skew,15.177074,15.177074,,,0.0,0.0,0.0,0.0,alloca,skew,alloca.c,0x1350
+       spin,15.177074,15.177074,,,0.509950,0.509950,0.0,0.0,alloca,spin,alloca.c,0x1260
+     small,13.690986,13.690986,,,0.0,0.0,0.0,0.0,alloca,small,alloca.c,0x13e0
+      skew,13.690986,13.690986,,,0.0,0.0,0.0,0.0,alloca,skew,alloca.c,0x1350
+       spin,13.690986,13.690986,,,0.460017,0.460017,0.0,0.0,alloca,spin,alloca.c,0x1260

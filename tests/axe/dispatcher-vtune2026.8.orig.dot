@@ -1,0 +1,37 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:dispatcher" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:dispatcher" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\n_start\n100.00%\n(0.00%)"];
+	"_start:dispatcher" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"callee_a:dispatcher" [color="#e3a704", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncallee_a\n81.73%\n(42.63%)"];
+	"callee_a:dispatcher" -> "visit:dispatcher" [arrowsize="0.81", color="#86cc07", fontcolor="#86cc07", fontsize="10.00", label="66.03%", labeldistance="2.64", penwidth="2.64"];
+	"callee_b:dispatcher" [color="#0b9e71", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncallee_b\n32.69%\n(32.69%)"];
+	"callee_c:dispatcher" [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncallee_c\n4.81%\n(4.81%)"];
+	"callee_d:dispatcher" [color="#0c728d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncallee_d\n19.87%\n(19.87%)"];
+	"caller_a:dispatcher" [color="#e3a704", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncaller_a\n81.73%\n(0.00%)"];
+	"caller_a:dispatcher" -> "dispatch:dispatcher" [arrowsize="0.90", color="#e3a704", fontcolor="#e3a704", fontsize="10.00", label="81.73%", labeldistance="3.27", penwidth="3.27"];
+	"caller_b:dispatcher" [color="#0d2f7d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncaller_b\n7.69%\n(0.00%)"];
+	"caller_b:dispatcher" -> "dispatch:dispatcher" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.69%", labeldistance="0.50", penwidth="0.50"];
+	"caller_c:dispatcher" [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncaller_c\n4.81%\n(0.00%)"];
+	"caller_c:dispatcher" -> "dispatch:dispatcher" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="4.81%", labeldistance="0.50", penwidth="0.50"];
+	"caller_d:dispatcher" [color="#0d267a", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ncaller_d\n5.77%\n(0.00%)"];
+	"caller_d:dispatcher" -> "dispatch:dispatcher" [arrowsize="0.35", color="#0d267a", fontcolor="#0d267a", fontsize="10.00", label="5.77%", labeldistance="0.50", penwidth="0.50"];
+	"dispatch:dispatcher" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\ndispatch\n100.00%\n(0.00%)"];
+	"dispatch:dispatcher" -> "callee_a:dispatcher" [arrowsize="0.90", color="#e3a704", fontcolor="#e3a704", fontsize="10.00", label="81.73%", labeldistance="3.27", penwidth="3.27"];
+	"dispatch:dispatcher" -> "callee_b:dispatcher" [arrowsize="0.57", color="#0b9e71", fontcolor="#0b9e71", fontsize="10.00", label="32.69%", labeldistance="1.31", penwidth="1.31"];
+	"dispatch:dispatcher" -> "callee_c:dispatcher" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="4.81%", labeldistance="0.50", penwidth="0.50"];
+	"dispatch:dispatcher" -> "callee_d:dispatcher" [arrowsize="0.45", color="#0c728d", fontcolor="#0c728d", fontsize="10.00", label="19.87%", labeldistance="0.79", penwidth="0.79"];
+	"main:dispatcher" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\nmain\n100.00%\n(0.00%)"];
+	"main:dispatcher" -> "caller_a:dispatcher" [arrowsize="0.90", color="#e3a704", fontcolor="#e3a704", fontsize="10.00", label="81.73%", labeldistance="3.27", penwidth="3.27"];
+	"main:dispatcher" -> "caller_b:dispatcher" [arrowsize="0.35", color="#0d2f7d", fontcolor="#0d2f7d", fontsize="10.00", label="7.69%", labeldistance="0.50", penwidth="0.50"];
+	"main:dispatcher" -> "caller_c:dispatcher" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="4.81%", labeldistance="0.50", penwidth="0.50"];
+	"main:dispatcher" -> "caller_d:dispatcher" [arrowsize="0.35", color="#0d267a", fontcolor="#0d267a", fontsize="10.00", label="5.77%", labeldistance="0.50", penwidth="0.50"];
+	"visit:dispatcher" [color="#86cc07", fontcolor="#ffffff", fontsize="10.00", label="dispatcher\nvisit\n66.03%\n(0.00%)"];
+	"visit:dispatcher" -> "dispatch:dispatcher" [arrowsize="0.81", color="#86cc07", fontcolor="#86cc07", fontsize="10.00", label="66.03%", labeldistance="2.64", penwidth="2.64"];
+}

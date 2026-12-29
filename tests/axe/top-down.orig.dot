@@ -1,0 +1,24 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"Map<int, char>::find:demo" [color="#2dbd09", fontcolor="#ffffff", fontsize="10.00", label="demo\nMap<int, char>::find\n55.00%\n(40.00%)"];
+	"Map<int, char>::find:demo" -> "compare:demo" [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="15.00%", labeldistance="0.60", penwidth="0.60"];
+	"__clone3:libc.so.6" [color="#0ba165", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__clone3\n35.00%\n(5.00%)"];
+	"__clone3:libc.so.6" -> "start_thread:libc.so.6" [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%", labeldistance="1.20", penwidth="1.20"];
+	"_start:demo" [color="#a9d207", fontcolor="#ffffff", fontsize="10.00", label="demo\n_start\n70.00%\n(0.00%)"];
+	"_start:demo" -> "main:demo" [arrowsize="0.84", color="#a9d207", fontcolor="#a9d207", fontsize="10.00", label="70.00%", labeldistance="2.80", penwidth="2.80"];
+	"compare:demo" [color="#0c738d", fontcolor="#ffffff", fontsize="10.00", label="demo\ncompare\n20.00%\n(20.00%)"];
+	"main:demo" [color="#a9d207", fontcolor="#ffffff", fontsize="10.00", label="demo\nmain\n70.00%\n(0.00%)"];
+	"main:demo" -> "Map<int, char>::find:demo" [arrowsize="0.74", color="#2dbd09", fontcolor="#2dbd09", fontsize="10.00", label="55.00%", labeldistance="2.20", penwidth="2.20"];
+	"main:demo" -> "operator\",\":demo" [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.00%", labeldistance="0.50", penwidth="0.50"];
+	"main:demo" -> "pthread_create:libc.so.6" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+	"operator\",\":demo" [color="#0d3b80", fontcolor="#ffffff", fontsize="10.00", label="demo\noperator\",\"\n10.00%\n(10.00%)"];
+	"pthread_create:libc.so.6" [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\npthread_create\n5.00%\n(0.00%)"];
+	"pthread_create:libc.so.6" -> "__clone3:libc.so.6" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+	"start_thread:libc.so.6" [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\nstart_thread\n30.00%\n(0.00%)"];
+	"start_thread:libc.so.6" -> "worker:demo" [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%", labeldistance="1.20", penwidth="1.20"];
+	"worker:demo" [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.00", label="demo\nworker\n30.00%\n(25.00%)"];
+	"worker:demo" -> "compare:demo" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="5.00%", labeldistance="0.50", penwidth="0.50"];
+}
