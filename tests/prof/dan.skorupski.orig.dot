@@ -3,6 +3,8 @@ digraph {
 	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
 	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
 	edge [fontname=Arial];
+	2 [color="#e1b405", fontcolor="#ffffff", fontsize="10.00", label="main\n80.14%\n(0.00%)\n15×"];
+	2 -> 3 [arrowsize="0.89", color="#e1b605", fontcolor="#e1b605", fontsize="10.00", label="79.85%\n5179×", labeldistance="3.19", penwidth="3.19"];
 	3 [color="#e1b605", fontcolor="#ffffff", fontsize="10.00", label="S9xMainLoop\n79.85%\n(3.13%)\n5179×"];
 	3 -> 4 [arrowsize="0.72", color="#15b809", fontcolor="#15b809", fontsize="10.00", label="51.71%\n8552720×", labeldistance="2.07", penwidth="2.07"];
 	3 -> 23 [arrowsize="0.35", color="#0d247a", fontcolor="#0d247a", fontsize="10.00", label="5.29%\n56527119×", labeldistance="0.50", penwidth="0.50"];

@@ -410,6 +410,8 @@ CYCLE_CASES = [
         'deep-recursion-callers',
         {'main': 100, 'x': 60, 'y': 30, 'z': 10, 'a': 100, 'b': 100, 'leaf': 33},
     ),
+    # gprof itself gives 79.6% to main, which is in a cycle that nothing else calls.
+    ('prof', 'dan.skorupski', {'main': 80, 'S9xMainLoop': 80}),
 ]
 
 
