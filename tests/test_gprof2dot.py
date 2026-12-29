@@ -169,19 +169,8 @@ def test_compare(fmt, case_dir, tmp_path, force_refs):
 OPTION_CASES = sorted(
     [
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
-        ('collapse', 'synapse', 'callratios', ['--total=callratios']),
         ('collapse', 'synapse', 'raw-stacks', ['--raw-stacks']),
-        ('dtrace', 'rust', 'callratios', ['--total=callratios']),
-        ('json', 'cycle', 'callratios', ['--total=callratios']),
-        ('json', 'cycle-shortcut', 'callratios', ['--total=callratios']),
-        ('json', 'cycle-zero-calls', 'callratios', ['--total=callratios']),
         ('json', 'dispatcher', 'root', ['-z', 'caller_a']),
-        (
-            'json',
-            'dispatcher',
-            'root-callratios',
-            ['-z', 'caller_a', '--total=callratios'],
-        ),
         ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selftime']),
         ('json', 'dispatcher', 'root-leaf', ['-z', 'dispatch', '-l', 'callee_b']),
         ('json', 'dispatcher-reentrant', 'root', ['-z', 'callee_a']),
@@ -190,8 +179,6 @@ OPTION_CASES = sorted(
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
         ('perf', 'dispatcher-perf7.0', 'root', ['-z', 'caller_b']),
         ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
-        ('perf', 'glxgears', 'callratios', ['--total=callratios']),
-        ('perf', 'xwax', 'callratios', ['--total=callratios']),
         ('perf', 'glxgears', 'path', ['-p', 'libGL']),
         ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
         ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
@@ -422,6 +409,19 @@ def test_cycles(fmt, stem, totals, tmp_path):
     profile = TESTS_DIR / fmt / (stem + '.' + fmt)
     actual = get_totals(fmt, profile, tmp_path)
     assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)
+
+
+def test_total_option(capfd, tmp_path):
+    """The default of --total is still accepted, now that there is no other."""
+    profile = TESTS_DIR / 'json' / 'cycle.json'
+    output = tmp_path / 'out.dot'
+    gprof2dot.main(
+        ['-f', 'json', '--total=callstacks', '-o', str(output), str(profile)]
+    )
+    assert output.read_text() == profile.with_suffix('.orig.dot').read_text()
+    with pytest.raises(SystemExit):
+        gprof2dot.main(['-f', 'json', '--total=callratios', str(profile)])
+    assert 'callratios' in capfd.readouterr().err
 
 
 # --compare option variants, checked against <dir>1.<name>.orig.dot.
