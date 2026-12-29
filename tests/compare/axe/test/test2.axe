@@ -1,0 +1,17 @@
+Function Stack,CPU Time:Self,Module
+Total,0.0,[Unknown]
+ _start,0.0,demo
+  main,0.0,demo
+   "Map<int, char>::find",0.500000,demo
+    compare,0.050000,demo
+   pthread_create,0.0,libc.so.6
+    __clone3,0.050000,libc.so.6
+ __clone3,0.0,libc.so.6
+  start_thread,0.0,libc.so.6
+   worker,0.250000,demo
+    compare,0.050000,demo
+    flush,0.150000,demo
+ [Skipped stack frame(s)],0.0,[Unknown]
+  "Map<int, char>::find",0.200000,demo
+   compare,0.050000,demo
+  worker,0.100000,demo

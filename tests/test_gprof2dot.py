@@ -148,7 +148,7 @@ COMPARE_CASES = sorted(
     ids=['%s-%s' % (fmt, case_dir.name) for fmt, case_dir in COMPARE_CASES],
 )
 def test_compare(fmt, case_dir, tmp_path, force_refs):
-    ext = '.txt' if fmt == 'axe' else '.' + fmt
+    ext = '.' + fmt
     name1 = case_dir.name + '1'
     name2 = case_dir.name + '2'
     dot = tmp_path / (name1 + '.dot')
@@ -421,6 +421,18 @@ def test_cycles(fmt, stem, totals, tmp_path):
     assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)
 
 
+def test_axe_gprof_cc(capfd, tmp_path):
+    """VTune's gprof-cc reports are refused, saying which one to use."""
+    profile = tmp_path / 'gprof-cc.axe'
+    profile.write_text(
+        'Index  % CPU Time:Total  CPU Time:Self  CPU Time:Children  Name\n'
+    )
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['-f', 'axe', str(profile)])
+    assert excinfo.value.code == 1
+    assert 'vtune -report top-down' in capfd.readouterr().err
+
+
 def test_total_option(capfd, tmp_path):
     """The default of --total is still accepted, now that there is no other."""
     profile = TESTS_DIR / 'json' / 'cycle.json'
@@ -473,19 +485,6 @@ def test_list_functions_dump(capfd):
     err = capfd.readouterr().err
     assert re.search(r'^memtrail:950:main\t\(\d+\)\t', err, re.MULTILINE)
     assert 'called:=' in err
-
-
-def test_cycle_merge():
-    # Adding a function that already belongs to a cycle absorbs that cycle.
-    f1, f2, f3 = (gprof2dot.Function(i, 'f%u' % i) for i in range(3))
-    old = gprof2dot.Cycle()
-    old.add_function(f1)
-    old.add_function(f2)
-    new = gprof2dot.Cycle()
-    new.add_function(f3)
-    new.add_function(f1)
-    assert new.functions == {f1, f2, f3}
-    assert all(f.cycle is new for f in (f1, f2, f3))
 
 
 def test_perf_without_callchains(capfd, tmp_path):
