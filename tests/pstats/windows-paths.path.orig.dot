@@ -1,0 +1,9 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="C:\\Project\\main:1:main\n100.00%\n(10.00%)\n1×", tooltip="C:\\Project\\main.py"];
+	0 -> 1 [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%\n2×", labeldistance="2.40", penwidth="2.40"];
+	1 [color="#53c408", fontcolor="#ffffff", fontsize="10.00", label="c:\\project\\util:1:helper\n60.00%\n(60.00%)\n2×", tooltip="c:\\project\\util.py"];
+}

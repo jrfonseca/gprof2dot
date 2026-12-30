@@ -1091,17 +1091,21 @@ class Profile(Object):
             if function.weight is not None and function.weight < node_thres:
                 del self.functions[function_id]
 
-        # prune file paths
+        # prune file paths, ignoring the case, as a profile from Windows can have both
+        # C:\ and c:\
+        paths = [path.lower() for path in paths or ()]
         for function_id in list(self.functions.keys()):
             function = self.functions[function_id]
             if paths and (
                 (
                     function.filename
-                    and not any(function.filename.startswith(path) for path in paths)
+                    and not any(
+                        function.filename.lower().startswith(path) for path in paths
+                    )
                 )
                 or (
                     function.module
-                    and not any(path in function.module for path in paths)
+                    and not any(path in function.module.lower() for path in paths)
                 )
             ):
                 del self.functions[function_id]
@@ -3332,7 +3336,7 @@ with '%%', a dump of all available information is performed for selected entries
         '--path',
         action="append",
         dest="filter_paths",
-        help="filter all modules not in a specified path",
+        help="filter all modules not in a specified path (ignoring case)",
     )
     argparser.add_argument(
         '--compare',

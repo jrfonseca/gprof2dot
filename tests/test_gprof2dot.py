@@ -179,7 +179,7 @@ OPTION_CASES = sorted(
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
         ('perf', 'dispatcher-perf7.0', 'root', ['-z', 'caller_b']),
         ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
-        ('perf', 'glxgears', 'path', ['-p', 'libGL']),
+        ('perf', 'glxgears', 'path', ['-p', 'libgl']),
         ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
         ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
         (
@@ -197,6 +197,8 @@ OPTION_CASES = sorted(
         ('pstats', 'memtrail', 'leaf', ['-l', '*read_fmt', '--depth=2']),
         ('pstats', 'memtrail', 'path', ['-p', 'memtrail']),
         ('pstats', 'memtrail', 'root-depth', ['-z', '*:main', '--depth=1']),
+        # The same directory with a different case.
+        ('pstats', 'windows-paths', 'path', ['-p', r'C:\Project']),
     ]
 )
 

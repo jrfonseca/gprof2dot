@@ -134,7 +134,7 @@ Options:
                         variety to lower percentages.  Values > 1.0 give less
                         variety to lower percentages
   -p FILTER_PATHS, --path=FILTER_PATHS
-                       Filter all modules not in a specified path
+                       Filter all modules not in a specified path (ignoring case)
   --compare             Compare two graphs with almost identical structure. With this
                         option two files should be provided.gprof2dot.py
                         [options] --compare [file1] [file2] ...
