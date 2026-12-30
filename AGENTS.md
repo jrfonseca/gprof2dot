@@ -54,11 +54,11 @@ uv run ./validate-schema.py profile.json...
 
 ### Generating fresh profiles
 
-`tests/generate/generate.py` builds a small sample program (`sample.c` plus the `libsample.so` shared library: a few call levels, a function with two callers, and a `ping`/`pong` cycle), profiles it with whichever of perf, callgrind and gprof are installed, and profiles its Python counterpart `sample.py` with cProfile and, on Python >= 3.15, the sampling profiler (pstats and collapsed output). perf and bpftrace also profile `dispatcher.c` (several callers of a re-entrant dispatcher, with whole and with cut call stacks), `alloca.c` (large stack frames, which cut the call stacks when perf unwinds with DWARF) and `starts.c` (functions that are both starting points and called by others). callgrind profiles `dispatcher.c` too, and VTune all of these programs. perf and bpftrace are equally important: `sampled_cases()` in the tests runs the same checks on both. Python's sampling profiler does the same with `dispatcher.py`, `deep.py` (deep recursion, instead of `alloca.c`) and `starts.py`, and must pass the same checks where they apply. Use it when a new profiler version comes out, so gprof2dot gets tested on that version's real output.
+`tests/generate/generate.py` builds a small sample program (`sample.c` plus the `libsample.so` shared library: a few call levels, a function with two callers, and a `ping`/`pong` cycle), profiles it with whichever of perf, callgrind and gprof are installed, and profiles its Python counterpart `sample.py` with cProfile and, on Python >= 3.15, the sampling profiler (pstats and collapsed output). perf and bpftrace also profile `dispatcher.c` (several callers of a re-entrant dispatcher, with whole and with cut call stacks), `alloca.c` (large stack frames, which cut the call stacks when perf unwinds with DWARF) and `starts.c` (functions that are both starting points and called by others). callgrind profiles `dispatcher.c` too, and VTune all of these programs. perf and bpftrace are equally important: `sampled_cases()` in the tests runs the same checks on both. Python's sampling profiler does the same with `dispatcher.py`, `deep.py` (deep recursion, instead of `alloca.c`) and `starts.py`, and must pass the same checks where they apply. So does py-spy. Use it when a new profiler version comes out, so gprof2dot gets tested on that version's real output.
 
 ```sh
 python3 tests/generate/generate.py                      # all tools
-python3 tests/generate/generate.py perf callgrind       # just some (perf, callgrind, gprof, vtune, python)
+python3 tests/generate/generate.py perf callgrind       # just some (perf, callgrind, gprof, vtune, py-spy, python)
 python3 tests/generate/generate.py bpftrace             # opt-in, runs `sudo -n bpftrace`
 python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)"   # extra interpreter
 ```
@@ -68,6 +68,7 @@ python3 tests/generate/generate.py --python "$(uv python find --no-project 3.15)
 - The script replaces the temporary build directory with `/tmp/sample`, the repository with `.` and the home directory with `~`, and warns when the host name appears in the output. Check the files for anything machine-specific before committing.
 - Then record the references (the Python 3.15 sampler's pstats needs `uv run --isolated -p 3.15 python -m pytest -k sample-`, because older Pythons can't read it), look at the graphs, and commit inputs and references together.
 - Without a Python 3.15 installed, a container will do: `docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" python:3.15-slim python tests/generate/generate.py python`.
+- py-spy must be on the `PATH`: `uvx --with py-spy python tests/generate/generate.py py-spy` gets it.
 - perf needs `sysctl kernel.perf_event_paranoid` to be 2 or less.
 - VTune needs that too, and `sysctl kernel.yama.ptrace_scope` to be 0. It can be installed without root, but must be on the `PATH`.
 - bpftrace needs root, so it only runs when named, through `sudo -n bpftrace`. That needs a passwordless sudoers rule for bpftrace (the script's docstring shows one). DTrace isn't covered (it isn't available on Linux).

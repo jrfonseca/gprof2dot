@@ -1,0 +1,11 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"app.py:<module>" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="app.py\n<module>\n100.00%\n(0.00%)"];
+	"app.py:<module>" -> "app.py:main" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"app.py:main" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="app.py\nmain\n100.00%\n(60.00%)"];
+	"app.py:main" -> "app.py:work" [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="40.00%", labeldistance="1.60", penwidth="1.60"];
+	"app.py:work" [color="#0ba84a", fontcolor="#ffffff", fontsize="10.00", label="app.py\nwork\n40.00%\n(40.00%)"];
+}

@@ -1,0 +1,33 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"dispatcher.py:<module>" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\n<module>\n100.00%\n(0.00%)"];
+	"dispatcher.py:<module>" -> "dispatcher.py:main" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"dispatcher.py:callee_a" [color="#e4a504", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncallee_a\n82.03%\n(47.83%)"];
+	"dispatcher.py:callee_a" -> "dispatcher.py:visit" [arrowsize="0.84", color="#aed306", fontcolor="#aed306", fontsize="10.00", label="70.53%", labeldistance="2.82", penwidth="2.82"];
+	"dispatcher.py:callee_b" [color="#0c9981", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncallee_b\n29.37%\n(29.37%)"];
+	"dispatcher.py:callee_c" [color="#0d307d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncallee_c\n7.83%\n(7.83%)"];
+	"dispatcher.py:callee_d" [color="#0c5586", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncallee_d\n14.98%\n(14.98%)"];
+	"dispatcher.py:caller_a" [color="#e4a504", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncaller_a\n82.03%\n(0.00%)"];
+	"dispatcher.py:caller_a" -> "dispatcher.py:dispatch" [arrowsize="0.91", color="#e4a504", fontcolor="#e4a504", fontsize="10.00", label="82.03%", labeldistance="3.28", penwidth="3.28"];
+	"dispatcher.py:caller_b" [color="#0d287b", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncaller_b\n6.18%\n(0.00%)"];
+	"dispatcher.py:caller_b" -> "dispatcher.py:dispatch" [arrowsize="0.35", color="#0d287b", fontcolor="#0d287b", fontsize="10.00", label="6.18%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:caller_c" [color="#0d307d", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncaller_c\n7.83%\n(0.00%)"];
+	"dispatcher.py:caller_c" -> "dispatcher.py:dispatch" [arrowsize="0.35", color="#0d307d", fontcolor="#0d307d", fontsize="10.00", label="7.83%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:caller_d" [color="#0d1e78", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ncaller_d\n3.96%\n(0.00%)"];
+	"dispatcher.py:caller_d" -> "dispatcher.py:dispatch" [arrowsize="0.35", color="#0d1e78", fontcolor="#0d1e78", fontsize="10.00", label="3.96%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:dispatch" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\ndispatch\n100.00%\n(0.00%)"];
+	"dispatcher.py:dispatch" -> "dispatcher.py:callee_a" [arrowsize="0.91", color="#e4a504", fontcolor="#e4a504", fontsize="10.00", label="82.03%", labeldistance="3.28", penwidth="3.28"];
+	"dispatcher.py:dispatch" -> "dispatcher.py:callee_b" [arrowsize="0.54", color="#0c9981", fontcolor="#0c9981", fontsize="10.00", label="29.37%", labeldistance="1.17", penwidth="1.17"];
+	"dispatcher.py:dispatch" -> "dispatcher.py:callee_c" [arrowsize="0.35", color="#0d307d", fontcolor="#0d307d", fontsize="10.00", label="7.83%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:dispatch" -> "dispatcher.py:callee_d" [arrowsize="0.39", color="#0c5586", fontcolor="#0c5586", fontsize="10.00", label="14.98%", labeldistance="0.60", penwidth="0.60"];
+	"dispatcher.py:main" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\nmain\n100.00%\n(0.00%)"];
+	"dispatcher.py:main" -> "dispatcher.py:caller_a" [arrowsize="0.91", color="#e4a504", fontcolor="#e4a504", fontsize="10.00", label="82.03%", labeldistance="3.28", penwidth="3.28"];
+	"dispatcher.py:main" -> "dispatcher.py:caller_b" [arrowsize="0.35", color="#0d287b", fontcolor="#0d287b", fontsize="10.00", label="6.18%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:main" -> "dispatcher.py:caller_c" [arrowsize="0.35", color="#0d307d", fontcolor="#0d307d", fontsize="10.00", label="7.83%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:main" -> "dispatcher.py:caller_d" [arrowsize="0.35", color="#0d1e78", fontcolor="#0d1e78", fontsize="10.00", label="3.96%", labeldistance="0.50", penwidth="0.50"];
+	"dispatcher.py:visit" [color="#aed306", fontcolor="#ffffff", fontsize="10.00", label="dispatcher.py\nvisit\n70.53%\n(0.00%)"];
+	"dispatcher.py:visit" -> "dispatcher.py:dispatch" [arrowsize="0.84", color="#aed306", fontcolor="#aed306", fontsize="10.00", label="70.53%", labeldistance="2.82", penwidth="2.82"];
+}

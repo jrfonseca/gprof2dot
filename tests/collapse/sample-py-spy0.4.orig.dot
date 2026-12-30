@@ -1,0 +1,23 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"sample.py:<module>" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample.py\n<module>\n100.00%\n(0.00%)"];
+	"sample.py:<module>" -> "sample.py:main" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"sample.py:digest" [color="#0aad32", fontcolor="#ffffff", fontsize="10.00", label="sample.py\ndigest\n43.93%\n(1.27%)"];
+	"sample.py:digest" -> "sample.py:mix" [arrowsize="0.65", color="#0aab3a", fontcolor="#0aab3a", fontsize="10.00", label="42.66%", labeldistance="1.71", penwidth="1.71"];
+	"sample.py:fill" [color="#0aab3a", fontcolor="#ffffff", fontsize="10.00", label="sample.py\nfill\n42.66%\n(3.67%)"];
+	"sample.py:fill" -> "sample.py:mix" [arrowsize="0.62", color="#0ba64f", fontcolor="#0ba64f", fontsize="10.00", label="38.98%", labeldistance="1.56", penwidth="1.56"];
+	"sample.py:main" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample.py\nmain\n100.00%\n(0.00%)"];
+	"sample.py:main" -> "sample.py:run" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"sample.py:mix" [color="#e3a804", fontcolor="#ffffff", fontsize="10.00", label="sample.py\nmix\n81.64%\n(81.64%)"];
+	"sample.py:ping" [color="#0d4d84", fontcolor="#ffffff", fontsize="10.00", label="sample.py\nping\n13.42%\n(6.92%)"];
+	"sample.py:ping" -> "sample.py:pong" [arrowsize="0.35", color="#0d4883", fontcolor="#0d4883", fontsize="10.00", label="12.57%", labeldistance="0.50", penwidth="0.50"];
+	"sample.py:pong" [color="#0d4883", fontcolor="#ffffff", fontsize="10.00", label="sample.py\npong\n12.57%\n(6.50%)"];
+	"sample.py:pong" -> "sample.py:ping" [arrowsize="0.35", color="#0d4382", fontcolor="#0d4382", fontsize="10.00", label="11.58%", labeldistance="0.50", penwidth="0.50"];
+	"sample.py:run" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="sample.py\nrun\n100.00%\n(0.00%)"];
+	"sample.py:run" -> "sample.py:digest" [arrowsize="0.66", color="#0aad32", fontcolor="#0aad32", fontsize="10.00", label="43.93%", labeldistance="1.76", penwidth="1.76"];
+	"sample.py:run" -> "sample.py:fill" [arrowsize="0.65", color="#0aab3a", fontcolor="#0aab3a", fontsize="10.00", label="42.66%", labeldistance="1.71", penwidth="1.71"];
+	"sample.py:run" -> "sample.py:ping" [arrowsize="0.37", color="#0d4d84", fontcolor="#0d4d84", fontsize="10.00", label="13.42%", labeldistance="0.54", penwidth="0.54"];
+}

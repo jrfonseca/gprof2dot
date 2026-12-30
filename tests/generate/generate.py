@@ -30,7 +30,7 @@ dispatcher.c.  perf, bpftrace and VTune also profile, writing into <program>-<to
 
 Python's sampling profiler does the same with their Python counterparts
 dispatcher.py, deep.py (instead of alloca.c) and starts.py, the last one also
-following the asyncio tasks (-async).
+following the asyncio tasks (-async).  So does py-spy, but for the tasks.
 
 Tools that are not installed are skipped.  perf needs
 `sysctl kernel.perf_event_paranoid` to be 2 or less (some distributions default
@@ -88,6 +88,13 @@ SCALE_SAMPLING = 200
 SCALE_DISPATCHER_SAMPLING = 300
 SCALE_DEEP_SAMPLING = 200
 SCALE_STARTS_SAMPLING = 8
+# py-spy stops the program while it takes a sample.  With deep call stacks it can't
+# keep up with much higher rates, and gets too few samples of the shallow ones.
+PYSPY_RATE = 200
+SCALE_PYSPY = 4000
+SCALE_DISPATCHER_PYSPY = 2000
+SCALE_DEEP_PYSPY = 800
+SCALE_STARTS_PYSPY = 40
 # bpftrace samples for BPFTRACE_SECONDS while the program runs, and stops before
 # it exits, because the stacks are symbolized when bpftrace prints them.
 SCALE_BPFTRACE = 100000
@@ -346,6 +353,23 @@ class Generator:
             proc.wait()
         return text
 
+    def py_spy(self):
+        version = first_version(output(['py-spy', '--version']))
+        out = self.build_dir / 'py-spy.collapse'
+        for program, scale in [
+            ('sample', SCALE_PYSPY),
+            ('dispatcher', SCALE_DISPATCHER_PYSPY),
+            ('deep', SCALE_DEEP_PYSPY),
+            ('starts', SCALE_STARTS_PYSPY),
+        ]:
+            script = GENERATE_DIR / (program + '.py')
+            run(
+                ['py-spy', 'record', '-f', 'raw', '-r', PYSPY_RATE, '-o', out]
+                + ['--', sys.executable, script, scale],
+                stdout=subprocess.DEVNULL,
+            )
+            self.write('collapse', 'py-spy' + version, out.read_text(), program)
+
     def python(self, python):
         version = output(
             [python, '-c', 'import sys; print("%u.%u" % sys.version_info[:2])']
@@ -447,6 +471,7 @@ TOOLS = {
     'callgrind': 'valgrind',
     'gprof': 'gprof',
     'vtune': 'vtune',
+    'py-spy': 'py-spy',
     'python': None,
     'bpftrace': 'bpftrace',
 }
@@ -490,7 +515,7 @@ def main():
                 for python in find_pythons(args.python):
                     gen.python(python)
             else:
-                getattr(gen, tool)()
+                getattr(gen, tool.replace('-', '_'))()
 
 
 if __name__ == '__main__':

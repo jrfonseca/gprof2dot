@@ -2412,6 +2412,9 @@ class CollapseParser(LineParser):
         line = self.consume()
 
         stack, count = line.rsplit(' ', maxsplit=1)
+        if not stack:
+            # py-spy found no Python function, as when the interpreter starts.
+            return
         calls = stack.split(';')
         if len(calls) > 1 and self.tid_re.match(calls[0]):
             # Python's `profiling.sampling` discards the samples where it can't
