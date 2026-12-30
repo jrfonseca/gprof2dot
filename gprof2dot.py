@@ -3018,10 +3018,10 @@ class DotWriter:
                 weight = 0.0
 
             # a callee kept outside the paths is translucent, with its label
-            # in the opaque node color so that it stays readable
+            # in dark gray so that it stays readable
             if function.outside_paths:
                 alpha = OUTSIDE_PATHS_ALPHA
-                fontcolor = theme.node_bgcolor(weight)
+                fontcolor = (0.2, 0.2, 0.2)
             else:
                 alpha = 1.0
                 fontcolor = theme.node_fgcolor(weight)
