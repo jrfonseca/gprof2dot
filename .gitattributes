@@ -1,0 +1,10 @@
+# Store and check out text files with LF, whatever the platform and git's settings.
+* text=auto eol=lf
+
+# Profiles that aren't text.
+*.pstats binary
+*.sleepy binary
+
+# UTF-16 with CRLF on purpose, as written on Windows.
+tests/collapse/bom.collapse -text
+tests/prof/issue88.prof -text
