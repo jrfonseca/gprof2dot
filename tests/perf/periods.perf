@@ -1,0 +1,16 @@
+demo  1000 100.000001:       1000 cache-misses: 
+	    5555000010a0 lookup+0x10 (/tmp/demo)
+	    555500002010 main+0x10 (/tmp/demo)
+
+demo  1000 100.001001:       1000 cache-misses: 
+	    5555000010a0 lookup+0x10 (/tmp/demo)
+	    555500002010 main+0x10 (/tmp/demo)
+
+demo  1000 100.002001:       1000 cache-misses: 
+	    5555000010a0 lookup+0x10 (/tmp/demo)
+	    555500002010 main+0x10 (/tmp/demo)
+
+demo  1000 100.003001:       7000 cache-misses: 
+	    5555000030a0 scan+0x10 (/tmp/demo)
+	    555500002020 main+0x20 (/tmp/demo)
+

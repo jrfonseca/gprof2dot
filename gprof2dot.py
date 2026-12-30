@@ -1992,14 +1992,17 @@ class PerfParser(LineParser):
         assert line
         mo = self.header_re.search(line)
         thread = mo.group('tid') if mo else None
+        # How many events the sample stands for.  By default perf adjusts it all the
+        # time, to take samples at a constant rate.
+        period = int(mo.group('period') or 1) if mo else 1
 
         callchain = self.parse_callchain()
         if callchain:
-            self.profile.add_stack(callchain, 1, thread)
+            self.profile.add_stack(callchain, period, thread)
 
     # <comm> [<pid>/]<tid> [[<cpu>]] [<time>:] [<period>] <event>:
     header_re = re.compile(
-        r'\s(?:\d+/)?(?P<tid>\d+)\s+(?:\[\d+\]\s+)?(?:\d+\.\d+:\s+)?(?:\d+\s+)?\S+:(?:\s|$)'
+        r'\s(?:\d+/)?(?P<tid>\d+)\s+(?:\[\d+\]\s+)?(?:\d+\.\d+:\s+)?(?:(?P<period>\d+)\s+)?\S+:(?:\s|$)'
     )
 
     def parse_callchain(self):

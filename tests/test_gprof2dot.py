@@ -403,6 +403,8 @@ STACK_CASES = [
     # helper is mostly the outermost function, so just the thread ids help.
     ('perf', 'threads', {'main': 50, 'clone3': 70, 'worker': 50, 'helper': 50}),
     ('bpftrace', 'threads', {'main': 50, 'clone3': 70, 'worker': 50, 'helper': 50}),
+    # The last of the four samples stands for more events than the others together.
+    ('perf', 'periods', {'main': 100, 'lookup': 30, 'scan': 70}),
     # Even more often, more than the samples of the other thread.  For bpftrace the
     # thread id comes after the stack.
     ('perf', 'threads-short', {'main': 58, 'clone3': 75, 'worker': 42, 'helper': 42}),

@@ -1,0 +1,11 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"lookup:/tmp/demo" [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.00", label="demo\nlookup\n30.00%\n(30.00%)"];
+	"main:/tmp/demo" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="demo\nmain\n100.00%\n(0.00%)"];
+	"main:/tmp/demo" -> "lookup:/tmp/demo" [arrowsize="0.55", color="#0c9a7e", fontcolor="#0c9a7e", fontsize="10.00", label="30.00%", labeldistance="1.20", penwidth="1.20"];
+	"main:/tmp/demo" -> "scan:/tmp/demo" [arrowsize="0.84", color="#a9d207", fontcolor="#a9d207", fontsize="10.00", label="70.00%", labeldistance="2.80", penwidth="2.80"];
+	"scan:/tmp/demo" [color="#a9d207", fontcolor="#ffffff", fontsize="10.00", label="demo\nscan\n70.00%\n(70.00%)"];
+}
