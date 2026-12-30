@@ -55,8 +55,8 @@ MULTIPLICATION_SIGN = chr(0xD7)
 # opacity of the callees kept outside --path by --path-callees
 OUTSIDE_PATHS_ALPHA = 0.25
 
-DEFAULT_TIME_FORMAT = "%.7g"
-timeFormat = DEFAULT_TIME_FORMAT
+DEFAULT_COST_FORMAT = "%.7g"
+costFormat = DEFAULT_COST_FORMAT
 fullPath = False
 
 
@@ -68,8 +68,8 @@ def percentage(p):
     return "%.02f%%" % (p * 100.0,)
 
 
-def fmttime(t):
-    return timeFormat % t
+def fmtcost(t):
+    return costFormat % t
 
 
 def add(a, b):
@@ -92,8 +92,8 @@ def rescale_difference(x, min_val, max_val):
 
 
 def min_max_difference(profile1, profile2):
-    f1_events = [f1[TOTAL_TIME_RATIO] for _, f1 in sorted_iteritems(profile1.functions)]
-    f2_events = [f2[TOTAL_TIME_RATIO] for _, f2 in sorted_iteritems(profile2.functions)]
+    f1_events = [f1[TOTAL_COST_RATIO] for _, f1 in sorted_iteritems(profile1.functions)]
+    f2_events = [f2[TOTAL_COST_RATIO] for _, f2 in sorted_iteritems(profile2.functions)]
     differences = []
     for i in range(len(f1_events)):
         try:
@@ -167,28 +167,30 @@ class Event:
 
 
 CALLS = Event("Calls", 0, add, times)
-SAMPLES = Event("Samples", 0, add, times)
-SAMPLES2 = Event("Samples", 0, add, times)
 
-# Count of samples where a given function was either executing or on the stack,
-# or where a given call was on the stack.
-# This is used to calculate the total time ratio according to the
-# straightforward method described in Mike Dunlavey's answer to
+# Whatever the profile measures: time, samples, cache misses, bytes, ...  There is
+# just one kind of cost in a profile.
+#
+# The cost of a function is what it costs by itself, and the total cost is what it
+# costs together with everything it calls.  With sampled backtraces the latter is
+# the cost of the backtraces where the function is, or where the call is.  This is
+# the straightforward method described in Mike Dunlavey's answer to
 # stackoverflow.com/questions/1777556/alternatives-to-gprof, item 4 (the myth
-# "that recursion is a tricky confusing issue"), last edited 2012-08-30: it's
-# just the ratio of TOTAL_SAMPLES over the number of samples in the profile.
-TOTAL_SAMPLES = Event("Samples", 0, add, times)
+# "that recursion is a tricky confusing issue"), last edited 2012-08-30.
+COST = Event("Cost", 0, add, lambda x: '(' + fmtcost(x) + ')')
+COST_RATIO = Event("Cost ratio", 0.0, add, lambda x: '(' + percentage(x) + ')')
+TOTAL_COST = Event("Total cost", 0, fail, fmtcost)
+TOTAL_COST_RATIO = Event("Total cost ratio", 0.0, fail, percentage)
 
-TIME = Event("Time", 0.0, add, lambda x: '(' + fmttime(x) + ')')
-TIME_RATIO = Event("Time ratio", 0.0, add, lambda x: '(' + percentage(x) + ')')
-TOTAL_TIME = Event("Total time", 0.0, fail, fmttime)
-TOTAL_TIME_RATIO = Event("Total time ratio", 0.0, fail, percentage)
+# How much cost goes through a call, counting it as many times as the call repeats
+# in the stack.
+FLOW = Event("Flow", 0, add, fmtcost)
 
 labels = {
-    'self-time': TIME,
-    'self-time-percentage': TIME_RATIO,
-    'total-time': TOTAL_TIME,
-    'total-time-percentage': TOTAL_TIME_RATIO,
+    'self-time': COST,
+    'self-time-percentage': COST_RATIO,
+    'total-time': TOTAL_COST,
+    'total-time-percentage': TOTAL_COST_RATIO,
 }
 defaultLabelNames = ['total-time-percentage', 'self-time-percentage']
 
@@ -340,13 +342,13 @@ class Profile(Object):
         Pass complete=True when the profiler never misses the outermost callers.
         """
 
-        self[SAMPLES] = 0
+        self[COST] = 0
         for function in self.functions.values():
-            function[SAMPLES] = 0
+            function[COST] = 0
         for stack, weight in self.stacks.items():
-            self[SAMPLES] += weight
-            self.functions[stack[0]][SAMPLES] += weight
-        self.ratio(TIME_RATIO, SAMPLES)
+            self[COST] += weight
+            self.functions[stack[0]][COST] += weight
+        self.ratio(COST_RATIO, COST)
 
         if not rawStacks and not complete:
             self._extend_stacks()
@@ -355,15 +357,15 @@ class Profile(Object):
     # A function that starts a thread may be called as well, but not more often than
     # this.  It matters when nothing tells the threads apart.
     _MAX_CALLED_SHARE = 0.05
-    # Share of the samples which a function may miss among its calls, when choosing
+    # Share of the cost which a function may miss among its calls, when choosing
     # where a thread starts.
     _ROOT_MARGIN = 0.001
     # How many frames must match to tell the caller of an incomplete backtrace, at
     # most.
     _MAX_CONTEXT = 4
-    # Fewer frames are matched when less than this share of the samples does.
+    # Fewer frames are matched when less than this share of the cost does.
     _MIN_CONTEXT_SHARE = 0.005
-    # Backtraces are split between callers in parts of this share of the samples, at
+    # Backtraces are split between callers in parts of this share of the cost, at
     # most.
     _MAX_PART_SHARE = 0.001
     # Callers added to a backtrace before heading straight to the outermost
@@ -374,7 +376,7 @@ class Profile(Object):
         """Add the missing callers to the incomplete backtraces.
 
         Profilers may record only so many frames, or fail to unwind the stack.
-        Either way the outermost callers are missing, and would get less time
+        Either way the outermost callers are missing, and would get less cost
         than they should.
 
         All the backtraces of a thread should have the same outermost function, so
@@ -430,7 +432,7 @@ class Profile(Object):
 
         total = sum(stacks.values())
         sys.stderr.write(
-            'note: %s of the samples have incomplete call stacks, which were extended using the others (use --raw-stacks to leave them as they are)\n'
+            'note: %s of the cost has incomplete call stacks, which were extended using the others (use --raw-stacks to leave them as they are)\n'
             % percentage(sum(weight for _, weight, _ in incomplete) / total)
         )
 
@@ -559,11 +561,11 @@ class Profile(Object):
         one of the leaf functions below, without the callers of the root nor the
         callees of the leaf.
 
-        The ratios are still relative to all the samples.
+        The ratios are still relative to the whole cost.
         """
 
         stacks = collections.Counter()
-        samples = collections.Counter()
+        costs = collections.Counter()
         for stack, weight in self.stacks.items():
             if roots:
                 matches = [pos for pos, id in enumerate(stack) if id in roots]
@@ -579,12 +581,12 @@ class Profile(Object):
             stacks[stack] += weight
             # The function that was running may be among the dropped callees.  Count
             # it if it's still shown, i.e., when it's also one of the callers of the
-            # leaf, as self time is all the time spent in a function.
+            # leaf, as self cost is all that a function costs by itself.
             if self_id in stack:
-                samples[self_id] += weight
+                costs[self_id] += weight
         self.stacks = stacks
 
-        # Start over, but for the total number of samples.
+        # Start over, but for the whole cost.
         selected = set(itertools.chain.from_iterable(stacks))
         self.functions = {
             function_id: function
@@ -592,10 +594,10 @@ class Profile(Object):
             if function_id in selected
         }
         for function in self.functions.values():
-            function.events = {SAMPLES: samples[function.id]}
+            function.events = {COST: costs[function.id]}
             function.calls = {}
-        self.events = {SAMPLES: self[SAMPLES]}
-        self.ratio(TIME_RATIO, SAMPLES)
+        self.events = {COST: self[COST]}
+        self.ratio(COST_RATIO, COST)
         self._total_from_stacks()
 
     def _total_from_stacks(self):
@@ -605,48 +607,48 @@ class Profile(Object):
         the call repeats in it, so recursion needs no special care.
         """
 
-        self[TOTAL_SAMPLES] = self[SAMPLES]
+        self[TOTAL_COST] = self[COST]
         for function in self.functions.values():
-            function[TOTAL_SAMPLES] = 0
+            function[TOTAL_COST] = 0
         for stack, weight in self.stacks.items():
             for function_id in set(stack):
-                self.functions[function_id][TOTAL_SAMPLES] += weight
+                self.functions[function_id][TOTAL_COST] += weight
             for callee_id, caller_id in set(itertools.pairwise(stack)):
-                call = self._get_call(caller_id, callee_id, TOTAL_SAMPLES)
-                call[TOTAL_SAMPLES] += weight
-        self.ratio(TOTAL_TIME_RATIO, TOTAL_SAMPLES)
+                call = self._get_call(caller_id, callee_id, TOTAL_COST)
+                call[TOTAL_COST] += weight
+        self.ratio(TOTAL_COST_RATIO, TOTAL_COST)
 
     # Weights below this share of the total are round-off errors.
     _FLOW_TOLERANCE = 1e-9
     # Callers in a backtrace before heading straight out of a recursion.
     _MAX_FLOW_STACK = 512
 
-    def derive_from_flows(self, inevent, outevent, flows):
-        """Compute the total times from how much time goes through each call.
+    def derive_from_flows(self, flows):
+        """Compute the total costs from how much cost goes through each call.
 
         flows has the weight of every caller for each function: how much of the
-        time was spent with that call on the stack, counting it as many times as
+        cost was incurred with that call on the stack, counting it as many times as
         it repeats in the stack.
 
-        Without recursion the total times are just the sums of the flows.  In a
+        Without recursion the total costs are just the sums of the flows.  In a
         recursion, find backtraces that have the same flows, and count each of
         these once.  There are many such sets of backtraces, so don't keep them:
         they are good for the figures of a function, or of a call, but don't tell
         which callers lead to which callees.
         """
 
-        self[outevent] = self[inevent]
-        tolerance = self._FLOW_TOLERANCE * self[inevent]
+        self[TOTAL_COST] = self[COST]
+        tolerance = self._FLOW_TOLERANCE * self[COST]
 
         # Whatever comes into a function, and what doesn't go to its callers, which
         # is because threads start there.
-        through = {id: function[inevent] for id, function in self.functions.items()}
+        through = {id: function[COST] for id, function in self.functions.items()}
         started = dict(through)
         for function in self.functions.values():
             for call in function.calls.values():
                 if call.callee_id != function.id:
                     # Calls that never happened have no flow.
-                    call[outevent] = outevent.null()
+                    call[TOTAL_COST] = TOTAL_COST.null()
         for callee_id, callers in flows.items():
             for caller_id, weight in callers.items():
                 if caller_id != callee_id:
@@ -654,15 +656,15 @@ class Profile(Object):
                     started[caller_id] += weight
                     started[callee_id] -= weight
                     call = self.functions[caller_id].calls[callee_id]
-                    call[outevent] = min(weight, self[inevent])
+                    call[TOTAL_COST] = min(weight, self[COST])
         for function in self.functions.values():
             # The figures of the profiler don't always add up.
-            function[outevent] = min(through[function.id], self[inevent])
+            function[TOTAL_COST] = min(through[function.id], self[COST])
 
         for members in self._find_recursions():
             # What comes from outside the recursion, or is spent in its functions,
             # and where it can go.  None stands for anywhere outside.
-            entered = {id: self.functions[id][inevent] for id in members}
+            entered = {id: self.functions[id][COST] for id in members}
             remaining = {id: collections.Counter() for id in members}
             for callee_id, callers in flows.items():
                 for caller_id, weight in callers.items():
@@ -681,19 +683,19 @@ class Profile(Object):
 
             for function_id in members:
                 function = self.functions[function_id]
-                function[outevent] = outevent.null()
+                function[TOTAL_COST] = TOTAL_COST.null()
                 for call in function.calls.values():
                     if call.callee_id in members and call.callee_id != function_id:
-                        call[outevent] = outevent.null()
+                        call[TOTAL_COST] = TOTAL_COST.null()
             for stack, weight in self._split_flows(
-                entered, remaining, tolerance, self._MAX_PART_SHARE * self[inevent]
+                entered, remaining, tolerance, self._MAX_PART_SHARE * self[COST]
             ):
                 for function_id in set(stack):
-                    self.functions[function_id][outevent] += weight
+                    self.functions[function_id][TOTAL_COST] += weight
                 for callee_id, caller_id in set(itertools.pairwise(stack)):
-                    self.functions[caller_id].calls[callee_id][outevent] += weight
+                    self.functions[caller_id].calls[callee_id][TOTAL_COST] += weight
 
-        self.ratio(TOTAL_TIME_RATIO, outevent)
+        self.ratio(TOTAL_COST_RATIO, TOTAL_COST)
 
     def _find_recursions(self):
         """Find the sets of functions that call each other, directly or not.
@@ -723,11 +725,11 @@ class Profile(Object):
                 recursions.append(members)
         return recursions
 
-    def estimate_flows(self, inevent, callevent):
-        """Estimate how much time goes through each call, for derive_from_flows(),
-        from the time spent in each function alone and the number of calls.
+    def estimate_flows(self):
+        """Estimate how much cost goes through each call, for derive_from_flows(),
+        from the cost of each function alone and the number of calls.
 
-        As gprof does, assume that the time of a function is the same for all
+        As gprof does, assume that the cost of a function is the same for all
         calls, so it goes to its callers in proportion to their calls.
 
         See also:
@@ -737,8 +739,8 @@ class Profile(Object):
         callers = {function_id: {} for function_id in self.functions}
         for function in self.functions.values():
             for call in function.calls.values():
-                if call.callee_id != function.id and call[callevent] > 0:
-                    callers[call.callee_id][function.id] = call[callevent]
+                if call.callee_id != function.id and call[CALLS] > 0:
+                    callers[call.callee_id][function.id] = call[CALLS]
         for function in self.functions.values():
             for call in function.calls.values():
                 # Never called, as far as the profiler knows.
@@ -754,9 +756,9 @@ class Profile(Object):
             if not callers:
                 callers[None] = 1.0
 
-        through, starts = self._solve_shares(inevent, shares)
+        through, starts = self._solve_shares(shares)
         if starts:
-            # Nothing else calls these recursions, so the time went round until
+            # Nothing else calls these recursions, so the cost went round until
             # reaching an arbitrary function.  The one it goes through the most is
             # the most likely to be where they start.
             for function_id in starts:
@@ -769,7 +771,7 @@ class Profile(Object):
                             queue.append(caller_id)
                 start_id = max(members, key=lambda id: through[id])
                 shares[start_id] = {None: 1.0}
-            through, _ = self._solve_shares(inevent, shares)
+            through, _ = self._solve_shares(shares)
 
         return {
             callee_id: {
@@ -780,11 +782,11 @@ class Profile(Object):
             for callee_id, callers in shares.items()
         }
 
-    def _solve_shares(self, inevent, shares):
-        """Compute how much time goes through each function, given the share of
+    def _solve_shares(self, shares):
+        """Compute how much cost goes through each function, given the share of
         each of its callers.
 
-        That's its own time, plus its share of the time that goes through each of
+        That's its own cost, plus its share of the cost that goes through each of
         its callees.  Solve these equations by eliminating one function at a time.
         Going through the callees first there is little to do, but for recursion.
 
@@ -792,7 +794,7 @@ class Profile(Object):
         nothing else calls.
         """
 
-        through = {id: function[inevent] for id, function in self.functions.items()}
+        through = {id: function[COST] for id, function in self.functions.items()}
         pending = {id: dict(callers) for id, callers in shares.items()}
         callees = collections.defaultdict(dict)
         for callee_id, callers in shares.items():
@@ -1076,7 +1078,7 @@ class Profile(Object):
         node_thres,
         edge_thres,
         paths,
-        color_nodes_by_selftime,
+        color_nodes_by_selfcost,
         keep_path_callees=False,
     ):
         """Prune the profile
@@ -1088,18 +1090,18 @@ class Profile(Object):
 
         # compute the prune ratios
         for function in self.functions.values():
-            function.weight = function[TOTAL_TIME_RATIO]
+            function.weight = function[TOTAL_COST_RATIO]
 
             for call in function.calls.values():
                 callee = self.functions[call.callee_id]
 
-                if TOTAL_TIME_RATIO in call:
+                if TOTAL_COST_RATIO in call:
                     # handle exact cases first
-                    call.weight = call[TOTAL_TIME_RATIO]
+                    call.weight = call[TOTAL_COST_RATIO]
                 else:
                     # make a safe estimate
                     call.weight = min(
-                        function[TOTAL_TIME_RATIO], callee[TOTAL_TIME_RATIO]
+                        function[TOTAL_COST_RATIO], callee[TOTAL_COST_RATIO]
                     )
 
         # prune the nodes
@@ -1160,11 +1162,11 @@ class Profile(Object):
                 ):
                     del function.calls[callee_id]
 
-        if color_nodes_by_selftime:
-            # There may be no functions, or, with --leaf, none with self time.
+        if color_nodes_by_selfcost:
+            # There may be no functions, or, with --leaf, none with self cost.
             max_ratio = (
                 max(
-                    (function[TIME_RATIO] for function in self.functions.values()),
+                    (function[COST_RATIO] for function in self.functions.values()),
                     default=0.0,
                 )
                 or 1.0
@@ -1172,7 +1174,7 @@ class Profile(Object):
 
             # apply rescaled weights for coloring
             for function in self.functions.values():
-                function.weight = function[TIME_RATIO] / max_ratio
+                function.weight = function[COST_RATIO] / max_ratio
 
 
 ########################################################################
@@ -1237,7 +1239,7 @@ class JsonParser(Parser):
     def _reject_constant(token):  # pragma: no cover
         # NaN/Infinity are not valid JSON (schema.json defines costs as finite
         # numbers), but Python's json module accepts them as an extension. A
-        # non-finite cost poisons the SAMPLES total and every derived ratio, so
+        # non-finite cost poisons the COST total and every derived ratio, so
         # refuse the tokens instead of accepting them.
         raise ValueError('invalid JSON token %r' % token)
 
@@ -1520,12 +1522,12 @@ class GprofParser(Parser):
         self.parse_cg()
 
         profile = Profile()
-        profile[TIME] = 0.0
+        profile[COST] = 0.0
 
         for entry in self.functions.values():
             # populate the function
             function = Function(entry.index, entry.name)
-            function[TIME] = entry.self
+            function[COST] = entry.self
             if entry.called is not None:
                 function.called = entry.called
             if entry.called_self is not None:
@@ -1545,7 +1547,7 @@ class GprofParser(Parser):
                     # static call graph analysis dont have a call graph entry so we need
                     # to add them here
                     missing = Function(child.index, child.name)
-                    missing[TIME] = 0.0
+                    missing[COST] = 0.0
                     missing.called = 0
                     profile.add_function(missing)
 
@@ -1553,13 +1555,13 @@ class GprofParser(Parser):
 
             profile.add_function(function)
 
-            profile[TIME] = profile[TIME] + function[TIME]
+            profile[COST] = profile[COST] + function[COST]
 
         # Compute derived events
         profile.validate()
-        profile.ratio(TIME_RATIO, TIME)
-        flows = profile.estimate_flows(TIME, CALLS)
-        profile.derive_from_flows(TIME, TOTAL_TIME, flows)
+        profile.ratio(COST_RATIO, COST)
+        flows = profile.estimate_flows()
+        profile.derive_from_flows(flows)
 
         return profile
 
@@ -1662,7 +1664,7 @@ class CallgrindParser(LineParser):
         self.cost_events = []
 
         self.profile = Profile()
-        self.profile[SAMPLES] = 0
+        self.profile[COST] = 0
 
     def parse(self):
         # read lookahead
@@ -1678,14 +1680,14 @@ class CallgrindParser(LineParser):
 
         # compute derived data
         self.profile.validate()
-        self.profile.ratio(TIME_RATIO, SAMPLES)
+        self.profile.ratio(COST_RATIO, COST)
         # The cost of a call includes everything below it.  When a call repeats in
-        # the stack that cost counts once for every time.
+        # the stack that cost counts once for each repetition.
         flows = collections.defaultdict(dict)
         for function in self.profile.functions.values():
             for call in function.calls.values():
-                flows[call.callee_id][function.id] = call[SAMPLES2]
-        self.profile.derive_from_flows(SAMPLES, TOTAL_SAMPLES, flows)
+                flows[call.callee_id][function.id] = call[FLOW]
+        self.profile.derive_from_flows(flows)
 
         return self.profile
 
@@ -1793,8 +1795,8 @@ class CallgrindParser(LineParser):
         events = [float(event) for event in events]
 
         if calls is None:
-            function[SAMPLES] += events[0]
-            self.profile[SAMPLES] += events[0]
+            function[COST] += events[0]
+            self.profile[COST] += events[0]
         else:
             callee = self.get_callee()
             callee.called += calls
@@ -1804,11 +1806,11 @@ class CallgrindParser(LineParser):
             except KeyError:
                 call = Call(callee.id)
                 call[CALLS] = calls
-                call[SAMPLES2] = events[0]
+                call[FLOW] = events[0]
                 function.add_call(call)
             else:
                 call[CALLS] += calls
-                call[SAMPLES2] += events[0]
+                call[FLOW] += events[0]
 
         self.consume()
         return True
@@ -1922,7 +1924,7 @@ class CallgrindParser(LineParser):
             function = Function(id, name)
             if module:
                 function.module = os.path.basename(module)
-            function[SAMPLES] = 0
+            function[COST] = 0
             function.called = 0
             self.profile.add_function(function)
         return function
@@ -2126,11 +2128,11 @@ class SleepyParser(Parser):
             line = line.decode('UTF-8').rstrip('\r\n')
 
             fields = line.split()
-            samples = float(fields[0])
+            cost = float(fields[0])
             callstack = fields[1:]
 
             callstack = [self.symbols[symbol_id] for symbol_id in callstack]
-            self.profile.add_stack(callstack, samples)
+            self.profile.add_stack(callstack, cost)
 
     def parse(self):
         profile = self.profile
@@ -2207,25 +2209,25 @@ class PstatsParser:
         return function
 
     def parse(self):
-        self.profile[TIME] = 0.0
-        self.profile[TOTAL_TIME] = self.stats.total_tt
+        self.profile[COST] = 0.0
+        self.profile[TOTAL_COST] = self.stats.total_tt
         for fn, (cc, nc, tt, ct, callers) in self.stats.stats.items():
             callee = self.get_function(fn)
             callee.called = nc
-            callee[TOTAL_TIME] = ct
-            callee[TIME] = tt
-            self.profile[TIME] += tt
-            self.profile[TOTAL_TIME] = max(self.profile[TOTAL_TIME], ct)
+            callee[TOTAL_COST] = ct
+            callee[COST] = tt
+            self.profile[COST] += tt
+            self.profile[TOTAL_COST] = max(self.profile[TOTAL_COST], ct)
             for fn, value in callers.items():
                 caller = self.get_function(fn)
                 call = Call(callee.id)
                 if isinstance(value, tuple):
                     # pstats.Stats.add() sums these element by element when
                     # merging profiles, so there is always one tuple.
-                    _, call[CALLS], _, call[TOTAL_TIME] = value
+                    _, call[CALLS], _, call[TOTAL_COST] = value
                 else:
                     call[CALLS] = value
-                    call[TOTAL_TIME] = ratio(value, nc) * ct
+                    call[TOTAL_COST] = ratio(value, nc) * ct
 
                 caller.add_call(call)
 
@@ -2235,8 +2237,8 @@ class PstatsParser:
 
         # Compute derived events
         self.profile.validate()
-        self.profile.ratio(TIME_RATIO, TIME)
-        self.profile.ratio(TOTAL_TIME_RATIO, TOTAL_TIME)
+        self.profile.ratio(COST_RATIO, COST)
+        self.profile.ratio(TOTAL_COST_RATIO, TOTAL_COST)
 
         return self.profile
 
@@ -2777,8 +2779,8 @@ class DotWriter:
 
         return name
 
-    show_function_events: ClassVar[list[Event]] = [TOTAL_TIME_RATIO, TIME_RATIO]
-    show_edge_events: ClassVar[list[Event]] = [TOTAL_TIME_RATIO, CALLS]
+    show_function_events: ClassVar[list[Event]] = [TOTAL_COST_RATIO, COST_RATIO]
+    show_edge_events: ClassVar[list[Event]] = [TOTAL_COST_RATIO, CALLS]
 
     def graphs_compare(self, profile1, profile2, theme, options):
         self.begin_graph()
@@ -2846,7 +2848,7 @@ class DotWriter:
 
                         difference = abs(event1 - event2) * 100
 
-                        if event == TOTAL_TIME_RATIO:
+                        if event == TOTAL_COST_RATIO:
                             weight_difference = difference
                             if difference >= tolerance:
                                 if event2 > event1 and not only_faster:
@@ -3221,7 +3223,7 @@ def selectStacks(profile, root, leaf=""):
 def main(argv=sys.argv[1:]):
     """Main program."""
 
-    global rawStacks, timeFormat, fullPath
+    global rawStacks, costFormat, fullPath
 
     formatNames = list(formats.keys())
     formatNames.sort()
@@ -3294,14 +3296,14 @@ def main(argv=sys.argv[1:]):
     argparser.add_argument(
         '--color-nodes-by-selftime',
         action="store_true",
-        dest="color_nodes_by_selftime",
+        dest="color_nodes_by_selfcost",
         default=False,
         help="color nodes by self time, rather than by total time (sum of self and descendants)",
     )
     argparser.add_argument(
         '--colour-nodes-by-selftime',
         action="store_true",
-        dest="color_nodes_by_selftime",
+        dest="color_nodes_by_selfcost",
         help=argparse.SUPPRESS,
     )
     argparser.add_argument(
@@ -3321,7 +3323,7 @@ def main(argv=sys.argv[1:]):
     )
     argparser.add_argument(
         '--time-format',
-        default=DEFAULT_TIME_FORMAT,
+        default=DEFAULT_COST_FORMAT,
         help="format to use for showing time values [default: %(default)s]",
     )
     argparser.add_argument(
@@ -3462,7 +3464,7 @@ with '%%', a dump of all available information is performed for selected entries
     theme.skew = options.theme_skew
 
     rawStacks = options.raw_stacks
-    timeFormat = options.time_format
+    costFormat = options.time_format
     fullPath = options.full_path
 
     try:
@@ -3522,8 +3524,8 @@ with '%%', a dump of all available information is performed for selected entries
 
     labelNames = options.node_labels or defaultLabelNames
     dot.show_function_events = [labels[l] for l in labelNames]
-    if options.show_samples:
-        dot.show_function_events.append(SAMPLES)
+    if options.show_samples and COST not in dot.show_function_events:
+        dot.show_function_events.append(COST)
 
     if options.compare:
         if options.root:
@@ -3533,13 +3535,13 @@ with '%%', a dump of all available information is performed for selected entries
             options.node_thres / 100.0,
             options.edge_thres / 100.0,
             options.filter_paths,
-            options.color_nodes_by_selftime,
+            options.color_nodes_by_selfcost,
         )
         profile2.prune(
             options.node_thres / 100.0,
             options.edge_thres / 100.0,
             options.filter_paths,
-            options.color_nodes_by_selftime,
+            options.color_nodes_by_selfcost,
         )
 
         if options.root:
@@ -3558,7 +3560,7 @@ with '%%', a dump of all available information is performed for selected entries
             options.node_thres / 100.0,
             options.edge_thres / 100.0,
             options.filter_paths,
-            options.color_nodes_by_selftime,
+            options.color_nodes_by_selfcost,
             options.path_callees,
         )
         if options.root:
