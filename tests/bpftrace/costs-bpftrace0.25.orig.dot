@@ -1,0 +1,22 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:" -> "main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main@@GLIBC_2.34:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:" -> "__libc_start_call_main:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="_start\n100.00%\n(0.00%)"];
+	"_start:" -> "__libc_start_main@@GLIBC_2.34:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"heavy:" [color="#d9da06", fontcolor="#ffffff", fontsize="10.00", label="heavy\n74.98%\n(0.00%)"];
+	"heavy:" -> "query:" [arrowsize="0.87", color="#d9da06", fontcolor="#d9da06", fontsize="10.00", label="74.98%", labeldistance="3.00", penwidth="3.00"];
+	"ioctl:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="ioctl\n100.00%\n(100.00%)"];
+	"light:" [color="#0c9393", fontcolor="#ffffff", fontsize="10.00", label="light\n25.02%\n(0.00%)"];
+	"light:" -> "query:" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="25.02%", labeldistance="1.00", penwidth="1.00"];
+	"main:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="main\n100.00%\n(0.00%)"];
+	"main:" -> "heavy:" [arrowsize="0.87", color="#d9da06", fontcolor="#d9da06", fontsize="10.00", label="74.98%", labeldistance="3.00", penwidth="3.00"];
+	"main:" -> "light:" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="25.02%", labeldistance="1.00", penwidth="1.00"];
+	"query:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="query\n100.00%\n(0.00%)"];
+	"query:" -> "ioctl:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+}

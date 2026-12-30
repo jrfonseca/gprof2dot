@@ -1,0 +1,31 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"(below main)" [color="#ff0200", fontcolor="#ffffff", fontsize="10.00", label="costs\n(below main)\n99.80%\n(0.00%)\n2×"];
+	"(below main)" -> "__libc_start_main@@GLIBC_2.34" [arrowsize="1.00", color="#ff0200", fontcolor="#ff0200", fontsize="10.00", label="99.80%\n1×", labeldistance="3.99", penwidth="3.99"];
+	"(below main)" -> main [arrowsize="1.00", color="#ff0200", fontcolor="#ff0200", fontsize="10.00", label="99.80%\n1×", labeldistance="3.99", penwidth="3.99"];
+	"0x00000000000232c0" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n0x00000000000232c0\n100.00%\n(0.00%)\n0×"];
+	"0x00000000000232c0" -> "(below main)" [arrowsize="1.00", color="#ff0200", fontcolor="#ff0200", fontsize="10.00", label="99.80%\n1×", labeldistance="3.99", penwidth="3.99"];
+	"0x0000000004001110" [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="???\n0x0000000004001110\n4.95%\n(0.00%)\n1×"];
+	"0x0000000004001110" -> "__memset_avx2_unaligned_erms" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="4.95%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"__libc_start_main@@GLIBC_2.34" [color="#ff0200", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n99.80%\n(0.00%)\n1×"];
+	"__libc_start_main@@GLIBC_2.34" -> "(below main)" [arrowsize="1.00", color="#ff0200", fontcolor="#ff0200", fontsize="10.00", label="99.80%\n1×", labeldistance="3.99", penwidth="3.99"];
+	"__memset_avx2_unaligned_erms" [color="#0d2279", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__memset_avx2_unaligned_erms\n4.95%\n(4.95%)\n1×"];
+	chase [color="#0d1575", fontcolor="#ffffff", fontsize="10.00", label="costs\nchase\n1.94%\n(1.94%)\n80×"];
+	guess [color="#0c6389", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n17.27%\n(17.27%)\n80×"];
+	heavy [color="#b4d406", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n71.14%\n(0.00%)\n20×"];
+	heavy -> chase [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.46%\n60×", labeldistance="0.50", penwidth="0.50"];
+	heavy -> guess [arrowsize="0.36", color="#0d4a83", fontcolor="#0d4a83", fontsize="10.00", label="12.95%\n60×", labeldistance="0.52", penwidth="0.52"];
+	heavy -> spin [arrowsize="0.75", color="#39bf09", fontcolor="#39bf09", fontsize="10.00", label="56.66%\n60×", labeldistance="2.27", penwidth="2.27"];
+	light [color="#0c8b92", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n23.71%\n(0.00%)\n20×"];
+	light -> chase [arrowsize="0.35", color="#0d0f73", fontcolor="#0d0f73", fontsize="10.00", label="0.49%\n20×", labeldistance="0.50", penwidth="0.50"];
+	light -> guess [arrowsize="0.35", color="#0d1f78", fontcolor="#0d1f78", fontsize="10.00", label="4.32%\n20×", labeldistance="0.50", penwidth="0.50"];
+	light -> spin [arrowsize="0.43", color="#0c6c8b", fontcolor="#0c6c8b", fontsize="10.00", label="18.89%\n20×", labeldistance="0.76", penwidth="0.76"];
+	main [color="#ff0200", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n99.80%\n(0.00%)\n1×"];
+	main -> "0x0000000004001110" [arrowsize="0.35", color="#0d2279", fontcolor="#0d2279", fontsize="10.00", label="4.95%\n1×", labeldistance="0.50", penwidth="0.50"];
+	main -> heavy [arrowsize="0.84", color="#b4d406", fontcolor="#b4d406", fontsize="10.00", label="71.14%\n20×", labeldistance="2.85", penwidth="2.85"];
+	main -> light [arrowsize="0.49", color="#0c8b92", fontcolor="#0c8b92", fontsize="10.00", label="23.71%\n20×", labeldistance="0.95", penwidth="0.95"];
+	spin [color="#dad605", fontcolor="#ffffff", fontsize="10.00", label="costs\nspin\n75.54%\n(75.54%)\n80×"];
+}

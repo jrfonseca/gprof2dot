@@ -1,0 +1,110 @@
+stdin:1:254-273: WARNING: Return value discarded.
+tracepoint:syscalls:sys_enter_ioctl /pid == 3583772/ { @ioctls[tid, ustack] = count(); } tracepoint:sched:sched_switch /pid == 3583772/ { @start[tid] = nsecs; } kprobe:finish_task_switch* /@start[tid]/ { @offcpu[tid, ustack] = sum(nsecs - @start[tid]); delete(@start[tid]); } interval:s:1 { exit(); }
+                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~
+
+
+@ioctls[3583772, 
+        ioctl+61
+        query+68
+        light+24
+        main+253
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 7900
+@ioctls[3583772, 
+        ioctl+61
+        query+68
+        heavy+34
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 23680
+@offcpu[3583772, 
+        guess+119
+        light+14
+        main+253
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 9177
+@offcpu[3583772, 
+        spin+34
+        heavy+29
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 36395
+@offcpu[3583772, 
+        spin+21
+        heavy+29
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 39073
+@offcpu[3583772, 
+        spin+23
+        heavy+29
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 50797
+@offcpu[3583772, 
+        chase+88
+        light+9
+        main+253
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 67975
+@offcpu[3583772, 
+        guess+73
+        heavy+24
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 82245
+@offcpu[3583772, 
+        ioctl+61
+        query+68
+        heavy+34
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 84111
+@offcpu[3583772, 
+        chase+88
+        heavy+19
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 161472
+@offcpu[3583772, 
+        __internal_syscall_cancel+126
+        clock_nanosleep@@GLIBC_2.17+50
+        __nanosleep+23
+        nap+46
+        light+29
+        main+253
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 104036834
+@offcpu[3583772, 
+        __internal_syscall_cancel+126
+        clock_nanosleep@@GLIBC_2.17+50
+        __nanosleep+23
+        nap+46
+        heavy+39
+        main+245
+        __libc_start_call_main+129
+        __libc_start_main@@GLIBC_2.34+136
+        _start+37
+]: 313299958

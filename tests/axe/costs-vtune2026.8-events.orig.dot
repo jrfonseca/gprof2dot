@@ -1,0 +1,38 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"[Outside any known module]:" [color="#0d1676", fontcolor="#ffffff", fontsize="10.00", label="[Outside any known module]\n2.27%\n(1.69%)"];
+	"[Outside any known module]:" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d1375", fontcolor="#0d1375", fontsize="10.00", label="1.47%", labeldistance="0.50", penwidth="0.50"];
+	"[Outside any known module]:" -> "__GI___ioctl:libc.so.6" [arrowsize="0.35", color="#0d0d73", fontcolor="#0d0d73", fontsize="10.00", label="0.12%", labeldistance="0.50", penwidth="0.50"];
+	"[Outside any known module]:" -> "__memset_avx2_unaligned_erms:libc.so.6" [arrowsize="0.35", color="#0d0f73", fontcolor="#0d0f73", fontsize="10.00", label="0.46%", labeldistance="0.50", penwidth="0.50"];
+	"__GI___ioctl:libc.so.6" [color="#0d0f74", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__GI___ioctl\n0.62%\n(0.14%)"];
+	"__GI___ioctl:libc.so.6" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.60%", labeldistance="0.50", penwidth="0.50"];
+	"__libc_start_call_main:libc.so.6" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n99.36%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:costs" [arrowsize="1.00", color="#fe0700", fontcolor="#fe0700", fontsize="10.00", label="99.36%", labeldistance="3.97", penwidth="3.97"];
+	"__libc_start_main_impl:libc.so.6" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n99.36%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#fe0700", fontcolor="#fe0700", fontsize="10.00", label="99.36%", labeldistance="3.97", penwidth="3.97"];
+	"__memset_avx2_unaligned_erms:libc.so.6" [color="#0d1174", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__memset_avx2_unaligned_erms\n0.92%\n(0.50%)"];
+	"__memset_avx2_unaligned_erms:libc.so.6" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0e73", fontcolor="#0d0e73", fontsize="10.00", label="0.42%", labeldistance="0.50", penwidth="0.50"];
+	"_start:costs" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="costs\n_start\n99.36%\n(0.00%)"];
+	"_start:costs" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#fe0700", fontcolor="#fe0700", fontsize="10.00", label="99.36%", labeldistance="3.97", penwidth="3.97"];
+	"chase:costs" [color="#50c308", fontcolor="#ffffff", fontsize="10.00", label="costs\nchase\n59.59%\n(59.49%)"];
+	"chase:costs" -> "[Outside any known module]:" [arrowsize="0.35", color="#0d0d73", fontcolor="#0d0d73", fontsize="10.00", label="0.10%", labeldistance="0.50", penwidth="0.50"];
+	"guess:costs" [color="#0d5085", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n14.00%\n(14.00%)"];
+	"heavy:costs" [color="#d3d906", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n74.31%\n(0.00%)"];
+	"heavy:costs" -> "chase:costs" [arrowsize="0.67", color="#0aaf2b", fontcolor="#0aaf2b", fontsize="10.00", label="44.99%", labeldistance="1.80", penwidth="1.80"];
+	"heavy:costs" -> "guess:costs" [arrowsize="0.35", color="#0d3d80", fontcolor="#0d3d80", fontsize="10.00", label="10.48%", labeldistance="0.50", penwidth="0.50"];
+	"heavy:costs" -> "query:costs" [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.66%", labeldistance="0.50", penwidth="0.50"];
+	"heavy:costs" -> "spin:costs" [arrowsize="0.42", color="#0c668a", fontcolor="#0c668a", fontsize="10.00", label="17.88%", labeldistance="0.72", penwidth="0.72"];
+	"light:costs" [color="#0c9093", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n24.56%\n(0.00%)"];
+	"light:costs" -> "chase:costs" [arrowsize="0.38", color="#0c5386", fontcolor="#0c5386", fontsize="10.00", label="14.50%", labeldistance="0.58", penwidth="0.58"];
+	"light:costs" -> "guess:costs" [arrowsize="0.35", color="#0d1c77", fontcolor="#0d1c77", fontsize="10.00", label="3.47%", labeldistance="0.50", penwidth="0.50"];
+	"light:costs" -> "spin:costs" [arrowsize="0.35", color="#0d297b", fontcolor="#0d297b", fontsize="10.00", label="6.37%", labeldistance="0.50", penwidth="0.50"];
+	"main:costs" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n99.36%\n(0.00%)"];
+	"main:costs" -> "heavy:costs" [arrowsize="0.86", color="#d3d906", fontcolor="#d3d906", fontsize="10.00", label="74.31%", labeldistance="2.97", penwidth="2.97"];
+	"main:costs" -> "light:costs" [arrowsize="0.50", color="#0c9093", fontcolor="#0c9093", fontsize="10.00", label="24.56%", labeldistance="0.98", penwidth="0.98"];
+	"query:costs" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="costs\nquery\n0.70%\n(0.00%)"];
+	"query:costs" -> "__GI___ioctl:libc.so.6" [arrowsize="0.35", color="#0d0f74", fontcolor="#0d0f74", fontsize="10.00", label="0.62%", labeldistance="0.50", penwidth="0.50"];
+	"spin:costs" [color="#0c8e92", fontcolor="#ffffff", fontsize="10.00", label="costs\nspin\n24.24%\n(24.16%)"];
+}

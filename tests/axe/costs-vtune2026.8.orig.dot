@@ -1,0 +1,33 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:costs" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__memset_avx2_unaligned_erms:libc.so.6" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__memset_avx2_unaligned_erms\n0.84%\n(0.84%)"];
+	"_start:costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\n_start\n100.00%\n(0.00%)"];
+	"_start:costs" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"chase:costs" [color="#0ba166", fontcolor="#ffffff", fontsize="10.00", label="costs\nchase\n34.73%\n(34.73%)"];
+	"guess:costs" [color="#0d327e", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n8.37%\n(8.37%)"];
+	"heavy:costs" [color="#bcd506", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n71.97%\n(0.00%)"];
+	"heavy:costs" -> "chase:costs" [arrowsize="0.50", color="#0c9193", fontcolor="#0c9193", fontsize="10.00", label="24.69%", labeldistance="0.99", penwidth="0.99"];
+	"heavy:costs" -> "guess:costs" [arrowsize="0.35", color="#0d287b", fontcolor="#0d287b", fontsize="10.00", label="6.28%", labeldistance="0.50", penwidth="0.50"];
+	"heavy:costs" -> "query:costs" [arrowsize="0.35", color="#0d2179", fontcolor="#0d2179", fontsize="10.00", label="4.60%", labeldistance="0.50", penwidth="0.50"];
+	"heavy:costs" -> "spin:costs" [arrowsize="0.60", color="#0ba260", fontcolor="#0ba260", fontsize="10.00", label="35.98%", labeldistance="1.44", penwidth="1.44"];
+	"light:costs" [color="#0c968a", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n27.20%\n(0.00%)"];
+	"light:costs" -> "chase:costs" [arrowsize="0.35", color="#0d3b80", fontcolor="#0d3b80", fontsize="10.00", label="10.04%", labeldistance="0.50", penwidth="0.50"];
+	"light:costs" -> "guess:costs" [arrowsize="0.35", color="#0d1675", fontcolor="#0d1675", fontsize="10.00", label="2.09%", labeldistance="0.50", penwidth="0.50"];
+	"light:costs" -> "query:costs" [arrowsize="0.35", color="#0d1675", fontcolor="#0d1675", fontsize="10.00", label="2.09%", labeldistance="0.50", penwidth="0.50"];
+	"light:costs" -> "spin:costs" [arrowsize="0.36", color="#0d4a84", fontcolor="#0d4a84", fontsize="10.00", label="12.97%", labeldistance="0.52", penwidth="0.52"];
+	"main:costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n100.00%\n(0.00%)"];
+	"main:costs" -> "heavy:costs" [arrowsize="0.85", color="#bcd506", fontcolor="#bcd506", fontsize="10.00", label="71.97%", labeldistance="2.88", penwidth="2.88"];
+	"main:costs" -> "light:costs" [arrowsize="0.52", color="#0c968a", fontcolor="#0c968a", fontsize="10.00", label="27.20%", labeldistance="1.09", penwidth="1.09"];
+	"main:costs" -> "memset:costs" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.84%", labeldistance="0.50", penwidth="0.50"];
+	"memset:costs" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="costs\nmemset\n0.84%\n(0.00%)"];
+	"memset:costs" -> "__memset_avx2_unaligned_erms:libc.so.6" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.84%", labeldistance="0.50", penwidth="0.50"];
+	"query:costs" [color="#0d2a7b", fontcolor="#ffffff", fontsize="10.00", label="costs\nquery\n6.69%\n(6.69%)"];
+	"spin:costs" [color="#0ab411", fontcolor="#ffffff", fontsize="10.00", label="costs\nspin\n48.95%\n(48.95%)"];
+}

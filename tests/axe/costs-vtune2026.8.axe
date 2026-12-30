@@ -1,0 +1,25 @@
+Function Stack,CPU Time:Total,CPU Time:Effective Time:Total,CPU Time:Spin Time:Total,CPU Time:Overhead Time:Total,CPU Time:Self,CPU Time:Effective Time:Self,CPU Time:Spin Time:Self,CPU Time:Overhead Time:Self,Wait Time:Total,Wait Time:Idle:Total,Wait Time:Poor:Total,Wait Time:Ok:Total,Wait Time:Ideal:Total,Wait Time:Over:Total,Wait Time:Self,Wait Time:Idle:Self,Wait Time:Poor:Self,Wait Time:Ok:Self,Wait Time:Ideal:Self,Wait Time:Over:Self,Wait Count:Total,Wait Count:Self,Module,Function (Full),Source File,Start Address
+Total,100.000000,100.000000,,,0.0,0.0,0.0,0.0,100.000000,100.000000,100.000000,,,,0.0,0.0,0.0,0.0,0.0,0.0,100.000000,0,[Unknown],[Unknown],[Unknown],[Unknown]
+ _start,100.000000,100.000000,,,0.0,0.0,0.0,0.0,100.000000,100.000000,100.000000,,,,0.0,0.0,0.0,0.0,0.0,0.0,100.000000,0,costs,_start,[Unknown],0x12c0
+  __libc_start_main_impl,100.000000,100.000000,,,0.0,0.0,0.0,0.0,100.000000,100.000000,100.000000,,,,0.0,0.0,0.0,0.0,0.0,0.0,100.000000,0,libc.so.6,__libc_start_main_impl,libc-start.c,0x2a690
+   __libc_start_call_main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,100.000000,100.000000,100.000000,,,,0.0,0.0,0.0,0.0,0.0,0.0,100.000000,0,libc.so.6,__libc_start_call_main,libc_start_call_main.h,0x2a580
+    main,100.000000,100.000000,,,0.0,0.0,0.0,0.0,100.000000,100.000000,100.000000,,,,0.0,0.0,0.0,0.0,0.0,0.0,100.000000,0,costs,main,costs.c,0x1190
+     heavy,71.966527,71.966527,,,0.0,0.0,0.0,0.0,75.030390,75.227616,74.986719,,,,0.0,0.0,0.0,0.0,0.0,0.0,75.000000,0,costs,heavy,costs.c,0x15f0
+      spin,35.983264,35.983264,,,0.860000,0.860000,0.0,0.0,,,,,,,,,,,,,,,costs,spin,costs.c,0x14d0
+      chase,24.686192,24.686192,,,0.590000,0.590000,0.0,0.0,,,,,,,,,,,,,,,costs,chase,costs.c,0x13c0
+      guess,6.276151,6.276151,,,0.150000,0.150000,0.0,0.0,,,,,,,,,,,,,,,costs,guess,costs.c,0x1440
+      query,4.602510,4.602510,,,0.110000,0.110000,0.0,0.0,,,,,,,,,,,,,,,costs,query,costs.c,0x1180
+      nap,0.418410,0.418410,,,0.0,0.0,0.0,0.0,75.030390,75.227616,74.986719,,,,1.508116,0.274120,1.233996,0.0,0.0,0.0,75.000000,6000,costs,nap,costs.c,0x1590
+       tss_get,0.418410,0.418410,,,0.0,0.0,0.0,0.0,,,,,,,,,,,,,,,libpincrt.so,tss_get,[Unknown],0x7d8e0
+        func@0xd3810,0.418410,0.418410,,,0.0,0.0,0.0,0.0,,,,,,,,,,,,,,,libpincrt.so,func@0xd3810,[Unknown],0xd3810
+         func@0xf3b40,0.418410,0.418410,,,0.0,0.0,0.0,0.0,,,,,,,,,,,,,,,libpincrt.so,func@0xf3b40,[Unknown],0xf3b40
+          func@0xd19b0,0.418410,0.418410,,,0.0,0.0,0.0,0.0,,,,,,,,,,,,,,,libpincrt.so,func@0xd19b0,[Unknown],0xd19b0
+           pinos_bare_syscall,0.418410,0.418410,,,0.010000,0.010000,0.0,0.0,,,,,,,,,,,,,,,libpincrt.so,pinos_bare_syscall,[Unknown],0x106340
+     light,27.196653,27.196653,,,0.0,0.0,0.0,0.0,24.969610,24.772384,25.013281,,,,0.0,0.0,0.0,0.0,0.0,0.0,25.000000,0,costs,light,costs.c,0x1640
+      spin,12.970711,12.970711,,,0.310000,0.310000,0.0,0.0,,,,,,,,,,,,,,,costs,spin,costs.c,0x14d0
+      chase,10.041841,10.041841,,,0.240000,0.240000,0.0,0.0,,,,,,,,,,,,,,,costs,chase,costs.c,0x13c0
+      guess,2.092050,2.092050,,,0.050000,0.050000,0.0,0.0,,,,,,,,,,,,,,,costs,guess,costs.c,0x1440
+      query,2.092050,2.092050,,,0.050000,0.050000,0.0,0.0,,,,,,,,,,,,,,,costs,query,costs.c,0x1180
+      nap,,,,,,,,,24.969610,24.772384,25.013281,,,,0.501891,0.090268,0.411623,0.0,0.0,0.0,25.000000,2000,costs,nap,costs.c,0x1590
+     memset,0.836820,0.836820,,,0.0,0.0,0.0,0.0,,,,,,,,,,,,,,,costs,memset,string_fortified.h,0x1258
+      __memset_avx2_unaligned_erms,0.836820,0.836820,,,0.020000,0.020000,0.0,0.0,,,,,,,,,,,,,,,libc.so.6,__memset_avx2_unaligned_erms,memset-vec-unaligned-erms.S,0x198640

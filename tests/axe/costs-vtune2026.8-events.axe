@@ -1,0 +1,169 @@
+Function Stack,Hardware Event Count:CPU_CLK_UNHALTED.THREAD:Total,Hardware Event Count:MEM_LOAD_RETIRED.L3_MISS:Total,Hardware Event Count:CYCLE_ACTIVITY.STALLS_TOTAL:Total,Hardware Event Count:CPU_CLK_UNHALTED.THREAD:Self,Hardware Event Count:MEM_LOAD_RETIRED.L3_MISS:Self,Hardware Event Count:CYCLE_ACTIVITY.STALLS_TOTAL:Self,Module,Function (Full),Source File,Start Address
+Total,100.000000,100.000000,100.000000,0,0,0,[Unknown],[Unknown],[Unknown],[Unknown]
+ _start,99.357301,100.000000,99.471804,0,0,0,costs,_start,[Unknown],0x12c0
+  __libc_start_main_impl,99.357301,100.000000,99.471804,0,0,0,libc.so.6,__libc_start_main_impl,libc-start.c,0x2a690
+   __libc_start_call_main,99.357301,100.000000,99.471804,0,0,0,libc.so.6,__libc_start_call_main,libc_start_call_main.h,0x2a580
+    main,99.357301,100.000000,99.471804,0,0,0,costs,main,costs.c,0x1190
+     heavy,74.312111,74.747475,74.180519,0,0,1000003,costs,heavy,costs.c,0x15f0
+      chase,44.988954,74.747475,67.298431,4474006711,11104662,4332012996,costs,chase,costs.c,0x13c0
+       [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.060253,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.060253,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.040169,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.040169,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.020084,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+      spin,17.875075,0.0,0.077676,1772002658,0,2000006,costs,spin,costs.c,0x14d0
+       [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.080337,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.080337,0.0,0.046606,2000003,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.060253,0.0,0.031070,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.060253,0.0,0.015535,6000009,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.0,0.0,0.015535,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+      guess,10.484033,0.0,6.307286,1044001566,0,405001215,costs,guess,costs.c,0x1440
+       [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.0,0.0,0.015535,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+      query,0.662784,0.0,0.326239,0,0,0,costs,query,costs.c,0x1180
+       __GI___ioctl,0.582446,0.0,0.326239,2000003,0,0,libc.so.6,__GI___ioctl,ioctl.c,0x132bc0
+        [Outside any known module],0.562362,0.0,0.326239,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.441856,0.0,0.295169,10000015,0,7000021,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.341434,0.0,0.186422,4000006,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.301265,0.0,0.186422,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.301265,0.0,0.170887,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.301265,0.0,0.155352,4000006,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.261097,0.0,0.139817,20000030,0,8000024,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.060253,0.0,0.015535,4000006,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                  [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                   [Outside any known module],0.020084,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         __GI___ioctl,0.120506,0.0,0.031070,12000018,0,2000006,libc.so.6,__GI___ioctl,ioctl.c,0x132bc0
+       [Outside any known module],0.080337,0.0,0.0,8000012,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+      nap,0.261097,0.0,0.108746,0,0,0,costs,nap,costs.c,0x1590
+       __GI___nanosleep,0.261097,0.0,0.108746,2000003,0,0,libc.so.6,__GI___nanosleep,nanosleep.c,0x1037f0
+        __GI___clock_nanosleep,0.241012,0.0,0.108746,0,0,0,libc.so.6,__GI___clock_nanosleep,clock_nanosleep.c,0xf5c00
+         __internal_syscall_cancel,0.241012,0.0,0.108746,0,0,0,libc.so.6,__internal_syscall_cancel,cancellation.c,0xa03d0
+          [Outside any known module],0.241012,0.0,0.108746,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.241012,0.0,0.108746,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.241012,0.0,0.093211,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.220928,0.0,0.093211,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.220928,0.0,0.093211,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.220928,0.0,0.093211,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.220928,0.0,0.093211,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.200844,0.0,0.093211,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                  [Outside any known module],0.200844,0.0,0.093211,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                   [Outside any known module],0.200844,0.0,0.093211,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                    [Outside any known module],0.200844,0.0,0.077676,4000006,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                     [Outside any known module],0.160675,0.0,0.062141,8000012,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                      [Outside any known module],0.080337,0.0,0.062141,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                       [Outside any known module],0.080337,0.0,0.046606,4000006,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                        [Outside any known module],0.040169,0.0,0.046606,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                         [Outside any known module],0.040169,0.0,0.031070,4000006,0,2000006,[Unknown],[Outside any known module],[Unknown],0x0
+      [Outside any known module],0.040169,0.0,0.046606,4000006,0,3000009,[Unknown],[Outside any known module],[Unknown],0x0
+     light,24.563165,25.252525,24.778624,0,0,0,costs,light,costs.c,0x1640
+      chase,14.500904,25.252525,22.339599,1440002160,3751575,1438004314,costs,chase,costs.c,0x13c0
+       [Outside any known module],0.040169,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.040169,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.040169,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.040169,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.040169,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.020084,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+      spin,6.366740,0.0,0.0,634000951,0,0,costs,spin,costs.c,0x14d0
+      guess,3.474593,0.0,2.252602,346000519,0,145000435,costs,guess,costs.c,0x1440
+      nap,0.120506,0.0,0.062141,0,0,1000003,costs,nap,costs.c,0x1590
+       __GI___nanosleep,0.120506,0.0,0.046606,0,0,0,libc.so.6,__GI___nanosleep,nanosleep.c,0x1037f0
+        __GI___clock_nanosleep,0.120506,0.0,0.046606,0,0,0,libc.so.6,__GI___clock_nanosleep,clock_nanosleep.c,0xf5c00
+         __internal_syscall_cancel,0.120506,0.0,0.046606,0,0,0,libc.so.6,__internal_syscall_cancel,cancellation.c,0xa03d0
+          [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.120506,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                  [Outside any known module],0.120506,0.0,0.046606,2000003,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                   [Outside any known module],0.100422,0.0,0.031070,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                    [Outside any known module],0.100422,0.0,0.031070,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                     [Outside any known module],0.100422,0.0,0.031070,2000003,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                      [Outside any known module],0.080337,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                       [Outside any known module],0.080337,0.0,0.015535,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                        [Outside any known module],0.080337,0.0,0.0,4000006,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                         [Outside any known module],0.040169,0.0,0.0,4000006,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+      [Outside any known module],0.060253,0.0,0.015535,6000009,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+      query,0.040169,0.0,0.108746,0,0,0,costs,query,costs.c,0x1180
+       __GI___ioctl,0.040169,0.0,0.108746,0,0,0,libc.so.6,__GI___ioctl,ioctl.c,0x132bc0
+        [Outside any known module],0.040169,0.0,0.108746,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.040169,0.0,0.093211,2000003,0,3000009,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.020084,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.020084,0.0,0.046606,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.020084,0.0,0.046606,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.020084,0.0,0.031070,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.020084,0.0,0.031070,2000003,0,2000006,[Unknown],[Outside any known module],[Unknown],0x0
+         __GI___ioctl,0.0,0.0,0.015535,0,0,1000003,libc.so.6,__GI___ioctl,ioctl.c,0x132bc0
+     memset,0.482025,0.0,0.512661,0,0,0,costs,memset,string_fortified.h,0x1258
+      __memset_avx2_unaligned_erms,0.461940,0.0,0.497126,4000006,0,4000012,libc.so.6,__memset_avx2_unaligned_erms,memset-vec-unaligned-erms.S,0x198640
+       [Outside any known module],0.421771,0.0,0.434985,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.421771,0.0,0.434985,6000009,0,5000015,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.361518,0.0,0.357309,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.361518,0.0,0.357309,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.361518,0.0,0.357309,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.361518,0.0,0.341774,4000006,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.321350,0.0,0.326239,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.321350,0.0,0.326239,2000003,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.301265,0.0,0.310704,4000006,0,4000012,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.261097,0.0,0.248563,8000012,0,7000021,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.180759,0.0,0.139817,2000003,0,3000009,[Unknown],[Outside any known module],[Unknown],0x0
+                  [Outside any known module],0.160675,0.0,0.093211,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+                   [Outside any known module],0.160675,0.0,0.077676,6000009,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                    [Outside any known module],0.100422,0.0,0.077676,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                     [Outside any known module],0.100422,0.0,0.077676,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                      [Outside any known module],0.100422,0.0,0.077676,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                       [Outside any known module],0.080337,0.0,0.077676,8000012,0,5000015,[Unknown],[Outside any known module],[Unknown],0x0
+      [Outside any known module],0.020084,0.0,0.015535,2000003,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+ [Outside any known module],0.502109,0.0,0.497126,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+  __memset_avx2_unaligned_erms,0.461940,0.0,0.466056,46000069,0,30000090,libc.so.6,__memset_avx2_unaligned_erms,memset-vec-unaligned-erms.S,0x198640
+  [Outside any known module],0.020084,0.0,0.031070,0,0,2000006,[Unknown],[Outside any known module],[Unknown],0x0
+   [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+    [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+     [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+      [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+       [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+        [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+         [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+          [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+           [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+            [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+             [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+              [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+               [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                 [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                  [Outside any known module],0.020084,0.0,0.0,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+                   [Outside any known module],0.020084,0.0,0.0,2000003,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+ chase,0.100422,0.0,0.0,10000015,0,0,costs,chase,costs.c,0x13c0
+ guess,0.040169,0.0,0.0,4000006,0,0,costs,guess,costs.c,0x1440
+ __GI___clock_nanosleep,0.0,0.0,0.015535,0,0,0,libc.so.6,__GI___clock_nanosleep,clock_nanosleep.c,0xf5c00
+  __internal_syscall_cancel,0.0,0.0,0.015535,0,0,0,libc.so.6,__internal_syscall_cancel,cancellation.c,0xa03d0
+   [Outside any known module],0.0,0.0,0.015535,0,0,0,[Unknown],[Outside any known module],[Unknown],0x0
+    [Outside any known module],0.0,0.0,0.015535,0,0,1000003,[Unknown],[Outside any known module],[Unknown],0x0
+ spin,0.0,0.0,0.015535,0,0,1000003,costs,spin,costs.c,0x14d0

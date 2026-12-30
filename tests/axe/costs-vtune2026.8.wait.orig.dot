@@ -1,0 +1,20 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:libc.so.6" -> "main:costs" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main_impl:libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main_impl\n100.00%\n(0.00%)"];
+	"__libc_start_main_impl:libc.so.6" -> "__libc_start_call_main:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\n_start\n100.00%\n(0.00%)"];
+	"_start:costs" -> "__libc_start_main_impl:libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"heavy:costs" [color="#dad906", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n75.03%\n(0.00%)"];
+	"heavy:costs" -> "nap:costs" [arrowsize="0.87", color="#dad906", fontcolor="#dad906", fontsize="10.00", label="75.03%", labeldistance="3.00", penwidth="3.00"];
+	"light:costs" [color="#0c9393", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n24.97%\n(0.00%)"];
+	"light:costs" -> "nap:costs" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="24.97%", labeldistance="1.00", penwidth="1.00"];
+	"main:costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n100.00%\n(0.00%)"];
+	"main:costs" -> "heavy:costs" [arrowsize="0.87", color="#dad906", fontcolor="#dad906", fontsize="10.00", label="75.03%", labeldistance="3.00", penwidth="3.00"];
+	"main:costs" -> "light:costs" [arrowsize="0.50", color="#0c9393", fontcolor="#0c9393", fontsize="10.00", label="24.97%", labeldistance="1.00", penwidth="1.00"];
+	"nap:costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\nnap\n100.00%\n(100.00%)"];
+}

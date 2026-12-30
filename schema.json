@@ -7,11 +7,13 @@
 			"minimum": 0
 		},
 		"costs": {
+			"description": "kinds of cost in the profile, chosen with --cost and by default the first",
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
 					"description": {
+						"description": "name for --cost, which is #1, #2, etc. when missing or repeated",
 						"type": "string"
 					},
 					"unit": {
@@ -55,6 +57,7 @@
 						"minItems": 1
 					},
 					"cost": {
+						"description": "one number for each of the costs, in the same order",
 						"type": "array",
 						"items": {
 							"type": "number"

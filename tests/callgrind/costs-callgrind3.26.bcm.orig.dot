@@ -1,0 +1,27 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"(below main)" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="costs\n(below main)\n99.28%\n(0.00%)\n2×"];
+	"(below main)" -> "__libc_start_main@@GLIBC_2.34" [arrowsize="1.00", color="#fe0700", fontcolor="#fe0700", fontsize="10.00", label="99.28%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"(below main)" -> main [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.25%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"0x00000000000232c0" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n0x00000000000232c0\n100.00%\n(0.00%)\n0×"];
+	"0x00000000000232c0" -> "(below main)" [arrowsize="1.00", color="#fe0700", fontcolor="#fe0700", fontsize="10.00", label="99.28%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"0x00000000000232c0" -> "_dl_start" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.71%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"__libc_start_main@@GLIBC_2.34" [color="#fe0700", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n99.28%\n(0.00%)\n1×"];
+	"__libc_start_main@@GLIBC_2.34" -> "(below main)" [arrowsize="1.00", color="#fe0800", fontcolor="#fe0800", fontsize="10.00", label="99.28%\n1×", labeldistance="3.97", penwidth="3.97"];
+	"_dl_start" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_start\n0.71%\n(0.01%)\n1×"];
+	"_dl_start" -> "_dl_sysdep_start" [arrowsize="0.35", color="#0d1074", fontcolor="#0d1074", fontsize="10.00", label="0.70%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"_dl_sysdep_start" [color="#0d1074", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\n_dl_sysdep_start\n0.70%\n(0.00%)\n1×"];
+	"_dl_sysdep_start" -> "dl_main" [arrowsize="0.35", color="#0d0f73", fontcolor="#0d0f73", fontsize="10.00", label="0.58%\n1×", labeldistance="0.50", penwidth="0.50"];
+	"dl_main" [color="#0d0f73", fontcolor="#ffffff", fontsize="10.00", label="ld-linux-x86-64.so.2\ndl_main\n0.58%\n(0.03%)\n1×"];
+	guess [color="#fe0900", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n99.14%\n(99.14%)\n80×"];
+	heavy [color="#d4d906", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n74.43%\n(0.01%)\n20×"];
+	heavy -> guess [arrowsize="0.86", color="#d3d906", fontcolor="#d3d906", fontsize="10.00", label="74.36%\n60×", labeldistance="2.97", penwidth="2.97"];
+	light [color="#0c9293", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n24.79%\n(0.00%)\n20×"];
+	light -> guess [arrowsize="0.50", color="#0c9293", fontcolor="#0c9293", fontsize="10.00", label="24.77%\n20×", labeldistance="0.99", penwidth="0.99"];
+	main [color="#fe0800", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n99.25%\n(0.00%)\n1×"];
+	main -> heavy [arrowsize="0.86", color="#d4d906", fontcolor="#d4d906", fontsize="10.00", label="74.43%\n20×", labeldistance="2.98", penwidth="2.98"];
+	main -> light [arrowsize="0.50", color="#0c9293", fontcolor="#0c9293", fontsize="10.00", label="24.79%\n20×", labeldistance="0.99", penwidth="0.99"];
+}

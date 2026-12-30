@@ -1,0 +1,30 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__memset_avx2_unaligned_erms:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="0.35", color="#0d0f73", fontcolor="#0d0f73", fontsize="10.00", label="0.57%", labeldistance="0.50", penwidth="0.50"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/costs" [arrowsize="1.00", color="#fe0600", fontcolor="#fe0600", fontsize="10.00", label="99.43%", labeldistance="3.98", penwidth="3.98"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__memset_avx2_unaligned_erms:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#0d0f73", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__memset_avx2_unaligned_erms\n0.57%\n(0.12%)"];
+	"_start:/tmp/sample/costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\n_start\n100.00%\n(0.00%)"];
+	"_start:/tmp/sample/costs" -> "__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\ncall_init\n100.00%\n(0.00%)"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"chase:/tmp/sample/costs" [color="#38bf09", fontcolor="#ffffff", fontsize="10.00", label="costs\nchase\n56.49%\n(56.49%)"];
+	"guess:/tmp/sample/costs" [color="#0c6089", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n16.86%\n(16.86%)"];
+	"heavy:/tmp/sample/costs" [color="#a1d107", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n69.08%\n(0.00%)"];
+	"heavy:/tmp/sample/costs" -> "chase:/tmp/sample/costs" [arrowsize="0.62", color="#0ba556", fontcolor="#0ba556", fontsize="10.00", label="37.84%", labeldistance="1.51", penwidth="1.51"];
+	"heavy:/tmp/sample/costs" -> "guess:/tmp/sample/costs" [arrowsize="0.35", color="#0d4683", fontcolor="#0d4683", fontsize="10.00", label="12.26%", labeldistance="0.50", penwidth="0.50"];
+	"heavy:/tmp/sample/costs" -> "spin:/tmp/sample/costs" [arrowsize="0.44", color="#0c6d8b", fontcolor="#0c6d8b", fontsize="10.00", label="18.97%", labeldistance="0.76", penwidth="0.76"];
+	"light:/tmp/sample/costs" [color="#0c9b7c", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n30.36%\n(0.00%)"];
+	"light:/tmp/sample/costs" -> "chase:/tmp/sample/costs" [arrowsize="0.43", color="#0c6b8b", fontcolor="#0c6b8b", fontsize="10.00", label="18.65%", labeldistance="0.75", penwidth="0.75"];
+	"light:/tmp/sample/costs" -> "guess:/tmp/sample/costs" [arrowsize="0.35", color="#0d2179", fontcolor="#0d2179", fontsize="10.00", label="4.60%", labeldistance="0.50", penwidth="0.50"];
+	"light:/tmp/sample/costs" -> "spin:/tmp/sample/costs" [arrowsize="0.35", color="#0d2c7c", fontcolor="#0d2c7c", fontsize="10.00", label="7.11%", labeldistance="0.50", penwidth="0.50"];
+	"main:/tmp/sample/costs" [color="#fe0600", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n99.43%\n(0.00%)"];
+	"main:/tmp/sample/costs" -> "heavy:/tmp/sample/costs" [arrowsize="0.83", color="#a1d107", fontcolor="#a1d107", fontsize="10.00", label="69.08%", labeldistance="2.76", penwidth="2.76"];
+	"main:/tmp/sample/costs" -> "light:/tmp/sample/costs" [arrowsize="0.55", color="#0c9b7c", fontcolor="#0c9b7c", fontsize="10.00", label="30.36%", labeldistance="1.21", penwidth="1.21"];
+	"spin:/tmp/sample/costs" [color="#0c958f", fontcolor="#ffffff", fontsize="10.00", label="costs\nspin\n26.08%\n(26.08%)"];
+}

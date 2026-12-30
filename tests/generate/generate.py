@@ -26,7 +26,8 @@ dispatcher.c.  perf, bpftrace and VTune also profile, writing into <program>-<to
   only the innermost frames (-cut);
 - alloca.c, which has large stack frames, that cut the call stacks when perf
   unwinds with DWARF (-dwarf);
-- starts.c, which starts a thread and a fiber with functions that it also calls.
+- starts.c, which starts a thread and a fiber with functions that it also calls;
+- costs.c, which has several kinds of cost.  callgrind profiles it too.
 
 Python's sampling profiler does the same with their Python counterparts
 dispatcher.py, deep.py (instead of alloca.c) and starts.py, the last one also
@@ -35,6 +36,7 @@ following the asyncio tasks (-async).  So does py-spy, but for the tasks.
 Tools that are not installed are skipped.  perf needs
 `sysctl kernel.perf_event_paranoid` to be 2 or less (some distributions default
 to more).  VTune needs that too, and `sysctl kernel.yama.ptrace_scope` to be 0.
+Its package doesn't put it on the PATH, so add /opt/intel/oneapi/vtune/<version>/bin64.
 bpftrace needs root, so it only runs when asked for by name, through
 `sudo -n`, which needs a sudoers rule such as
 
@@ -116,6 +118,10 @@ SCALE_VTUNE = 20000
 SCALE_DISPATCHER_VTUNE = 80000
 SCALE_ALLOCA_VTUNE = 40000
 SCALE_STARTS_VTUNE = 100
+SCALE_COSTS_PERF = 1500
+SCALE_COSTS_BPFTRACE = 100000
+SCALE_COSTS_VTUNE = 2000
+SCALE_COSTS_CALLGRIND = 20
 
 
 def log(msg):
@@ -225,6 +231,14 @@ class Generator:
         text = self.run_perf(exe, SCALE_STARTS_PERF, '--call-graph', 'dwarf', *user)
         self.write('perf', 'perf' + version + '-dwarf', text, 'starts')
 
+        # Several events at once.  Each one is sampled at the given rate, no matter
+        # how often it happens, so the periods vary a lot.
+        events = ['-e', 'cycles:u,cache-misses:u,branch-misses:u', '-F', '99']
+        text = self.run_perf(
+            self.build_single('costs'), SCALE_COSTS_PERF, '-g', *events
+        )
+        self.write('perf', 'perf' + version, text, 'costs')
+
     def run_perf(self, exe, scale, *args):
         data = self.build_dir / 'perf.data'
         run(
@@ -236,13 +250,17 @@ class Generator:
     def callgrind(self):
         version = first_version(output(['valgrind', '--version']))
         out = self.build_dir / 'callgrind.out'
-        for program, exe, scale in [
-            ('sample', self.build('sample'), SCALE_CALLGRIND),
+        # Count cache misses, branch mispredictions and the time in system calls too.
+        costs = ['--cache-sim=yes', '--branch-sim=yes', '--collect-systime=nsec']
+        for program, exe, scale, args in [
+            ('sample', self.build('sample'), SCALE_CALLGRIND, []),
             (
                 'dispatcher',
                 self.build_single('dispatcher'),
                 SCALE_DISPATCHER_CALLGRIND,
+                [],
             ),
+            ('costs', self.build_single('costs'), SCALE_COSTS_CALLGRIND, costs),
         ]:
             run(
                 [
@@ -250,6 +268,7 @@ class Generator:
                     '-q',
                     '--tool=callgrind',
                     '--callgrind-out-file=%s' % out,
+                    *args,
                     exe,
                     scale,
                 ],
@@ -270,17 +289,39 @@ class Generator:
         ]:
             exe = self.build('sample') if program == 'sample' else None
             exe = exe or self.build_single(program)
-            result = self.build_dir / ('vtune-' + program)
-            run(
-                ['vtune', '-collect', 'hotspots', '-quiet', *args]
-                + ['-result-dir', result, '--', exe, scale],
-                stdout=subprocess.DEVNULL,
-            )
-            text = output(
-                ['vtune', '-report', 'top-down', '-quiet', '-call-stack-mode', 'all']
-                + ['-format', 'csv', '-csv-delimiter', 'comma', '-result-dir', result]
-            )
+            text = self.run_vtune(['-collect', 'hotspots', *args], [exe, scale])
             self.write('axe', 'vtune' + version, text, program)
+
+        exe = self.build_single('costs')
+        # CPU and wait times.
+        text = self.run_vtune(['-collect', 'threading'], [exe, SCALE_COSTS_VTUNE])
+        self.write('axe', 'vtune' + version, text, 'costs')
+        # Pipeline stalls and cache misses.  The predefined analyses for these either
+        # have no call stacks, or need more privileges.
+        events = [
+            'CPU_CLK_UNHALTED.THREAD',
+            'CYCLE_ACTIVITY.STALLS_TOTAL',
+            'MEM_LOAD_RETIRED.L3_MISS',
+        ]
+        text = self.run_vtune(
+            ['-collect-with', 'runsa', '-knob', 'enable-stack-collection=true']
+            + ['-knob', 'event-config=' + ','.join(events)],
+            # The efficiency cores, which are never the first, lack these events.
+            ['taskset', '-c', '0', exe, SCALE_COSTS_VTUNE],
+        )
+        self.write('axe', 'vtune' + version + '-events', text, 'costs')
+
+    def run_vtune(self, collect, command):
+        result = self.build_dir / 'vtune'
+        shutil.rmtree(result, ignore_errors=True)
+        run(
+            ['vtune', *collect, '-quiet', '-result-dir', result, '--', *command],
+            stdout=subprocess.DEVNULL,
+        )
+        return output(
+            ['vtune', '-report', 'top-down', '-quiet', '-call-stack-mode', 'all']
+            + ['-format', 'csv', '-csv-delimiter', 'comma', '-result-dir', result]
+        )
 
     def gprof(self):
         version = first_version(output(['gprof', '--version']))
@@ -330,16 +371,33 @@ class Generator:
             text = self.run_bpftrace(exe, scale, '@[tid, ustack] = count();')
             self.write('bpftrace', 'bpftrace' + version, text, program)
 
-    def run_bpftrace(self, exe, scale, action):
+        # Two different costs: a count, and a sum of nanoseconds.
+        text = self.run_bpftrace(
+            self.build_single('costs'),
+            SCALE_COSTS_BPFTRACE,
+            probes='tracepoint:syscalls:sys_enter_ioctl /pid == %(pid)u/ {'
+            ' @ioctls[tid, ustack] = count(); }'
+            ' tracepoint:sched:sched_switch /pid == %(pid)u/ {'
+            ' @start[tid] = nsecs; }'
+            ' kprobe:finish_task_switch* /@start[tid]/ {'
+            ' @offcpu[tid, ustack] = sum(nsecs - @start[tid]);'
+            ' delete(@start[tid]); }',
+        )
+        self.write('bpftrace', 'bpftrace' + version, text, 'costs')
+
+    def run_bpftrace(
+        self,
+        exe,
+        scale,
+        action='',
+        probes='profile:hz:997 /pid == %(pid)u/ { %(action)s }',
+    ):
         proc = subprocess.Popen(
             [exe, str(scale)], cwd=self.build_dir, stdout=subprocess.DEVNULL
         )
         try:
-            script = 'profile:hz:997 /pid == %u/ { %s } interval:s:%u { exit(); }' % (
-                proc.pid,
-                action,
-                BPFTRACE_SECONDS,
-            )
+            script = probes % {'pid': proc.pid, 'action': action}
+            script += ' interval:s:%u { exit(); }' % BPFTRACE_SECONDS
             # Don't pass -p, as it leaves out all threads but the main one.
             args = ['sudo', '-n', 'bpftrace', '-e', script]
             log('+ ' + ' '.join(args))

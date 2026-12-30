@@ -1,0 +1,22 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_call_main\n100.00%\n(0.00%)"];
+	"__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "main:/tmp/sample/costs" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\n__libc_start_main@@GLIBC_2.34\n100.00%\n(0.00%)"];
+	"__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"_start:/tmp/sample/costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\n_start\n100.00%\n(0.00%)"];
+	"_start:/tmp/sample/costs" -> "__libc_start_main@@GLIBC_2.34:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="libc.so.6\ncall_init\n100.00%\n(0.00%)"];
+	"call_init:/usr/lib/x86_64-linux-gnu/libc.so.6" -> "__libc_start_call_main:/usr/lib/x86_64-linux-gnu/libc.so.6" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"guess:/tmp/sample/costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\nguess\n100.00%\n(100.00%)"];
+	"heavy:/tmp/sample/costs" [color="#d0d806", fontcolor="#ffffff", fontsize="10.00", label="costs\nheavy\n74.04%\n(0.00%)"];
+	"heavy:/tmp/sample/costs" -> "guess:/tmp/sample/costs" [arrowsize="0.86", color="#d0d806", fontcolor="#d0d806", fontsize="10.00", label="74.04%", labeldistance="2.96", penwidth="2.96"];
+	"light:/tmp/sample/costs" [color="#0c958f", fontcolor="#ffffff", fontsize="10.00", label="costs\nlight\n25.96%\n(0.00%)"];
+	"light:/tmp/sample/costs" -> "guess:/tmp/sample/costs" [arrowsize="0.51", color="#0c958f", fontcolor="#0c958f", fontsize="10.00", label="25.96%", labeldistance="1.04", penwidth="1.04"];
+	"main:/tmp/sample/costs" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="costs\nmain\n100.00%\n(0.00%)"];
+	"main:/tmp/sample/costs" -> "heavy:/tmp/sample/costs" [arrowsize="0.86", color="#d0d806", fontcolor="#d0d806", fontsize="10.00", label="74.04%", labeldistance="2.96", penwidth="2.96"];
+	"main:/tmp/sample/costs" -> "light:/tmp/sample/costs" [arrowsize="0.51", color="#0c958f", fontcolor="#0c958f", fontsize="10.00", label="25.96%", labeldistance="1.04", penwidth="1.04"];
+}

@@ -1224,8 +1224,50 @@ class Parser:
     stdinInput = True
     multipleInput = False
 
+    # Name of the cost, for the formats that always have the same one.
+    onlyCost: ClassVar[str | None] = None
+
+    # Name of the cost to read, 'help' to list them, or None for the first one.
+    cost = None
+
     def __init__(self):
-        pass
+        # Names of the costs in the profile, and whether they are worth mentioning.
+        self.costs = {}
+        if self.onlyCost is not None:
+            self.costs[self.onlyCost] = True
+
+    def select_cost(self, name, mention=True):
+        """Add one of the costs in the profile, and return whether to read it."""
+        self.costs.setdefault(name, mention)
+        return name == self.get_cost()
+
+    def get_cost(self):
+        """Return the name of the cost to read."""
+        return self.cost or next(iter(self.costs), None)
+
+    def check_costs(self):
+        """List the costs when asked to, or check that the chosen one was found.
+
+        To be called once all of them are known.
+        """
+        first, *others = self.costs or [None]
+        if self.cost == 'help':
+            for name in self.costs:
+                print(name + ' (default)' if name == first else name)
+            sys.exit(0)
+        if self.cost is None:
+            others = [name for name in others if self.costs[name]]
+            if others:
+                sys.stderr.write(
+                    'note: using the first cost, %s; use --cost to choose another: %s\n'
+                    % (first, ', '.join(others))
+                )
+        elif self.cost not in self.costs:
+            sys.stderr.write(
+                'error: no cost named %s; the profile has: %s\n'
+                % (self.cost, ', '.join(self.costs) or 'none')
+            )
+            sys.exit(1)
 
     def parse(self):  # pragma: no cover
         raise NotImplementedError
@@ -1259,6 +1301,15 @@ class JsonParser(Parser):
 
         assert obj['version'] == 0
 
+        cost_index = 0
+        for index, cost in enumerate(obj.get('costs', [])):
+            name = cost.get('description')
+            if not name or name in self.costs:
+                name = '#%u' % (index + 1)
+            if self.select_cost(name):
+                cost_index = index
+        self.check_costs()
+
         profile = Profile()
 
         fns = obj['functions']
@@ -1283,7 +1334,7 @@ class JsonParser(Parser):
             # increment the call count of the first in the callchain
             callchain[0].called += 1
 
-            profile.add_stack(callchain, event['cost'][0])
+            profile.add_stack(callchain, event['cost'][cost_index])
 
         profile.derive_from_stacks()
 
@@ -1334,6 +1385,8 @@ class GprofParser(Parser):
     - File "cg_print.c" from the GNU gprof source code
       http://sourceware.org/cgi-bin/cvsweb.cgi/~checkout~/src/gprof/cg_print.c?rev=1.12&cvsroot=src
     """
+
+    onlyCost = 'Time'
 
     def __init__(self, fp):
         Parser.__init__(self)
@@ -1525,6 +1578,7 @@ class GprofParser(Parser):
             line = self.readline()
 
     def parse(self):
+        self.check_costs()
         self.parse_cg()
 
         profile = Profile()
@@ -1587,6 +1641,38 @@ class AXEParser(Parser):
         Parser.__init__(self)
         self.fp = fp
 
+    _cost_re = re.compile(r'^(?P<name>.*):Self(?P<percentage>\(%\))?$')
+    # Neither percentages nor rates are costs, as they can't be added up.
+    _rate_re = re.compile(r'\bRate(:|$)')
+
+    def find_cost(self, columns):
+        """Return the index of the column with the cost to read."""
+        matches = [
+            (
+                index,
+                mo.group('name'),
+                mo.group('percentage') or self._rate_re.search(mo.group('name')),
+            )
+            for index, mo in enumerate(map(self._cost_re.match, columns))
+            if mo
+        ]
+        names = {name for _, name, _ in matches}
+        # The other analyses may have it too, but not necessarily first.
+        matches.sort(key=lambda match: match[1] != 'CPU Time')
+        cost_column = None
+        for index, name, is_rate in matches:
+            if is_rate:
+                continue
+            # Such as "CPU Time:Spin Time", which is a part of "CPU Time".
+            is_part = name.split(':')[0] in names - {name}
+            if self.select_cost(name, mention=not is_part):
+                cost_column = index
+        if not self.costs:
+            sys.stderr.write('error: no columns with costs, such as "CPU Time:Self"\n')
+            sys.exit(1)
+        self.check_costs()
+        return cost_column
+
     def parse(self):
         # Reports from Windows may start with a byte order mark
         header = self.fp.readline().lstrip('\ufeff')
@@ -1599,11 +1685,7 @@ class AXEParser(Parser):
 
         profile = Profile()
         columns = next(csv.reader([header]))
-        try:
-            time_column = columns.index('CPU Time:Self')
-        except ValueError:
-            sys.stderr.write('error: no "CPU Time:Self" column\n')
-            sys.exit(1)
+        cost_column = self.find_cost(columns)
         module_column = columns.index('Module') if 'Module' in columns else None
 
         # Outermost first
@@ -1630,15 +1712,15 @@ class AXEParser(Parser):
 
             del callers[depth:]
             callers.append(function)
-            time = float(fields[time_column] or 0)
-            if time > 0:
+            cost = float(fields[cost_column] or 0)
+            if cost > 0:
                 complete = callers[0].name != self._skipped_frames
                 stack = callers if complete else callers[1:]
                 if stack:
-                    profile.add_stack(stack[::-1], time, complete=complete)
+                    profile.add_stack(stack[::-1], cost, complete=complete)
 
         if not profile.stacks:
-            sys.stderr.write('warning: the report has no CPU time\n')
+            sys.stderr.write('warning: the report has no %s\n' % self.get_cost())
 
         profile.derive_from_stacks()
         return profile
@@ -1668,6 +1750,7 @@ class CallgrindParser(LineParser):
         # Events
         self.num_events = 0
         self.cost_events = []
+        self.cost_index = None
 
         self.profile = Profile()
         self.profile[COST] = 0
@@ -1683,6 +1766,8 @@ class CallgrindParser(LineParser):
         if not self.eof():  # pragma: no cover
             sys.stderr.write('warning: line %u: unexpected line\n' % self.line_no)
             sys.stderr.write('%s\n' % self.lookahead())
+
+        self.check_costs()
 
         # compute derived data
         self.profile.validate()
@@ -1739,6 +1824,11 @@ class CallgrindParser(LineParser):
         if key == 'events':
             self.num_events = len(items)
             self.cost_events = items
+            # Each part of the file may have others.
+            self.cost_index = None
+            for index, name in enumerate(items):
+                if self.select_cost(name):
+                    self.cost_index = index
         if key == 'positions':
             self.num_positions = len(items)
             self.cost_positions = items
@@ -1798,11 +1888,11 @@ class CallgrindParser(LineParser):
                 position = int(position)
             self.last_positions[i] = position
 
-        events = [float(event) for event in events]
+        cost = 0.0 if self.cost_index is None else float(events[self.cost_index])
 
         if calls is None:
-            function[COST] += events[0]
-            self.profile[COST] += events[0]
+            function[COST] += cost
+            self.profile[COST] += cost
         else:
             callee = self.get_callee()
             callee.called += calls
@@ -1812,11 +1902,11 @@ class CallgrindParser(LineParser):
             except KeyError:
                 call = Call(callee.id)
                 call[CALLS] = calls
-                call[FLOW] = events[0]
+                call[FLOW] = cost
                 function.add_call(call)
             else:
                 call[CALLS] += calls
-                call[FLOW] += events[0]
+                call[FLOW] += cost
 
         self.consume()
         return True
@@ -1983,14 +2073,29 @@ class PerfParser(LineParser):
         while not self.eof():
             self.parse_event()
 
+        self.check_costs()
         profile.derive_from_stacks()
 
         return profile
+
+    # Processors with several types of cores have separate events for each.
+    hybrid_event_re = re.compile(
+        r'^cpu_(?:core|atom)/(?P<name>[^/]+)/(?P<modifiers>\w*)$'
+    )
 
     def parse_event(self):
         line = self.consume()
         assert line
         mo = self.header_re.search(line)
+        name = mo.group('event') if mo else 'unknown'
+        hybrid_mo = self.hybrid_event_re.match(name)
+        if hybrid_mo:
+            name = ':'.join(filter(None, hybrid_mo.groups()))
+        if not self.select_cost(name):
+            while self.lookahead():
+                self.consume()
+            self.consume()
+            return
         thread = mo.group('tid') if mo else None
         # How many events the sample stands for.  By default perf adjusts it all the
         # time, to take samples at a constant rate.
@@ -2002,7 +2107,7 @@ class PerfParser(LineParser):
 
     # <comm> [<pid>/]<tid> [[<cpu>]] [<time>:] [<period>] <event>:
     header_re = re.compile(
-        r'\s(?:\d+/)?(?P<tid>\d+)\s+(?:\[\d+\]\s+)?(?:\d+\.\d+:\s+)?(?:(?P<period>\d+)\s+)?\S+:(?:\s|$)'
+        r'\s(?:\d+/)?(?P<tid>\d+)\s+(?:\[\d+\]\s+)?(?:\d+\.\d+:\s+)?(?:(?P<period>\d+)\s+)?(?P<event>\S+):(?:\s|$)'
     )
 
     def parse_callchain(self):
@@ -2083,6 +2188,7 @@ class SleepyParser(Parser):
     """
 
     stdinInput = False
+    onlyCost = 'Samples'
 
     def __init__(self, filename):
         Parser.__init__(self)
@@ -2147,6 +2253,7 @@ class SleepyParser(Parser):
         profile = self.profile
 
         with self.database:
+            self.check_costs()
             self.parse_symbols()
             self.parse_callstacks()
 
@@ -2155,13 +2262,16 @@ class SleepyParser(Parser):
         return profile
 
 
-class PstatsParser:
+class PstatsParser(Parser):
     """Parser python profiling statistics saved with the pstats module."""
 
     stdinInput = False
     multipleInput = True
+    onlyCost = 'Time'
 
     def __init__(self, *filename):
+        Parser.__init__(self)
+
         import pstats
 
         try:
@@ -2218,6 +2328,7 @@ class PstatsParser:
         return function
 
     def parse(self):
+        self.check_costs()
         self.profile[COST] = 0.0
         self.profile[TOTAL_COST] = self.stats.total_tt
         for fn, (cc, nc, tt, ct, callers) in self.stats.stats.items():
@@ -2270,6 +2381,8 @@ class DtraceParser(LineParser):
         iconv -f ISO-8859-1 -t UTF-8 out.user_stacks | gprof2dot.py -f dtrace
     """
 
+    onlyCost = 'Samples'
+
     def __init__(self, infile):
         LineParser.__init__(self, infile)
         self.profile = Profile()
@@ -2299,6 +2412,7 @@ class DtraceParser(LineParser):
         while not self.eof():
             self.parse_event()
 
+        self.check_costs()
         profile.derive_from_stacks()
 
         return profile
@@ -2370,14 +2484,17 @@ class BpftraceParser(DtraceParser):
     Numbers among the keys are taken for the thread id.  Other keys besides the
     stacks (e.g. @[comm, ustack]) are ignored, a kernel
     and user stack in the same key (@[kstack, ustack]) are joined, and maps
-    that hold no stacks are skipped.
+    that hold no stacks are skipped.  Each of the maps with stacks is a different
+    cost.
 
     Stacks must be symbolized while the process is still running, so stop
     bpftrace before the process exits; with -c the process is gone by then and
     only bare addresses are printed.
     """
 
-    start_re = re.compile(r'^@\w*\[')
+    onlyCost = None
+
+    start_re = re.compile(r'^(?P<name>@\w*)\[')
     end_re = re.compile(r'\]: (?P<count>\d+)$')
     # ustack(perf)/kstack(perf) frames; kernel ones have no module.
     perf_re = re.compile(
@@ -2390,7 +2507,12 @@ class BpftraceParser(DtraceParser):
 
     def parse_event(self):
         line = self.consume()
-        if self.start_re.match(line) and not self.end_re.search(line):
+        mo = self.start_re.match(line)
+        if mo and not self.end_re.search(line):
+            if not self.select_cost(mo.group('name')):
+                while not self.eof() and not self.end_re.search(self.consume()):
+                    pass
+                return
             self.thread = None
             self.parse_numbers(line)
             callchain, count = self.parse_callchain()
@@ -2446,6 +2568,8 @@ class CollapseParser(LineParser):
     (from https://github.com/brendangregg/FlameGraph)
     """
 
+    onlyCost = 'Samples'
+
     def __init__(self, infile):
         LineParser.__init__(self, infile)
         self.profile = Profile()
@@ -2454,6 +2578,7 @@ class CollapseParser(LineParser):
     def parse(self):
         profile = self.profile
 
+        self.check_costs()
         self.readline()
         while not self.eof():
             self.parse_event()
@@ -3277,6 +3402,11 @@ def main(argv=sys.argv[1:]):
         default="prof",
         help="profile format: %s [default: %%(default)s]" % naturalJoin(formatNames),
     )
+    argparser.add_argument(
+        '--cost',
+        metavar='NAME',
+        help="cost to show, for the profiles with several, or 'help' to list them: an event for perf and callgrind, a map for bpftrace, a column for axe, a description for json [default: the first one]",
+    )
     # The only method left, accepted for compatibility.
     argparser.add_argument('--total', choices=('callstacks',), help=argparse.SUPPRESS)
     argparser.add_argument(
@@ -3518,9 +3648,16 @@ with '%%', a dump of all available information is performed for selected entries
             parser = Format(args[0])
 
         if options.compare:
+            parser1.cost = parser2.cost = options.cost
             profile1 = parser1.parse()
             profile2 = parser2.parse()
+            cost1, cost2 = parser1.get_cost(), parser2.get_cost()
+            if cost1 != cost2 and None not in (cost1, cost2):
+                sys.stderr.write(
+                    'warning: comparing different costs, %s and %s\n' % (cost1, cost2)
+                )
         else:
+            parser.cost = options.cost
             profile = parser.parse()
 
     if options.output is None:

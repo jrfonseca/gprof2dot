@@ -1,0 +1,18 @@
+{
+	"version": 0,
+	"costs": [
+		{ "description": "Allocations" },
+		{ "description": "Memory", "unit": "bytes" },
+		{ "unit": "ms" }
+	],
+	"functions": [
+		{ "name": "main" },
+		{ "name": "small" },
+		{ "name": "large" },
+		{ "name": "malloc" }
+	],
+	"events": [
+		{ "callchain": [3, 1, 0], "cost": [90, 1000, 5.0] },
+		{ "callchain": [3, 2, 0], "cost": [10, 9000, 5.0] }
+	]
+}

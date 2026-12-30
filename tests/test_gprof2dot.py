@@ -170,6 +170,7 @@ OPTION_CASES = sorted(
     [
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
         ('collapse', 'synapse', 'raw-stacks', ['--raw-stacks']),
+        ('json', 'costs', 'memory', ['--cost=Memory', '--node-label=total-cost']),
         ('json', 'dispatcher', 'root', ['-z', 'caller_a']),
         ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selfcost']),
         ('json', 'dispatcher', 'root-leaf', ['-z', 'dispatch', '-l', 'callee_b']),
@@ -178,6 +179,10 @@ OPTION_CASES = sorted(
         ('json', 'dispatcher-reentrant', 'leaf', ['-l', 'dispatch']),
         ('json', 'incomplete', 'raw-stacks', ['--raw-stacks']),
         ('json', 'memtrail.leaked', 'path-callees', ['-p', 'sample', '--path-callees']),
+        ('axe', 'costs-vtune2026.8', 'wait', ['--cost=Wait Time']),
+        ('bpftrace', 'costs-bpftrace0.25', 'offcpu', ['--cost=@offcpu']),
+        ('callgrind', 'costs-callgrind3.26', 'bcm', ['--cost=Bcm']),
+        ('perf', 'costs-perf7.0', 'branch-misses', ['--cost=branch-misses:u']),
         ('perf', 'dispatcher-perf7.0', 'root', ['-z', 'caller_b']),
         ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
         ('perf', 'glxgears', 'path', ['-p', 'libgl']),
@@ -331,6 +336,138 @@ def test_incomplete_stacks(fmt, cut, tmp_path):
     assert get_totals(fmt, cut, tmp_path) == pytest.approx(whole, abs=2)
     # Otherwise there was nothing to fix.
     assert get_totals(fmt, cut, tmp_path, '--raw-stacks')['main'] < 60
+
+
+# The function where each kind of cost comes from.
+COST_CASES = [
+    ('perf', 'costs-*', 'cache-misses:u', 'chase'),
+    ('perf', 'costs-*', 'branch-misses:u', 'guess'),
+    ('bpftrace', 'costs-*', '@ioctls', 'query'),
+    ('bpftrace', 'costs-*', '@offcpu', 'nap'),
+    ('axe', 'costs-*[0-9]', 'Wait Time', 'nap'),
+    ('axe', 'costs-*[0-9]', 'Wait Count', 'nap'),
+    (
+        'axe',
+        'costs-*-events',
+        'Hardware Event Count:CYCLE_ACTIVITY.STALLS_TOTAL',
+        'chase',
+    ),
+    (
+        'axe',
+        'costs-*-events',
+        'Hardware Event Count:MEM_LOAD_RETIRED.L3_MISS',
+        'chase',
+    ),
+    ('callgrind', 'costs-*', 'D1mr', 'chase'),
+    ('callgrind', 'costs-*', 'Bcm', 'guess'),
+    ('callgrind', 'costs-*', 'sysCount', 'query'),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,pattern,cost,function', COST_CASES, ids=['%s-%s' % c[::2] for c in COST_CASES]
+)
+def test_costs(fmt, pattern, cost, function, tmp_path):
+    """Each cost is told from the others in the same profile."""
+    profiles = [case.values[1] for case in sampled_cases(pattern, [fmt])]
+    assert profiles
+    for profile in profiles:
+        totals = get_totals(fmt, profile, tmp_path, '--cost=' + cost)
+        assert totals['main'] == pytest.approx(100, abs=3)
+        assert totals[function] == pytest.approx(100, abs=12)
+        assert totals['heavy'] == pytest.approx(75, abs=5)
+        assert totals['light'] == pytest.approx(25, abs=5)
+
+
+# Some profile of each format, and the costs in it.
+COST_NAMES = [
+    ('axe', 'top-down', ['CPU Time']),
+    ('bpftrace', 'threads', ['@']),
+    ('callgrind', 'comments', ['Ir', 'Dr']),
+    ('collapse', 'python-gc', ['Samples']),
+    ('dtrace', '*', ['Samples']),
+    ('json', 'costs', ['Allocations', 'Memory', '#3']),
+    ('perf', 'periods', ['cache-misses']),
+    ('perf', 'inlined', ['cycles:P']),
+    ('prof', '*', ['Time']),
+    ('pstats', 'memtrail', ['Time']),
+    ('sleepy', '*', ['Samples']),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,stem,names', COST_NAMES, ids=['%s-%s' % c[:2] for c in COST_NAMES]
+)
+def test_cost_names(fmt, stem, names, capfd, tmp_path):
+    profile = min((TESTS_DIR / fmt).glob('%s.%s' % (stem, fmt)))
+    dot = tmp_path / 'out.dot'
+    args = ['-f', fmt, '-o', str(dot), str(profile)]
+    capfd.readouterr()
+
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['--cost=help', *args])
+    assert excinfo.value.code == 0
+    out, err = capfd.readouterr()
+    assert out.splitlines() == [names[0] + ' (default)', *names[1:]]
+    assert err == ''
+    assert not dot.exists()
+
+    # There is only something to say when there are others.
+    gprof2dot.main(args)
+    err = capfd.readouterr().err
+    if len(names) > 1:
+        assert 'using the first cost, %s;' % names[0] in err
+        assert ': %s\n' % ', '.join(names[1:]) in err
+    else:
+        assert '--cost' not in err
+    default = dot.read_text(encoding='UTF-8')
+    gprof2dot.main(['--cost', names[0], *args])
+    assert '--cost' not in capfd.readouterr().err
+    assert dot.read_text(encoding='UTF-8') == default
+
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['--cost=nothing', *args])
+    assert excinfo.value.code == 1
+    err = capfd.readouterr().err
+    assert 'no cost named nothing; the profile has: %s\n' % ', '.join(names) in err
+
+
+def test_axe_costs(capfd, tmp_path):
+    """The parts of a cost are only mentioned when asked for."""
+    profile = TESTS_DIR / 'axe' / 'starts-vtune2026.8.axe'
+    args = ['-f', 'axe', '-o', str(tmp_path / 'out.dot'), str(profile)]
+    capfd.readouterr()
+    gprof2dot.main(args)
+    assert 'to choose another: Instructions Retired\n' in capfd.readouterr().err
+    with pytest.raises(SystemExit):
+        gprof2dot.main(['--cost=help', *args])
+    out = capfd.readouterr().out.splitlines()
+    assert 'CPU Time:Spin Time' in out
+    # Percentages and rates can't be added up.
+    assert not [name for name in out if name.startswith('Microarchitecture Usage')]
+
+
+def test_axe_without_costs(capfd, tmp_path):
+    profile = tmp_path / 'columns.axe'
+    profile.write_text('Function Stack,CPU Time:Total,Module\nTotal,100.0,[Unknown]\n')
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['-f', 'axe', str(profile)])
+    assert excinfo.value.code == 1
+    assert 'no columns with costs' in capfd.readouterr().err
+
+
+def test_compare_costs(capfd, tmp_path):
+    costs = TESTS_DIR / 'json' / 'costs.json'
+    dot = tmp_path / 'out.dot'
+    args = ['-f', 'json', '-o', dot, '--compare', costs]
+    run_gprof2dot('--cost=Memory', *args, costs)
+    assert r'large\n90.00%' in dot.read_text(encoding='UTF-8')
+    assert capfd.readouterr().err == ''
+
+    # Without --cost each profile has its own default.
+    run_gprof2dot(*args, TESTS_DIR / 'json' / 'memtrail.leaked.json')
+    err = capfd.readouterr().err
+    assert 'warning: comparing different costs, Allocations and Memory\n' in err
 
 
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])
