@@ -15,8 +15,9 @@ It can:
     * [bpftrace](https://bpftrace.org/)
     * stackcollapse from [FlameGraph](https://github.com/brendangregg/FlameGraph)
   * prune nodes and edges below a certain threshold;
-  * use the whole call stacks of sampling profilers to get accurate total times, even for recursive functions;
-  * estimate the total times of recursive functions, for the profilers that don't record call stacks;
+  * show any kind of cost, such as cache misses or waits, not just time;
+  * use the whole call stacks of sampling profilers to get accurate total costs, even for recursive functions;
+  * estimate the total costs of recursive functions, for the profilers that don't record call stacks;
   * use color efficiently to draw attention to hot-spots;
   * work on any platform where Python and Graphviz is available, i.e, virtually anywhere;
   * compare two graphs with almost identical structures for the analysis of performance metrics such as time or function calls.
@@ -94,6 +95,10 @@ Options:
                         profile format: axe, bpftrace, callgrind, collapse,
                         dtrace, json, perf, prof, pstats or sleepy [default:
                         prof]
+  --cost=NAME           cost to show, for the profiles with several, or 'help'
+                        to list them: an event for perf and callgrind, a map
+                        for bpftrace, a column for axe, a description for json
+                        [default: the first one]
   --raw-stacks          leave incomplete call stacks as they are, instead of
                         adding the missing callers according to the other call
                         stacks (affects only the formats with sampled call
@@ -104,15 +109,19 @@ Options:
                         color]
   -s, --strip           strip function parameters, template parameters, and
                         const modifiers from demangled C++ function names
-  --color-nodes-by-selftime
-                        color nodes by self time, rather than by total time
+  --color-nodes-by-selfcost
+                        color nodes by self cost, rather than by total cost
                         (sum of self and descendants)
   -w, --wrap            wrap function names
-  --show-samples        show function samples
+  --show-samples        show the self cost of functions, in addition to the
+                        other labels
+  --cost-format=FORMAT  format to use for showing cost values, such as '%.3fs'
+                        for times in seconds [default: %.7g, or %.0f for large
+                        values]
   --node-label=MEASURE  measurements to on show the node (can be specified
-                        multiple times): self-time, self-time-percentage,
-                        total-time or total-time-percentage [default: total-
-                        time-percentage, self-time-percentage]
+                        multiple times): self-cost, self-cost-percentage,
+                        total-cost or total-cost-percentage [default: total-
+                        cost-percentage, self-cost-percentage]
   --list-functions=LIST_FUNCTIONS
                         list functions available for selection in -z or -l,
                         requires selector argument ( use '+' to select all).
@@ -124,10 +133,10 @@ Options:
                         removal of leading '%'.
   -z ROOT, --root=ROOT  prune call graph to show only descendants of specified
                         root function; with sampled call stacks, count only
-                        the samples where it is on the stack
+                        the cost of those where it appears
   -l LEAF, --leaf=LEAF  prune call graph to show only ancestors of specified
                         leaf function; with sampled call stacks, count only
-                        the samples where it is on the stack
+                        the cost of those where it appears
   --depth=DEPTH         prune call graph to show only descendants or ancestors
                         until specified depth
   --skew=THEME_SKEW     skew the colorization curve.  Values < 1.0 give more
@@ -146,16 +155,21 @@ Options:
                         (default=0.001%).If the difference is below this value
                         the nodes are considered identical.
   --compare-only-slower
-                        Display comparison only for function which are slower
-                        in second graph.
+                        Display comparison only for function which are slower,
+                        or have a higher cost of any other kind, in second
+                        graph.
   --compare-only-faster
-                        Display comparison only for function which are faster
-                        in second graph.
+                        Display comparison only for function which are faster,
+                        or have a lower cost of any other kind, in second
+                        graph.
   --compare-color-by-difference
                         Color nodes based on the value of the difference.
                         Nodes with the largest differences represent the hot
                         spots.
 ```
+
+The options with `cost` in their names used to have `time` instead.  The former
+names still work.
 
 ## Examples
 
@@ -163,6 +177,10 @@ Options:
 
     perf record -g -- /path/to/your/executable
     perf script | c++filt | gprof2dot.py -f perf | dot -Tpng -o output.png
+
+By default perf measures CPU cycles, but `perf list` shows [many other events](#costs-other-than-time):
+
+    perf record -g -e cache-misses -- /path/to/your/executable
 
 ### VTune
 
@@ -178,6 +196,18 @@ Options:
   The default collection mode misses the threads that run for less than 10 ms.  For
   these, and for short programs, add `-knob sampling-mode=hw -knob enable-stack-collection=true`
   to `vtune -collect hotspots`.
+
+  To see where threads wait, instead of where they take CPU time:
+
+        vtune -collect threading -result-dir output -- your-app
+        vtune -report top-down -call-stack-mode all -format csv -csv-delimiter comma -result-dir output -report-output output.csv
+        gprof2dot.py -f axe --cost="Wait Time" output.csv | dot -Tpng -o output.png
+
+  Or for hardware events, such as pipeline stalls and cache misses.  The predefined
+  analyses for these, such as `uarch-exploration`, won't do: they give percentages
+  for each function, which can't be added up.
+
+        vtune -collect-with runsa -knob enable-stack-collection=true -knob event-config=CYCLE_ACTIVITY.STALLS_TOTAL,MEM_LOAD_RETIRED.L3_MISS -result-dir output -- your-app
 
   VTune leaves call stacks deeper than about 1000 functions out of this report.
 
@@ -246,9 +276,29 @@ Maps keyed by `ustack`, `ustack(perf)`, `kstack` or both stacks
 threads apart, which helps to recognize incomplete call stacks (see below).
 Any other number among the keys is taken for a thread id too, so leave out `pid`
 and `cpu`; other keys such as `comm` are ignored.
+Any probe and any sum will do, not just samples of the CPU time.  For example,
+to see where a program calls `ioctl`:
+
+    sudo bpftrace -e 'tracepoint:syscalls:sys_enter_ioctl /pid == 12345/ { @[tid, ustack] = count(); } interval:s:60 { exit(); }' -o out.stacks
+
+or for how many nanoseconds it's off the CPU, waiting:
+
+    sudo bpftrace -e 'tracepoint:sched:sched_switch /pid == 12345/ { @start[tid] = nsecs; } kprobe:finish_task_switch* /@start[tid]/ { @offcpu[tid, ustack] = sum(nsecs - @start[tid]); delete(@start[tid]); } interval:s:60 { exit(); }' -o out.stacks
+
 bpftrace looks up the symbols when it prints the maps, so stop it while the
 process is still running.  If the process has already exited, for example when
 it was started with `-c`, the output has only bare addresses.
+
+### callgrind
+
+    valgrind --tool=callgrind --callgrind-out-file=callgrind.out /path/to/your/executable
+    gprof2dot.py -f callgrind callgrind.out | dot -Tpng -o output.png
+
+It counts instructions, and with these options also cache misses and mispredicted
+branches, among [others](https://valgrind.org/docs/manual/cl-manual.html):
+
+    valgrind --tool=callgrind --cache-sim=yes --branch-sim=yes --callgrind-out-file=callgrind.out /path/to/your/executable
+    gprof2dot.py -f callgrind --cost=D1mr callgrind.out | dot -Tpng -o output.png
 
 ### stackcollapse
 
@@ -276,6 +326,40 @@ Example usage:
         asprof -d 30 -o collapsed -f out.collapse <pid>
         gprof2dot.py -f collapse out.collapse | dot -Tpng -o output.png
 
+## Costs other than time
+
+The graph shows a single kind of cost: whatever the profiler measured.  It's often
+time, but can be cache misses, branch mispredictions, system calls, waits, bytes
+allocated, etc.
+
+Some profiles have several.  _gprof2dot_ then shows the first one in the file, and
+says which are the others.  `--cost=help` lists them, and `--cost` chooses one:
+
+    $ perf record -g -e cycles,cache-misses,branch-misses -- /path/to/your/executable
+    $ perf script > out.perf
+    $ gprof2dot.py -f perf --cost=help out.perf
+    cache-misses (default)
+    cycles
+    branch-misses
+    $ gprof2dot.py -f perf --cost=branch-misses out.perf | dot -Tpng -o output.png
+
+The names are:
+
+  * **perf**: the events.  The first one in the file isn't necessarily the first one
+    given to `perf record`.  Processors with several types of cores have separate
+    events for each, such as `cpu_core/cycles/` and `cpu_atom/cycles/`, which are
+    taken together as `cycles`;
+  * **bpftrace**: the maps with call stacks, such as `@offcpu`;
+  * **axe**: the columns that end with `:Self`, such as `Wait Time`;
+  * **callgrind**: the [events](https://valgrind.org/docs/manual/cl-manual.html#cl-manual.options.simulation), such as `D1mr`;
+  * **json**: the descriptions of the costs, or `#1`, `#2`, etc. for those without one.
+
+The other formats always have just one.
+
+Percentages are always relative to the whole cost.  To show the cost itself add
+`--node-label=total-cost` or `--node-label=self-cost`, and `--cost-format` for the
+units.
+
 ## Compare Example
 
 This image illustrates an example usage of the `--compare` and `--compare-color-by-difference` options.
@@ -291,14 +375,14 @@ provided as the first one (first profile).
 
     +-----------------------------+
     |        function name          \
-    | total time %  -/+ total_diff   \
-    | ( self time % ) -/+ self_diff  /
+    | total cost %  -/+ total_diff   \
+    | ( self cost % ) -/+ self_diff  /
     | total calls1 / total calls2   /
     +-----------------------------+
 
 Where
-- `total time %` and `self time %` come from the first profile
-- `diff` is calculated as the absolute value of `time in the first profile - time in the second profile`.
+- `total cost %` and `self cost %` come from the first profile
+- `diff` is calculated as the absolute value of `cost in the first profile - cost in the second profile`.
 
 > **Note** The compare option has been tested for pstats, axe and callgrind profiles.
 
@@ -308,46 +392,46 @@ A node in the output graph represents a function and has the following layout:
 
     +------------------------------+
     |        function name         |
-    | total time % ( self time % ) |
+    | total cost % ( self cost % ) |
     |         total calls          |
     +------------------------------+
 
 where:
 
-  * _total time %_ is the percentage of the running time spent in this function and all its children;
-  * _self time %_ is the percentage of the running time spent in this function alone;
+  * _total cost %_ is the percentage of the cost of the program, usually its running time, spent in this function and all its children;
+  * _self cost %_ is the percentage of the cost spent in this function alone;
   * _total calls_ is the total number of times this function was called (including recursive calls).
 
 An edge represents the calls between two functions and has the following layout:
 
-               total time %
+               total cost %
                   calls
     parent --------------------> children
 
 Where:
 
-  * _total time %_ is the percentage of the running time transferred from the children to this parent (if available);
+  * _total cost %_ is the percentage of the cost transferred from the children to this parent (if available);
   * _calls_ is the number of calls the parent function called the children.
 
-For profilers that sample whole call stacks (axe, perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total time %_ of a function is the percentage of the samples where it is on the stack, and the _total time %_ of an edge is the percentage of the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions.
+For profilers that sample whole call stacks (axe, perf, bpftrace, dtrace, collapse, json and sleepy formats), the _total cost %_ of a function is the share of the cost in the samples where it is on the stack, and the _total cost %_ of an edge is the share in the samples where the parent directly calls the children. Each sample counts only once, so this also holds for recursive functions. Samples may have different costs: perf varies the number of events between samples, and records it with each one.
 
-Profilers don't always record whole call stacks: they may stop after some number of frames, or fail to find a caller. All call stacks of a thread should start at the same function, so when the outermost function of a call stack is called by another one in other samples of the same thread, _gprof2dot_ deems the call stack incomplete, and adds the missing callers in the same proportion as in the samples with the same last few frames. It prints how many samples were affected. This is only an estimate, so prefer recording deeper call stacks when there are many. `--raw-stacks` shows the call stacks as recorded instead. A caller missing from the middle of a call stack can't be detected.
+Profilers don't always record whole call stacks: they may stop after some number of frames, or fail to find a caller. All call stacks of a thread should start at the same function, so when the outermost function of a call stack is called by another one in other samples of the same thread, _gprof2dot_ deems the call stack incomplete, and adds the missing callers in the same proportion as in the samples with the same last few frames. It prints how much of the cost was affected. This is only an estimate, so prefer recording deeper call stacks when there are many. `--raw-stacks` shows the call stacks as recorded instead. A caller missing from the middle of a call stack can't be detected.
 
 This works best when the profile tells the threads apart, as `perf script` does by default, and bpftrace does with `tid` among the keys. Otherwise a function that starts threads, and that is also seen being called by whoever creates them, may be taken for an incomplete call stack.
 
 The [sampling profiler of Python 3.15](#python-sampling-profiler-python-315) only records whole call stacks, so nothing is added to them. This doesn't hold for other Python sampling profilers, such as py-spy.
 
   * **Linux perf** and **bpftrace** record up to 127 frames by default. Raise `sysctl kernel.perf_event_max_stack` for more; bpftrace also needs `ustack(N)`, where N is the number of frames.
-  * `perf record --call-graph dwarf` copies only 8 KB of the stack of each sample. `--call-graph dwarf,32768` copies more, at the cost of larger files. Functions with large stack frames (big local arrays, `alloca()`) hide their callers. A caller that is always hidden doesn't show at all, and its time goes to the other callers.
+  * `perf record --call-graph dwarf` copies only 8 KB of the stack of each sample. `--call-graph dwarf,32768` copies more, at the cost of larger files. Functions with large stack frames (big local arrays, `alloca()`) hide their callers. A caller that is always hidden doesn't show at all, and its cost goes to the other callers.
   * Code built without frame pointers yields broken call stacks with `perf record -g` and bpftrace. See [which options to pass to gcc](#which-options-should-i-pass-to-gcc-when-compiling-for-profiling).
 
-The other profilers only have figures for each function and each call. That's enough when there is no recursion, but functions that call each other in a cycle repeat on the call stack, and their time must be counted only once:
+The other profilers only have figures for each function and each call. That's enough when there is no recursion, but functions that call each other in a cycle repeat on the call stack, and their cost must be counted only once:
 
-  * **callgrind** measures the cost of every call, so _gprof2dot_ looks for call stacks that add up to the same costs. The _total time %_ inside cycles is an estimate, but usually a close one.
+  * **callgrind** measures the cost of every call, so _gprof2dot_ looks for call stacks that add up to the same costs. The _total cost %_ inside cycles is an estimate, but usually a close one.
   * **gprof** only counts the calls, so _gprof2dot_ assumes, like gprof itself, that every call to a function takes the same time. This can be far off, with or without cycles, when the time depends on the caller.
-  * **pstats** has the _total time %_ of every function.
+  * **pstats** has the _total cost %_ of every function.
 
-The color of the nodes and edges varies according to the _total time %_ value. In the default _temperature-like_ color-map, functions where most time is spent (hot-spots) are marked as saturated red, and functions where little time is spent are marked as dark blue. Note that functions where negligible or no time is spent do not appear in the graph by default.
+The color of the nodes and edges varies according to the _total cost %_ value. In the default _temperature-like_ color-map, functions with most of the cost (hot-spots) are marked as saturated red, and functions with little cost are marked as dark blue. Note that functions with negligible or no cost do not appear in the graph by default.
 
 ## Listing functions
 
@@ -377,7 +461,7 @@ or `--root` (`-z`) flags.
 
 ### How can I generate a complete call graph?
 
-By default `gprof2dot.py` generates a _partial_ call graph, excluding nodes and edges with little or no impact in the total computation time. If you want the full call graph then set a zero threshold for nodes and edges via the `-n` / `--node-thres`  and `-e` / `--edge-thres` options, as:
+By default `gprof2dot.py` generates a _partial_ call graph, excluding nodes and edges with little or no impact in the total cost. If you want the full call graph then set a zero threshold for nodes and edges via the `-n` / `--node-thres`  and `-e` / `--edge-thres` options, as:
 
     gprof2dot.py -n0 -e0
 
