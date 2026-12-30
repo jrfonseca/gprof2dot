@@ -171,7 +171,7 @@ OPTION_CASES = sorted(
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
         ('collapse', 'synapse', 'raw-stacks', ['--raw-stacks']),
         ('json', 'dispatcher', 'root', ['-z', 'caller_a']),
-        ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selftime']),
+        ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selfcost']),
         ('json', 'dispatcher', 'root-leaf', ['-z', 'dispatch', '-l', 'callee_b']),
         ('json', 'dispatcher-reentrant', 'root', ['-z', 'callee_a']),
         ('json', 'dispatcher-reentrant', 'root-depth', ['-z', 'caller_a', '--depth=2']),
@@ -182,15 +182,15 @@ OPTION_CASES = sorted(
         ('bpftrace', 'dispatcher-bpftrace0.25', 'root', ['-z', 'caller_b']),
         ('perf', 'glxgears', 'path', ['-p', 'libgl']),
         ('perf', 'glxgears', 'print-skew', ['-c', 'print', '--skew=0.5']),
-        ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selftime']),
+        ('perf', 'glxgears', 'selftime', ['--color-nodes-by-selfcost']),
         (
             'pstats',
             'memtrail',
             'labels',
             [
-                '--node-label=self-time',
-                '--node-label=total-time',
-                '--time-format=%.3fs',
+                '--node-label=self-cost',
+                '--node-label=total-cost',
+                '--cost-format=%.3fs',
                 '--show-samples',
             ],
         ),
@@ -215,6 +215,47 @@ def test_options(fmt, stem, name, args, tmp_path, force_refs):
     dot = tmp_path / ('%s.%s.dot' % (stem, name))
     run_gprof2dot('-f', fmt, '-o', dot, *args, profile)
     check_graph(dot, profile.with_name('%s.%s.orig.dot' % (stem, name)), force_refs)
+
+
+@pytest.mark.parametrize(
+    'old,new',
+    [
+        (['--color-nodes-by-selftime'], ['--color-nodes-by-selfcost']),
+        (['--colour-nodes-by-selftime'], ['--color-nodes-by-selfcost']),
+        (
+            ['--node-label=self-time', '--time-format=%.2fs'],
+            ['--node-label=self-cost', '--cost-format=%.2fs'],
+        ),
+        (['--node-label=total-time'], ['--node-label=total-cost']),
+        (
+            ['--node-label=self-time-percentage'],
+            ['--node-label=self-cost-percentage'],
+        ),
+        (
+            ['--node-label=total-time-percentage'],
+            ['--node-label=total-cost-percentage'],
+        ),
+    ],
+    ids=lambda args: args[0].lstrip('-'),
+)
+def test_old_options(old, new, tmp_path):
+    """The options were named after time, before supporting other costs."""
+    profile = TESTS_DIR / 'pstats' / 'memtrail.pstats'
+    outputs = []
+    for args in (old, new, []):
+        output = tmp_path / ('%u.dot' % len(outputs))
+        run_gprof2dot('-f', 'pstats', '-o', output, *args, profile)
+        outputs.append(output.read_text(encoding='UTF-8'))
+    assert outputs[0] == outputs[1]
+    assert outputs[0] != outputs[2]
+
+
+def test_cost_values(tmp_path):
+    """Large costs are shown without an exponent."""
+    profile = TESTS_DIR / 'callgrind' / 'sample-callgrind3.26.callgrind'
+    dot = tmp_path / 'out.dot'
+    run_gprof2dot('-f', 'callgrind', '--node-label=total-cost', '-o', dot, profile)
+    assert re.search(r'main\\n1[0-9]{7}\\n', dot.read_text(encoding='UTF-8'))
 
 
 def read_totals(dot):

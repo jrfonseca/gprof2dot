@@ -55,8 +55,7 @@ MULTIPLICATION_SIGN = chr(0xD7)
 # opacity of the callees kept outside --path by --path-callees
 OUTSIDE_PATHS_ALPHA = 0.25
 
-DEFAULT_COST_FORMAT = "%.7g"
-costFormat = DEFAULT_COST_FORMAT
+costFormat = None
 fullPath = False
 
 
@@ -68,8 +67,13 @@ def percentage(p):
     return "%.02f%%" % (p * 100.0,)
 
 
-def fmtcost(t):
-    return costFormat % t
+def fmtcost(cost):
+    if costFormat is not None:
+        return costFormat % cost
+    if abs(cost) >= 1e7:
+        # Such as event counts.  Don't resort to exponents.
+        return "%.0f" % cost
+    return "%.7g" % cost
 
 
 def add(a, b):
@@ -187,12 +191,14 @@ TOTAL_COST_RATIO = Event("Total cost ratio", 0.0, fail, percentage)
 FLOW = Event("Flow", 0, add, fmtcost)
 
 labels = {
-    'self-time': COST,
-    'self-time-percentage': COST_RATIO,
-    'total-time': TOTAL_COST,
-    'total-time-percentage': TOTAL_COST_RATIO,
+    'self-cost': COST,
+    'self-cost-percentage': COST_RATIO,
+    'total-cost': TOTAL_COST,
+    'total-cost-percentage': TOTAL_COST_RATIO,
 }
-defaultLabelNames = ['total-time-percentage', 'self-time-percentage']
+defaultLabelNames = ['total-cost-percentage', 'self-cost-percentage']
+# Former names, accepted for compatibility.
+oldLabelNames = {name.replace('cost', 'time'): name for name in labels}
 
 # Whether to leave incomplete backtraces as they are.
 rawStacks = False
@@ -3294,13 +3300,15 @@ def main(argv=sys.argv[1:]):
         help="strip function parameters, template parameters, and const modifiers from demangled C++ function names",
     )
     argparser.add_argument(
-        '--color-nodes-by-selftime',
+        '--color-nodes-by-selfcost',
         action="store_true",
         dest="color_nodes_by_selfcost",
         default=False,
-        help="color nodes by self time, rather than by total time (sum of self and descendants)",
+        help="color nodes by self cost, rather than by total cost (sum of self and descendants)",
     )
     argparser.add_argument(
+        '--colour-nodes-by-selfcost',
+        '--color-nodes-by-selftime',
         '--colour-nodes-by-selftime',
         action="store_true",
         dest="color_nodes_by_selfcost",
@@ -3319,16 +3327,19 @@ def main(argv=sys.argv[1:]):
         action="store_true",
         dest="show_samples",
         default=False,
-        help="show function samples",
+        help="show the self cost of functions, in addition to the other labels",
     )
     argparser.add_argument(
-        '--time-format',
-        default=DEFAULT_COST_FORMAT,
-        help="format to use for showing time values [default: %(default)s]",
+        '--cost-format',
+        metavar='FORMAT',
+        dest='cost_format',
+        help="format to use for showing cost values, such as '%%.3fs' for times in seconds [default: %%.7g, or %%.0f for large values]",
     )
+    argparser.add_argument('--time-format', dest='cost_format', help=argparse.SUPPRESS)
     argparser.add_argument(
         '--node-label',
         metavar='MEASURE',
+        type=lambda name: oldLabelNames.get(name, name),
         choices=labelNames,
         action='append',
         dest='node_labels',
@@ -3362,14 +3373,14 @@ with '%%', a dump of all available information is performed for selected entries
         '--root',
         dest="root",
         default="",
-        help="prune call graph to show only descendants of specified root function; with sampled call stacks, count only the samples where it is on the stack",
+        help="prune call graph to show only descendants of specified root function; with sampled call stacks, count only the cost of those where it appears",
     )
     argparser.add_argument(
         '-l',
         '--leaf',
         dest="leaf",
         default="",
-        help="prune call graph to show only ancestors of specified leaf function; with sampled call stacks, count only the samples where it is on the stack",
+        help="prune call graph to show only ancestors of specified leaf function; with sampled call stacks, count only the cost of those where it appears",
     )
     argparser.add_argument(
         '--depth',
@@ -3422,14 +3433,14 @@ with '%%', a dump of all available information is performed for selected entries
         action="store_true",
         dest="only_slower",
         default=False,
-        help="display comparison only for function which are slower in second graph.",
+        help="display comparison only for function which are slower, or have a higher cost of any other kind, in second graph.",
     )
     argparser.add_argument(
         '--compare-only-faster',
         action="store_true",
         dest="only_faster",
         default=False,
-        help="display comparison only for function which are faster in second graph.",
+        help="display comparison only for function which are faster, or have a lower cost of any other kind, in second graph.",
     )
     argparser.add_argument(
         '--compare-color-by-difference',
@@ -3464,7 +3475,7 @@ with '%%', a dump of all available information is performed for selected entries
     theme.skew = options.theme_skew
 
     rawStacks = options.raw_stacks
-    costFormat = options.time_format
+    costFormat = options.cost_format
     fullPath = options.full_path
 
     try:
