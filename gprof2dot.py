@@ -1299,7 +1299,7 @@ class JsonParser(Parser):
             sys.stderr.write('error: %s\n' % ex)
             sys.exit(1)
 
-        assert obj['version'] == 0
+        assert obj['version'] in (0, 1)
 
         cost_index = 0
         for index, cost in enumerate(obj.get('costs', [])):
@@ -1334,7 +1334,7 @@ class JsonParser(Parser):
             # increment the call count of the first in the callchain
             callchain[0].called += 1
 
-            profile.add_stack(callchain, event['cost'][cost_index])
+            profile.add_stack(callchain, event['cost'][cost_index], event.get('thread'))
 
         profile.derive_from_stacks()
 

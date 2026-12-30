@@ -3,8 +3,10 @@
 	"type": "object",
 	"properties": {
 		"version": {
+			"description": "1, or 0 for profiles without threads",
 			"type": "integer",
-			"minimum": 0
+			"minimum": 0,
+			"maximum": 1
 		},
 		"costs": {
 			"description": "kinds of cost in the profile, chosen with --cost and by default the first",
@@ -43,6 +45,23 @@
 				"required": ["name"]
 			}
 		},
+		"threads": {
+			"description": "threads that the events refer to, since version 1",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"additionalProperties": false,
+				"required": ["id"]
+			}
+		},
 		"events": {
 			"type": "array",
 			"items": {
@@ -63,6 +82,11 @@
 							"type": "number"
 						},
 						"minItems": 1
+					},
+					"thread": {
+						"description": "thread index, or missing when unknown, since version 1",
+						"type": "integer",
+						"minimum": 0
 					}
 				},
 				"additionalProperties": false,

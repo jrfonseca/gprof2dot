@@ -557,6 +557,13 @@ STACK_CASES = [
     ('collapse', 'python-gc', {'work': 80, '_run_module_as_main': 80, '<GC>': 80}),
     ('collapse', 'python-tasks', {'Task': 90, 'Future': 20, 'load page: 1': 30}),
     ('json', 'thread-start', {'main': 50, 'clone3': 51, 'start_thread': 50}),
+    # The same, but clone3 is called more often than it starts the other threads, so
+    # just the thread ids help.
+    (
+        'json',
+        'threads',
+        {'main': 60, 'clone3': 65, 'start_thread': 40, 'worker': 24, 'logger': 15},
+    ),
     ('json', 'incomplete-recursion', {'main': 100, 'walk': 100}),
     ('json', 'incomplete-syscall', {'main': 100, 'poll': 90, 'syscall': 30}),
     (

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "costs": [
+    {
+      "description": "clone3 starts the threads, and main calls it even more often to create them. The second worker has a call stack which is cut, and only the first worker shows all the missing callers. The last event doesn't tell its thread."
+    }
+  ],
+  "threads": [
+    { "id": 1000, "name": "app" },
+    { "id": 1001, "name": "worker" },
+    { "id": 1002, "name": "worker" },
+    { "id": 1003 }
+  ],
+  "functions": [
+    { "name": "main" },
+    { "name": "pthread_create" },
+    { "name": "clone3" },
+    { "name": "start_thread" },
+    { "name": "worker" },
+    { "name": "compute" },
+    { "name": "read" },
+    { "name": "logger" }
+  ],
+  "events": [
+    { "callchain": [ 5, 0 ], "cost": [ 30 ], "thread": 0 },
+    { "callchain": [ 2, 1, 0 ], "cost": [ 25 ], "thread": 0 },
+    { "callchain": [ 5, 4, 3, 2 ], "cost": [ 15 ], "thread": 1 },
+    { "callchain": [ 6, 5, 4, 3, 2 ], "cost": [ 6 ], "thread": 1 },
+    { "callchain": [ 3, 2 ], "cost": [ 1 ], "thread": 2 },
+    { "callchain": [ 6, 5 ], "cost": [ 3 ], "thread": 2 },
+    { "callchain": [ 6, 7, 3, 2 ], "cost": [ 15 ], "thread": 3 },
+    { "callchain": [ 6, 0 ], "cost": [ 5 ] }
+  ]
+}
