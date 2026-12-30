@@ -2130,10 +2130,15 @@ class PstatsParser:
                 % ', '.join(filename)
             )
             sys.stderr.write(
-                'note: run gprof2dot with that Python version instead (this is Python %u.%u)\n'
+                'note: record with `python -m profiling.sampling run --collapsed` and use `-f collapse`, or run gprof2dot with that Python version instead (this is Python %u.%u)\n'
                 % sys.version_info[:2]
             )
             sys.exit(EXIT_UNSUPPORTED)
+        # Since Python 3.15, pstats tells the sampling profiler's files from cProfile's.
+        if isinstance(self.stats, getattr(pstats, 'SampledStats', ())):
+            sys.stderr.write(
+                'warning: the pstats files of the sampling profiler lack the whole call stacks; for a more accurate graph record with `python -m profiling.sampling run --collapsed` and use `-f collapse`\n'
+            )
         self.profile = Profile()
         self.function_ids = {}
 

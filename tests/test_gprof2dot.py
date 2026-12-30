@@ -487,6 +487,24 @@ def test_list_functions_dump(capfd):
     assert 'called:=' in err
 
 
+def test_sampled_pstats(capfd, tmp_path):
+    """There is a better format for Python's sampling profiler."""
+
+    def get_stderr(stem):
+        profile = TESTS_DIR / 'pstats' / (stem + '.pstats')
+        try:
+            gprof2dot.main(
+                ['-f', 'pstats', '-o', str(tmp_path / 'out.dot'), str(profile)]
+            )
+        except SystemExit as ex:
+            # pstats can't read it before Python 3.15.
+            assert ex.code == gprof2dot.EXIT_UNSUPPORTED
+        return capfd.readouterr().err
+
+    assert '--collapsed' in get_stderr('sample-sampling3.15')
+    assert get_stderr('sample-cprofile3.12') == ''
+
+
 def test_perf_without_callchains(capfd, tmp_path):
     # Without `perf record -g`, each sample is a single line.
     profile = tmp_path / 'flat.perf'
