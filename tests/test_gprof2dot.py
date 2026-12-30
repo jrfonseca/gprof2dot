@@ -171,6 +171,13 @@ OPTION_CASES = sorted(
         ('callgrind', 'xapian', 'strip-wrap', ['-s', '-w']),
         ('collapse', 'synapse', 'raw-stacks', ['--raw-stacks']),
         ('json', 'costs', 'memory', ['--cost=Memory', '--node-label=total-cost']),
+        # Two threads with the same name.
+        ('json', 'threads', 'name', ['--thread=work*']),
+        # The missing callers only show in another thread.
+        ('json', 'threads', 'id', ['--thread=1002']),
+        ('perf', 'threads', 'thread', ['--thread=1002']),
+        ('bpftrace', 'threads', 'thread', ['--thread=1002']),
+        ('collapse', 'starts-sampling3.15', 'thread', ['--thread=23']),
         ('json', 'dispatcher', 'root', ['-z', 'caller_a']),
         ('json', 'dispatcher', 'leaf', ['-l', 'callee_a', '--color-nodes-by-selfcost']),
         ('json', 'dispatcher', 'root-leaf', ['-z', 'dispatch', '-l', 'callee_b']),
@@ -468,6 +475,115 @@ def test_compare_costs(capfd, tmp_path):
     run_gprof2dot(*args, TESTS_DIR / 'json' / 'memtrail.leaked.json')
     err = capfd.readouterr().err
     assert 'warning: comparing different costs, Allocations and Memory\n' in err
+
+
+# The threads of some profiles, largest first.
+THREADS = [
+    ('bpftrace', 'threads', ['1001  50.00%', '1002  50.00%']),
+    (
+        'json',
+        'threads',
+        [
+            '1000  55.00% app',
+            '1001  21.00% worker',
+            '1003  15.00%',
+            '1002   4.00% worker',
+        ],
+    ),
+    # Started with another name.
+    ('perf', 'glxgears', ['1326 100.00% glxgears']),
+    ('perf', 'threads', ['1001  50.00% demo', '1002  50.00% demo']),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,stem,lines', THREADS, ids=['%s-%s' % c[:2] for c in THREADS]
+)
+def test_list_threads(fmt, stem, lines, capfd, tmp_path):
+    profile = TESTS_DIR / fmt / (stem + '.' + fmt)
+    dot = tmp_path / 'out.dot'
+    capfd.readouterr()
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main(['-f', fmt, '--thread=help', '-o', str(dot), str(profile)])
+    assert excinfo.value.code == 0
+    assert capfd.readouterr().out.splitlines() == lines
+    assert not dot.exists()
+
+
+def test_list_threads_collapse(capfd):
+    profile = TESTS_DIR / 'collapse' / 'starts-sampling3.15.collapse'
+    capfd.readouterr()
+    with pytest.raises(SystemExit):
+        gprof2dot.main(['-f', 'collapse', '--thread=help', str(profile)])
+    lines = capfd.readouterr().out.splitlines()
+    ids = set(
+        re.findall('^tid:([0-9]+);', profile.read_text(encoding='UTF-8'), re.MULTILINE)
+    )
+    assert {line.split()[0] for line in lines} == ids
+    assert lines[0].split()[0] == '23'
+
+
+# Hand-written profiles, and the actual figures of some of the threads.
+THREAD_CASES = [
+    ('perf', 'threads', '1002', {'clone3': 100, 'worker': 100, 'helper': 100}),
+    ('bpftrace', 'threads', '1002', {'clone3': 100, 'worker': 100, 'helper': 100}),
+    ('json', 'threads', '1002', {'clone3': 100, 'worker': 75, 'read': 75}),
+    ('json', 'threads', 'worker', {'clone3': 100, 'worker': 96, 'read': 36}),
+    ('json', 'threads', '1003', {'clone3': 100, 'logger': 100}),
+    ('json', 'threads', 'app', {'main': 100, 'clone3': 45}),
+]
+
+
+@pytest.mark.parametrize(
+    'fmt,stem,thread,totals',
+    THREAD_CASES,
+    ids=['%s-%s-%s' % c[:3] for c in THREAD_CASES],
+)
+def test_threads(fmt, stem, thread, totals, tmp_path):
+    """The figures are relative to the cost of the threads chosen."""
+    profile = TESTS_DIR / fmt / (stem + '.' + fmt)
+    actual = get_totals(fmt, profile, tmp_path, '--thread=' + thread)
+    assert {name: actual[name] for name in totals} == pytest.approx(totals, abs=1)
+    # Functions of the other threads are left out.
+    assert ('main' in actual) == ('main' in totals)
+
+
+def test_all_threads(tmp_path):
+    """Choosing all of the threads is the same as choosing none."""
+    profile = TESTS_DIR / 'perf' / 'starts-perf7.0.perf'
+    assert get_totals('perf', profile, tmp_path, '--thread=*') == get_totals(
+        'perf', profile, tmp_path
+    )
+
+
+@pytest.mark.parametrize(
+    'fmt,name,status,message',
+    [
+        ('perf', 'threads.perf', 1, 'error: no thread matches 1; use --thread=help'),
+        ('bpftrace', 'dd-kernel.bpftrace', 1, "doesn't tell the threads apart"),
+        ('json', 'costs.json', 1, "doesn't tell the threads apart"),
+        ('axe', 'top-down.axe', 2, '--thread does not apply to the axe format'),
+    ],
+    ids=['no-match', 'bpftrace', 'json', 'axe'],
+)
+def test_thread_errors(fmt, name, status, message, capfd, tmp_path):
+    args = ['-f', fmt, '--thread=1', '-o', str(tmp_path / 'out.dot')]
+    capfd.readouterr()
+    with pytest.raises(SystemExit) as excinfo:
+        gprof2dot.main([*args, str(TESTS_DIR / fmt / name)])
+    assert excinfo.value.code == status
+    assert message in capfd.readouterr().err
+
+
+def test_compare_threads(tmp_path):
+    """The same threads are chosen in both profiles."""
+    profile = TESTS_DIR / 'json' / 'threads.json'
+    dot = tmp_path / 'out.dot'
+    args = ['-f', 'json', '-o', dot, '--thread=worker', '--compare']
+    run_gprof2dot(*args, profile, profile)
+    text = dot.read_text(encoding='UTF-8')
+    assert r'worker\n96.00%' in text
+    assert 'main' not in text
 
 
 @pytest.mark.parametrize('args', [[], ['--raw-stacks']], ids=['extended', 'raw'])

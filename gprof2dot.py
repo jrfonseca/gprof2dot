@@ -313,7 +313,11 @@ class Profile(Object):
         # Sampled backtraces: tuple of function ids, innermost first -> weight.
         # Empty for the formats that only have figures per function and call.
         self.stacks = {}
+        # The same, but of all threads even when only some of them are selected.
+        self.all_stacks = self.stacks
         self.thread_stacks = {}
+        # Selected threads, or None for all.
+        self.selected_threads = None
 
     def add_function(self, function):
         if function.id in self.functions:  # pragma: no cover
@@ -338,9 +342,20 @@ class Profile(Object):
         if complete is not None:
             thread = self._COMPLETE if complete else self._INCOMPLETE
         stack = tuple(function.id for function in functions)
-        self.stacks[stack] = self.stacks.get(stack, 0) + weight
+        self.all_stacks[stack] = self.all_stacks.get(stack, 0) + weight
         stacks = self.thread_stacks.setdefault(thread, {})
         stacks[stack] = stacks.get(stack, 0) + weight
+
+    def select_threads(self, threads):
+        """Keep only the cost of these threads.
+
+        To be called between add_stack() and derive_from_stacks().  The backtraces
+        of the other threads only help to complete the ones of these.
+        """
+        self.selected_threads = set(threads)
+        self.stacks = collections.Counter()
+        for thread in threads:
+            self.stacks.update(self.thread_stacks[thread])
 
     def derive_from_stacks(self, complete=False):
         """Compute the calls, and all the figures, from the backtraces.
@@ -358,7 +373,18 @@ class Profile(Object):
 
         if not rawStacks and not complete:
             self._extend_stacks()
+        if self.selected_threads is not None:
+            self._drop_unused_functions()
         self._total_from_stacks()
+
+    def _drop_unused_functions(self):
+        """Drop the functions that aren't in any backtrace."""
+        used = set(itertools.chain.from_iterable(self.stacks))
+        self.functions = {
+            function_id: function
+            for function_id, function in self.functions.items()
+            if function_id in used
+        }
 
     # A function that starts a thread may be called as well, but not more often than
     # this.  It matters when nothing tells the threads apart.
@@ -396,7 +422,9 @@ class Profile(Object):
         backtraces.
         """
 
-        stacks = {stack: weight for stack, weight in self.stacks.items() if weight > 0}
+        stacks = {
+            stack: weight for stack, weight in self.all_stacks.items() if weight > 0
+        }
 
         called = collections.defaultdict(dict)
         for stack in stacks:
@@ -425,6 +453,11 @@ class Profile(Object):
         incomplete = []
         extended = collections.Counter()
         for thread, thread_stacks in self.thread_stacks.items():
+            if (
+                self.selected_threads is not None
+                and thread not in self.selected_threads
+            ):
+                continue
             next_caller = find_next_callers(thread_roots[thread] or all_roots)
             if thread is self._COMPLETE:
                 next_caller = {}
@@ -437,9 +470,10 @@ class Profile(Object):
             return
 
         total = sum(stacks.values())
+        selected_total = sum(weight for weight in self.stacks.values() if weight > 0)
         sys.stderr.write(
             'note: %s of the cost has incomplete call stacks, which were extended using the others (use --raw-stacks to leave them as they are)\n'
-            % percentage(sum(weight for _, weight, _ in incomplete) / total)
+            % percentage(sum(weight for _, weight, _ in incomplete) / selected_total)
         )
 
         # Weight of each caller, for every sequence of up to _MAX_CONTEXT frames.
@@ -488,7 +522,9 @@ class Profile(Object):
         max_len = max(self._MAX_EXTENSION, 2 * max(map(len, stacks)))
 
         for stack, weight, next_caller in incomplete:
-            for part in self._split_weight(weight, self._MAX_PART_SHARE * total):
+            for part in self._split_weight(
+                weight, self._MAX_PART_SHARE * selected_total
+            ):
                 part_stack = list(stack)
                 while True:
                     caller_id = next_caller[part_stack[-1]]
@@ -593,12 +629,7 @@ class Profile(Object):
         self.stacks = stacks
 
         # Start over, but for the whole cost.
-        selected = set(itertools.chain.from_iterable(stacks))
-        self.functions = {
-            function_id: function
-            for function_id, function in self.functions.items()
-            if function_id in selected
-        }
+        self._drop_unused_functions()
         for function in self.functions.values():
             function.events = {COST: costs[function.id]}
             function.calls = {}
@@ -1230,9 +1261,18 @@ class Parser:
     # Name of the cost to read, 'help' to list them, or None for the first one.
     cost = None
 
+    # Whether the format may tell the threads apart.
+    hasThreads = False
+
+    # Glob pattern for the id or the name of the threads to read, 'help' to list
+    # them, or None for all.
+    thread = None
+
     def __init__(self):
         # Names of the costs in the profile, and whether they are worth mentioning.
         self.costs = {}
+        # Id and name, or None, of the threads given to Profile.add_stack().
+        self.threads = {}
         if self.onlyCost is not None:
             self.costs[self.onlyCost] = True
 
@@ -1269,6 +1309,55 @@ class Parser:
             )
             sys.exit(1)
 
+    def select_threads(self, profile):
+        """List the threads when asked to, or select the chosen ones.
+
+        To be called once all the backtraces were added to the profile, as the
+        threads may change name.
+        """
+        if self.thread is None:
+            return
+        if not self.threads:
+            sys.stderr.write("error: the profile doesn't tell the threads apart\n")
+            sys.exit(1)
+        if self.thread == 'help':
+            self._list_threads(profile)
+            sys.exit(0)
+        threads = [
+            thread
+            for thread, names in self.threads.items()
+            if thread in profile.thread_stacks
+            and any(
+                name and (name == self.thread or fnmatch.fnmatch(name, self.thread))
+                for name in names
+            )
+        ]
+        if not threads:
+            sys.stderr.write(
+                'error: no thread matches %s; use --thread=help to list them\n'
+                % self.thread
+            )
+            sys.exit(1)
+        profile.select_threads(threads)
+
+    def _list_threads(self, profile):
+        """List the threads, and their share of the cost, largest first."""
+        costs = {
+            thread: sum(stacks.values())
+            for thread, stacks in profile.thread_stacks.items()
+        }
+        total = sum(costs.values())
+        threads = sorted(
+            (thread for thread in self.threads if thread in costs),
+            key=lambda thread: costs[thread],
+            reverse=True,
+        )
+        width = max((len(self.threads[thread][0]) for thread in threads), default=0)
+        for thread in threads:
+            id, name = self.threads[thread]
+            share = percentage(costs[thread] / total if total else 0.0)
+            print(' '.join(filter(None, (id.rjust(width), share.rjust(7), name))))
+
     def parse(self):  # pragma: no cover
         raise NotImplementedError
 
@@ -1278,6 +1367,8 @@ class JsonParser(Parser):
 
     See schema.json for details.
     """
+
+    hasThreads = True
 
     def __init__(self, stream):
         Parser.__init__(self)
@@ -1328,13 +1419,20 @@ class JsonParser(Parser):
             function.called = 0
             profile.add_function(function)
 
+        for index, thread in enumerate(obj.get('threads', [])):
+            self.threads[index] = str(thread['id']), thread.get('name')
+
         for event in obj['events']:
             callchain = [profile.functions[index] for index in event['callchain']]
-
-            # increment the call count of the first in the callchain
-            callchain[0].called += 1
-
             profile.add_stack(callchain, event['cost'][cost_index], event.get('thread'))
+
+        self.select_threads(profile)
+
+        # Count the calls of the first function in each callchain.
+        threads = profile.selected_threads
+        for event in obj['events']:
+            if threads is None or event.get('thread') in threads:
+                profile.functions[event['callchain'][0]].called += 1
 
         profile.derive_from_stacks()
 
@@ -2054,6 +2152,8 @@ class PerfParser(LineParser):
         perf script | gprof2dot.py --format=perf
     """
 
+    hasThreads = True
+
     def __init__(self, infile):
         LineParser.__init__(self, infile)
         self.profile = Profile()
@@ -2074,6 +2174,7 @@ class PerfParser(LineParser):
             self.parse_event()
 
         self.check_costs()
+        self.select_threads(profile)
         profile.derive_from_stacks()
 
         return profile
@@ -2104,6 +2205,9 @@ class PerfParser(LineParser):
         callchain = self.parse_callchain()
         if callchain:
             self.profile.add_stack(callchain, period, thread)
+            if thread is not None:
+                # Threads may be renamed, so keep the last name.
+                self.threads[thread] = thread, line[: mo.start()].strip()
 
     # <comm> [<pid>/]<tid> [[<cpu>]] [<time>:] [<period>] <event>:
     header_re = re.compile(
@@ -2413,6 +2517,7 @@ class DtraceParser(LineParser):
             self.parse_event()
 
         self.check_costs()
+        self.select_threads(profile)
         profile.derive_from_stacks()
 
         return profile
@@ -2493,6 +2598,7 @@ class BpftraceParser(DtraceParser):
     """
 
     onlyCost = None
+    hasThreads = True
 
     start_re = re.compile(r'^(?P<name>@\w*)\[')
     end_re = re.compile(r'\]: (?P<count>\d+)$')
@@ -2513,18 +2619,20 @@ class BpftraceParser(DtraceParser):
                 while not self.eof() and not self.end_re.search(self.consume()):
                     pass
                 return
-            self.thread = None
+            self.thread_id = None
             self.parse_numbers(line)
             callchain, count = self.parse_callchain()
             if callchain:
-                self.profile.add_stack(callchain, count, self.thread)
+                self.profile.add_stack(callchain, count, self.thread_id)
+                if self.thread_id is not None:
+                    self.threads[self.thread_id] = ','.join(self.thread_id), None
 
     number_re = re.compile(r'(?:\[|, )(\d+)(?=, |\])')
 
     def parse_numbers(self, line):
         """Add the numbers among the keys to the thread id."""
         for number in self.number_re.findall(line):
-            self.thread = (self.thread or ()) + (number,)
+            self.thread_id = (self.thread_id or ()) + (number,)
 
     def parse_callchain(self):
         callchain = []
@@ -2569,6 +2677,7 @@ class CollapseParser(LineParser):
     """
 
     onlyCost = 'Samples'
+    hasThreads = True
 
     def __init__(self, infile):
         LineParser.__init__(self, infile)
@@ -2583,6 +2692,7 @@ class CollapseParser(LineParser):
         while not self.eof():
             self.parse_event()
 
+        self.select_threads(profile)
         profile.derive_from_stacks(complete=self.complete)
 
         return profile
@@ -2595,17 +2705,21 @@ class CollapseParser(LineParser):
             # py-spy found no Python function, as when the interpreter starts.
             return
         calls = stack.split(';')
-        if len(calls) > 1 and self.tid_re.match(calls[0]):
+        thread = None
+        mo = self.tid_re.match(calls[0])
+        if len(calls) > 1 and mo:
             # Python's `profiling.sampling` discards the samples where it can't
             # reach the outermost frame.  Some have just a `<GC>` frame, from when
             # the interpreter exits, and are complete too.
             self.complete = True
+            thread = mo.group('tid')
+            self.threads[thread] = thread, None
             del calls[0]
         functions = [self._make_function(call) for call in calls]
-        self.profile.add_stack(reversed(functions), int(count))
+        self.profile.add_stack(reversed(functions), int(count), thread)
 
     # Python 3.15's `profiling.sampling --collapsed` puts the thread id first.
-    tid_re = re.compile(r'^tid:[0-9]+$')
+    tid_re = re.compile(r'^tid:(?P<tid>[0-9]+)$')
 
     # Tasks, from `profiling.sampling --async-aware`, which may have any name.
     task_re = re.compile(r'^(?P<file><task>):(?P<func>.*):(?P<line>0)$')
@@ -3407,6 +3521,11 @@ def main(argv=sys.argv[1:]):
         metavar='NAME',
         help="cost to show, for the profiles with several, or 'help' to list them: an event for perf and callgrind, a map for bpftrace, a column for axe, a description for json [default: the first one]",
     )
+    argparser.add_argument(
+        '--thread',
+        metavar='PATTERN',
+        help="show only the threads whose id or name matches this pattern, or 'help' to list them, for the profiles that tell the threads apart: names are only known for perf and json, ids for these and also bpftrace and collapse [default: all threads]",
+    )
     # The only method left, accepted for compatibility.
     argparser.add_argument('--total', choices=('callstacks',), help=argparse.SUPPRESS)
     argparser.add_argument(
@@ -3616,6 +3735,9 @@ with '%%', a dump of all available information is performed for selected entries
     except KeyError:  # pragma: no cover
         argparser.error('invalid format \'%s\'' % options.format)
 
+    if options.thread is not None and not Format.hasThreads:
+        argparser.error('--thread does not apply to the %s format' % options.format)
+
     # Close the input files once parsed, even when a parser exits on an error.
     with contextlib.ExitStack() as inputs:
         if Format.stdinInput:
@@ -3649,6 +3771,7 @@ with '%%', a dump of all available information is performed for selected entries
 
         if options.compare:
             parser1.cost = parser2.cost = options.cost
+            parser1.thread = parser2.thread = options.thread
             profile1 = parser1.parse()
             profile2 = parser2.parse()
             cost1, cost2 = parser1.get_cost(), parser2.get_cost()
@@ -3658,6 +3781,7 @@ with '%%', a dump of all available information is performed for selected entries
                 )
         else:
             parser.cost = options.cost
+            parser.thread = options.thread
             profile = parser.parse()
 
     if options.output is None:

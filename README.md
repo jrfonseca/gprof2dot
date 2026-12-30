@@ -99,6 +99,11 @@ Options:
                         to list them: an event for perf and callgrind, a map
                         for bpftrace, a column for axe, a description for json
                         [default: the first one]
+  --thread=PATTERN      show only the threads whose id or name matches this
+                        pattern, or 'help' to list them, for the profiles that
+                        tell the threads apart: names are only known for perf
+                        and json, ids for these and also bpftrace and collapse
+                        [default: all threads]
   --raw-stacks          leave incomplete call stacks as they are, instead of
                         adding the missing callers according to the other call
                         stacks (affects only the formats with sampled call
@@ -273,7 +278,8 @@ Don't use bpftrace's `-p` option instead of the `/pid == 12345/` filter: with it
 
 Maps keyed by `ustack`, `ustack(perf)`, `kstack` or both stacks
 (`@[kstack, ustack]`) are understood.  The `tid` key is optional, but tells the
-threads apart, which helps to recognize incomplete call stacks (see below).
+threads apart, which helps to recognize incomplete call stacks (see below), and
+lets `--thread` [choose some of them](#threads).
 Any other number among the keys is taken for a thread id too, so leave out `pid`
 and `cpu`; other keys such as `comm` are ignored.
 Any probe and any sum will do, not just samples of the CPU time.  For example,
@@ -359,6 +365,40 @@ The other formats always have just one.
 Percentages are always relative to the whole cost.  To show the cost itself add
 `--node-label=total-cost` or `--node-label=self-cost`, and `--cost-format` for the
 units.
+
+## Threads
+
+The graph adds up all threads, so those that do little but wait may hide the
+interesting ones.  `--thread=help` lists the threads, with their share of the cost,
+and `--thread` chooses the ones to show, by id or by name:
+
+    $ perf script > out.perf
+    $ gprof2dot.py -f perf --thread=help out.perf
+    1001  61.20% worker-1
+    1000  30.55% app
+    1002   8.25% worker-2
+    $ gprof2dot.py -f perf --thread=1000 out.perf | dot -Tpng -o app.png
+    $ gprof2dot.py -f perf --thread='worker-*' out.perf | dot -Tpng -o workers.png
+
+Percentages are then relative to the cost of the chosen threads, unlike with `--root`
+and `--leaf`, where they remain relative to the whole cost.
+
+It needs a profile that tells the threads apart:
+
+  * **perf**: `perf script` does by default.  The name is the last one that the
+    thread had;
+  * **bpftrace**: with `tid` among the keys, as in the [example above](#bpftrace).
+    There are no names;
+  * **collapse**: only from the [sampling profiler of Python 3.15](#python-sampling-profiler-python-315),
+    whose `-a` option samples all threads.  There are no names;
+  * **json**: with `threads`, since version 1 of the format (see [schema.json](schema.json)).
+
+With other profilers, choose the thread when generating the input:
+
+  * **callgrind**: `valgrind --tool=callgrind --separate-threads=yes` writes a file for each thread;
+  * **VTune**: `vtune -report hotspots -group-by thread,thread-id` lists the threads,
+    and `vtune -report top-down -filter thread-id=12345`, together with the
+    [other options](#vtune), reports just one.
 
 ## Compare Example
 

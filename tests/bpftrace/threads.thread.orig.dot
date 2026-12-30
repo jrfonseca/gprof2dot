@@ -1,0 +1,17 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, shape=box, style=filled, width=0];
+	edge [fontname=Arial];
+	"clone3:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="clone3\n100.00%\n(0.00%)"];
+	"clone3:" -> "start_thread:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"helper:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="helper\n100.00%\n(0.00%)"];
+	"helper:" -> "read:" [arrowsize="0.63", color="#0ba84a", fontcolor="#0ba84a", fontsize="10.00", label="40.00%", labeldistance="1.60", penwidth="1.60"];
+	"helper:" -> "write:" [arrowsize="0.77", color="#53c408", fontcolor="#53c408", fontsize="10.00", label="60.00%", labeldistance="2.40", penwidth="2.40"];
+	"read:" [color="#0ba84a", fontcolor="#ffffff", fontsize="10.00", label="read\n40.00%\n(40.00%)"];
+	"start_thread:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="start_thread\n100.00%\n(0.00%)"];
+	"start_thread:" -> "worker:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"worker:" [color="#ff0000", fontcolor="#ffffff", fontsize="10.00", label="worker\n100.00%\n(0.00%)"];
+	"worker:" -> "helper:" [arrowsize="1.00", color="#ff0000", fontcolor="#ff0000", fontsize="10.00", label="100.00%", labeldistance="4.00", penwidth="4.00"];
+	"write:" [color="#53c408", fontcolor="#ffffff", fontsize="10.00", label="write\n60.00%\n(60.00%)"];
+}
