@@ -504,7 +504,7 @@ With recursive functions the percentages aren't supposed to add up: a sample cou
 Options which are _essential_ to produce suitable results are:
 
   * **`-g`** : produce debugging information
-  * **`-fno-omit-frame-pointer`** : use the frame pointer (frame pointer usage is disabled by default in some architectures like x86\_64 and for some optimization levels; it is impossible to walk the call stack without it).  Note that GCC (13 at least) still leaves it out of leaf functions that don't use the stack, so profilers that walk frame pointers, such as `perf record -g`, skip their caller and attribute them to the caller's caller.  Clang keeps it.
+  * **`-fno-omit-frame-pointer`** : use the frame pointer (frame pointer usage is disabled by default in some architectures like x86\_64 and for some optimization levels; it is impossible to walk the call stack without it).  On x86 gcc still leaves it out of some functions: [see below](#some-functions-are-attributed-to-the-callers-caller-why).
 
 _If_ you're using gprof you will also need `-pg` option, but nowadays you can get much better results with other profiling tools, most of which require no special code instrumentation when compiling.
 
@@ -529,6 +529,24 @@ If the granularity is still too low, you _may_ pass these options to achieve fin
 Note however that with these last options the timings of functions called many times will be distorted due to the function call overhead. This is particularly true for typical C++ code which _expects_ that these optimizations to be done for decent performance.
 
 See the [full list of gcc optimization options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) for more information.
+
+### Some functions are attributed to the caller's caller. Why?
+
+On x86, gcc 8 and later leave the frame pointer out of the functions that call no others and keep nothing on the stack, even with `-fno-omit-frame-pointer`.  Neither `-mno-omit-leaf-frame-pointer` nor `-fno-shrink-wrap` prevents it.  Profilers that walk frame pointers, such as `perf record -g` and bpftrace, then miss the caller of these functions.  Clang isn't affected.
+
+This is deliberate, see [gcc bug 97902](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=97902).  An option to prevent it was requested in [gcc bug 98018](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=98018), but doesn't exist yet.  Until then there are a few ways around it:
+
+  * Add this at the start of the functions that matter, as gcc always keeps the frame pointer of the functions that ask for it:
+
+        (void)__builtin_frame_address(0);
+
+  * Or, to keep it in all functions without changing the source, add these options:
+
+        -fno-stack-clash-protection -fstack-check -fnon-call-exceptions
+
+    gcc then needs the frame pointer in order to recover from a stack overflow.  They make the program slightly slower, by a few percent, so don't use them for releases.
+
+  * Or use `perf record --call-graph dwarf`, which doesn't need frame pointers.
 
 # Links
 
