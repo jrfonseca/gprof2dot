@@ -771,6 +771,11 @@ COMPARE_OPTION_CASES = [
     # The functions are in a different order in the second profile, so the
     # differences must be paired up by name, not by id order.
     ('json', 'reordered', 'color-by-difference', ['--compare-color-by-difference']),
+    # Both functions differ by 20 points, but not exactly, due to rounding.
+    ('json', 'rounding', 'color-by-difference', ['--compare-color-by-difference']),
+    # A function is missing from the second profile, and all others differ: the
+    # smallest difference must not look like no difference.
+    ('json', 'missing', 'color-by-difference', ['--compare-color-by-difference']),
 ]
 
 

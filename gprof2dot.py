@@ -91,15 +91,7 @@ def round_difference(difference, tolerance):
     return round(difference, n)
 
 
-def rescale_difference(x, min_val, max_val):
-    if max_val <= min_val:
-        # Every matched function differs by the same amount, so each one is
-        # as different as it gets.
-        return 1.0
-    return min(max((x - min_val) / (max_val - min_val), 0.0), 1.0)
-
-
-def min_max_difference(profile1, functions2, function_key):
+def max_difference(profile1, functions2, function_key):
     # Pair functions up the same way graphs_compare() does, by name (and by
     # module for duplicate names): ids are not stable between profiles, so
     # pairing by id order compares unrelated functions whenever the order in
@@ -117,9 +109,7 @@ def min_max_difference(profile1, functions2, function_key):
             abs(function1[TOTAL_COST_RATIO] - function2[TOTAL_COST_RATIO]) * 100
         )
 
-    if not differences:
-        return 0.0, 0.0
-    return min(differences), max(differences)
+    return max(differences, default=0.0)
 
 
 tol = 2**-23
@@ -3092,9 +3082,9 @@ class DotWriter:
         }
 
         if color_by_difference:
-            min_diff, max_diff = min_max_difference(profile1, functions2, function_key)
+            max_diff = max_difference(profile1, functions2, function_key)
         else:
-            min_diff, max_diff = 0.0, 0.0
+            max_diff = 0.0
 
         for _, function1 in sorted_iteritems(profile1.functions):
             labels = []
@@ -3176,8 +3166,9 @@ class DotWriter:
                     labels.append("%u%s" % (function1.called, MULTIPLICATION_SIGN))
 
             if color_by_difference and weight_difference:
-                # min and max is calculated when color_by_difference is true
-                weight = rescale_difference(weight_difference, min_diff, max_diff)
+                # Scale from zero, not from the smallest difference, which would
+                # look like no difference at all.
+                weight = weight_difference / max_diff
 
             elif function1.weight is not None and not color_by_difference:
                 weight = function1.weight
