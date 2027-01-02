@@ -61,6 +61,7 @@ FORMATS = [
 FORMATS_COMPARE = [
     "axe",
     "callgrind",
+    "json",
     "pstats",
 ]
 
@@ -759,6 +760,17 @@ COMPARE_OPTION_CASES = [
     ('callgrind', 'test', 'only-slower', ['--compare-only-slower']),
     ('callgrind', 'module', 'color-by-difference', ['--compare-color-by-difference']),
     ('callgrind', 'unmatched', 'strip-wrap', ['-s', '-w']),
+    # Every matched function differs by the same amount: rescaling the
+    # differences must not divide by zero.
+    (
+        'json',
+        'equal-difference',
+        'color-by-difference',
+        ['--compare-color-by-difference'],
+    ),
+    # The functions are in a different order in the second profile, so the
+    # differences must be paired up by name, not by id order.
+    ('json', 'reordered', 'color-by-difference', ['--compare-color-by-difference']),
 ]
 
 
