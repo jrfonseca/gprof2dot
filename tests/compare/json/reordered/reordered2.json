@@ -1,0 +1,40 @@
+{
+  "version": 0,
+  "functions": [
+    {
+      "name": "C"
+    },
+    {
+      "name": "B"
+    },
+    {
+      "name": "A"
+    }
+  ],
+  "events": [
+    {
+      "callchain": [
+        0
+      ],
+      "cost": [
+        50
+      ]
+    },
+    {
+      "callchain": [
+        1
+      ],
+      "cost": [
+        30
+      ]
+    },
+    {
+      "callchain": [
+        2
+      ],
+      "cost": [
+        20
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+digraph {
+	tooltip=" "
+	graph [fontname=Arial, nodesep=0.125, ranksep=0.25];
+	node [fontcolor=white, fontname=Arial, height=0, style=filled, width=0];
+	edge [fontname=Arial];
+	0 [color="#a9d207", fontcolor="#ffffff", fontsize="10.000000", label="A\n70.00% - 20.0%\n1 ×/ 1 ×\n(70.00%) - 20.0%\n1 ×/ 1 ×", orientation="90", shape=cds];
+	1 [color="#0c9a7e", fontcolor="#ffffff", fontsize="10.000000", label="B\n30.00% + 20.0%\n1 ×/ 1 ×\n(30.00%) + 20.0%\n1 ×/ 1 ×", orientation="0", shape=cds];
+}

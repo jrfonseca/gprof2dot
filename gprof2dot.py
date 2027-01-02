@@ -91,21 +91,25 @@ def round_difference(difference, tolerance):
     return round(difference, n)
 
 
-def rescale_difference(x, min_val, max_val):
-    return (x - min_val) / (max_val - min_val)
-
-
-def min_max_difference(profile1, profile2):
-    f1_events = [f1[TOTAL_COST_RATIO] for _, f1 in sorted_iteritems(profile1.functions)]
-    f2_events = [f2[TOTAL_COST_RATIO] for _, f2 in sorted_iteritems(profile2.functions)]
+def max_difference(profile1, functions2, function_key):
+    # Pair functions up the same way graphs_compare() does, by name (and by
+    # module for duplicate names): ids are not stable between profiles, so
+    # pairing by id order compares unrelated functions whenever the order in
+    # which they were found differs.
     differences = []
-    for i in range(len(f1_events)):
-        try:
-            differences.append(abs(f1_events[i] - f2_events[i]) * 100)
-        except IndexError:
-            differences.append(0)
+    for function1 in profile1.functions.values():
+        function2 = functions2.get(function_key(function1))
+        if function2 is None:
+            continue
+        if TOTAL_COST_RATIO not in function1.events:
+            continue
+        if TOTAL_COST_RATIO not in function2.events:
+            continue
+        differences.append(
+            abs(function1[TOTAL_COST_RATIO] - function2[TOTAL_COST_RATIO]) * 100
+        )
 
-    return min(differences), max(differences)
+    return max(differences, default=0.0)
 
 
 tol = 2**-23
@@ -3077,14 +3081,17 @@ class DotWriter:
             for _, function in sorted_iteritems(profile2.functions)
         }
 
+        if color_by_difference:
+            max_diff = max_difference(profile1, functions2, function_key)
+        else:
+            max_diff = 0.0
+
         for _, function1 in sorted_iteritems(profile1.functions):
             labels = []
             function2 = None
 
             try:
                 function2 = functions2[function_key(function1)]
-                if color_by_difference:
-                    min_diff, max_diff = min_max_difference(profile1, profile2)
                 labels.append(self.function_name_label(function1))
                 weight_difference = 0
                 shape = 'box'
@@ -3149,8 +3156,6 @@ class DotWriter:
                 if function1.module is not None:
                     labels.append(function1.module)
 
-                if color_by_difference:
-                    min_diff, max_diff = 0, 0
                 labels.append(self.function_name_label(function1))
 
                 for event in self.show_function_events:
@@ -3161,8 +3166,9 @@ class DotWriter:
                     labels.append("%u%s" % (function1.called, MULTIPLICATION_SIGN))
 
             if color_by_difference and weight_difference:
-                # min and max is calculated when color_by_difference is true
-                weight = rescale_difference(weight_difference, min_diff, max_diff)
+                # Scale from zero, not from the smallest difference, which would
+                # look like no difference at all.
+                weight = weight_difference / max_diff
 
             elif function1.weight is not None and not color_by_difference:
                 weight = function1.weight
